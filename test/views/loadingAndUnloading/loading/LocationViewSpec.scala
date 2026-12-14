@@ -42,23 +42,28 @@ class LocationViewSpec extends InputTextViewBehaviours[String] with AppWithDefau
     applyView(app, form)
 
   private def applyView(app: Application, form: Form[String]): HtmlFormat.Appendable =
-    app.injector.instanceOf[LocationView].apply(form, lrn, countryName, loadingLocationMaxLength, NormalMode)(fakeRequest, messages)
+    app.injector
+      .instanceOf[LocationView]
+      .apply(form, lrn, countryName, loadingLocationMaxLength, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(countryName)
+  behave.like(pageWithTitle(countryName))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of loading")
+  behave.like(pageWithSectionCaption("Route details - Place of loading"))
 
-  behave like pageWithHeading(countryName)
+  behave.like(pageWithHeading(countryName))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint(
-    "Enter the specific location, such as the warehouse, shed or wharf, where the goods are being loaded. This can be up to 35 characters long."
+  behave.like(
+    pageWithHint(
+      "Enter the specific location, such as the warehouse, shed or wharf, where the goods are being loaded. This can be up to 35 characters long."
+    )
   )
+
 }

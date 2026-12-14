@@ -40,4 +40,5 @@ case object AddLocationOfGoodsPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(LocationOfGoodsSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

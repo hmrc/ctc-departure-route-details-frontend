@@ -140,4 +140,5 @@ class AddUnLocodeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

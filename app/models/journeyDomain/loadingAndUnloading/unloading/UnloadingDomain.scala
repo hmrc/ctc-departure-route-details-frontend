@@ -20,8 +20,8 @@ import models.journeyDomain.*
 import pages.loadingAndUnloading.unloading.{AddExtraInformationYesNoPage, UnLocodePage, UnLocodeYesNoPage}
 
 case class UnloadingDomain(
-  unLocode: Option[String],
-  additionalInformation: Option[AdditionalInformationDomain]
+    unLocode: Option[String],
+    additionalInformation: Option[AdditionalInformationDomain]
 ) extends JourneyDomainModel
 
 object UnloadingDomain {
@@ -46,4 +46,5 @@ object UnloadingDomain {
 
     unLocodeAndAdditionalInformationReader
   }
+
 }

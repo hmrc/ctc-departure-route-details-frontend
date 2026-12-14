@@ -33,50 +33,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class LocationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: LoadingAndUnloadingNavigatorProvider,
-  formProvider: LoadingLocationFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  view: LocationView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: LoadingAndUnloadingNavigatorProvider,
+    formProvider: LoadingLocationFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    view: LocationView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(CountryPage)) {
-      implicit request =>
-        val countryName = request.arg.description
-        val form        = formProvider("loadingAndUnloading.loading.location", countryName)
-        val preparedForm = request.userAnswers.get(LocationPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, lrn, countryName, loadingLocationMaxLength, mode))
+    .andThen(getMandatoryPage(CountryPage)) { implicit request =>
+      val countryName = request.arg.description
+      val form        = formProvider("loadingAndUnloading.loading.location", countryName)
+      val preparedForm = request.userAnswers.get(LocationPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, lrn, countryName, loadingLocationMaxLength, mode))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(CountryPage))
-    .async {
-      implicit request =>
-        val countryName = request.arg.description
-        val form        = formProvider("loadingAndUnloading.loading.location", countryName)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryName, loadingLocationMaxLength, mode))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode)
-              LocationPage
-                .writeToUserAnswers(value)
-                .updateTask()
-                .writeToSession(sessionRepository)
-                .navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      val countryName = request.arg.description
+      val form        = formProvider("loadingAndUnloading.loading.location", countryName)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, countryName, loadingLocationMaxLength, mode))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode)
+            LocationPage
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

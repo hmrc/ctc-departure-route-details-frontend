@@ -26,7 +26,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.locationOfGoods.{AddContactYesNoPage, AddIdentifierYesNoPage, AddLocationOfGoodsPage, IdentificationPage}
 import viewModels.locationOfGoods.LocationOfGoodsAnswersViewModel.LocationOfGoodsAnswersViewModelProvider
 
-class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class LocationOfGoodsAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val baseAnswers = emptyUserAnswers.setValue(AddLocationOfGoodsPage, true)
 
@@ -38,12 +42,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
         val initialAnswers = baseAnswers
           .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
 
-        forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-          (userAnswers, mode) =>
-            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-            val section           = viewModelProvider.apply(userAnswers, mode).section
-            section.rows.size mustEqual 4
-            section.sectionTitle.get mustEqual "Route details - Location of goods"
+        forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+          val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+          val section           = viewModelProvider.apply(userAnswers, mode).section
+          section.rows.size mustEqual 4
+          section.sectionTitle.get mustEqual "Route details - Location of goods"
         }
       }
     }
@@ -58,12 +61,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(AddIdentifierYesNoPage, true)
             .setValue(AddContactYesNoPage, true)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 9
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 9
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -75,12 +77,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(AddIdentifierYesNoPage, false)
             .setValue(AddContactYesNoPage, false)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 6
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 6
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -96,12 +97,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(AddIdentifierYesNoPage, true)
             .setValue(AddContactYesNoPage, true)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 9
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 9
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -113,12 +113,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(AddIdentifierYesNoPage, false)
             .setValue(AddContactYesNoPage, false)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 6
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 6
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -133,12 +132,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, true)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 7
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 7
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -149,12 +147,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, false)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 5
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 5
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -169,12 +166,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, true)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 7
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 7
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -185,12 +181,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, false)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 5
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 5
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -205,12 +200,11 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, true)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 8
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 8
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
@@ -221,15 +215,15 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IdentificationPage, LocationOfGoodsIdentification(qualifier, "test"))
             .setValue(AddContactYesNoPage, false)
 
-          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).section
-              section.rows.size mustEqual 6
-              section.sectionTitle.get mustEqual "Route details - Location of goods"
+          forAll(arbitraryLocationOfGoodsAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LocationOfGoodsAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).section
+            section.rows.size mustEqual 6
+            section.sectionTitle.get mustEqual "Route details - Location of goods"
           }
         }
       }
     }
   }
+
 }

@@ -31,72 +31,70 @@ import play.api.libs.json.Json
 import utils.cyaHelpers.exit.ExitCheckYourAnswersHelper
 import viewModels.ListItem
 
-class ExitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ExitCheckYourAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "ExitCheckYourAnswersHelper" - {
 
     "officeOfExit" - {
       "must return None" - {
-        "when office of exit is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new ExitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.officeOfExit(index)
-              result must not be defined
+        "when office of exit is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new ExitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.officeOfExit(index)
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when office of exit is defined" in {
-          forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val officeOfExit = UserAnswersReader[OfficeOfExitDomain](
-                OfficeOfExitDomain.userAnswersReader(index).apply(Nil)
-              ).run(userAnswers).value.value
+        "when office of exit is defined" in
+          forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index), arbitrary[Mode]) { (userAnswers, mode) =>
+            val officeOfExit = UserAnswersReader[OfficeOfExitDomain](
+              OfficeOfExitDomain.userAnswersReader(index).apply(Nil)
+            ).run(userAnswers).value.value
 
-              val helper = new ExitCheckYourAnswersHelper(userAnswers, mode)
-              val result = helper.officeOfExit(index).get
+            val helper = new ExitCheckYourAnswersHelper(userAnswers, mode)
+            val result = helper.officeOfExit(index).get
 
-              result.key.value mustEqual "Office of exit for transit 1"
-              result.value.value mustEqual officeOfExit.label
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.CheckOfficeOfExitAnswersController.onPageLoad(userAnswers.lrn, index, mode).url
-              action.visuallyHiddenText.get mustEqual "office of exit for transit 1"
-              action.id mustEqual "change-office-of-exit-1"
+            result.key.value mustEqual "Office of exit for transit 1"
+            result.value.value mustEqual officeOfExit.label
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.CheckOfficeOfExitAnswersController.onPageLoad(userAnswers.lrn, index, mode).url
+            action.visuallyHiddenText.get mustEqual "office of exit for transit 1"
+            action.id mustEqual "change-office-of-exit-1"
           }
-        }
       }
     }
 
     "addOrRemoveOfficesOfExit" - {
       "must return None" - {
-        "when offices of exit array is empty" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new ExitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addOrRemoveOfficesOfExit
-              result must not be defined
+        "when offices of exit array is empty" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new ExitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addOrRemoveOfficesOfExit
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Link)" - {
-        "when offices of transit array is non-empty" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(OfficeOfExitSection(Index(0)), Json.obj("foo" -> "bar"))
-              val helper  = new ExitCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addOrRemoveOfficesOfExit.get
+        "when offices of transit array is non-empty" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(OfficeOfExitSection(Index(0)), Json.obj("foo" -> "bar"))
+            val helper  = new ExitCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addOrRemoveOfficesOfExit.get
 
-              result.id mustEqual "add-or-remove-offices-of-exit"
-              result.text mustEqual "Add or remove offices of exit for transit"
-              result.href mustEqual controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(answers.lrn, mode).url
+            result.id mustEqual "add-or-remove-offices-of-exit"
+            result.text mustEqual "Add or remove offices of exit for transit"
+            result.href mustEqual controllers.exit.routes.AddAnotherOfficeOfExitController
+              .onPageLoad(answers.lrn, mode)
+              .url
           }
-        }
       }
     }
 
@@ -131,4 +129,5 @@ class ExitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFix
       }
     }
   }
+
 }

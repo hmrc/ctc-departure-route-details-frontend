@@ -25,7 +25,11 @@ import pages.loadingAndUnloading
 import pages.loadingAndUnloading.{loading, unloading}
 import viewModels.loadingAndUnloading.LoadingAndUnloadingAnswersViewModel.LoadingAndUnloadingAnswersViewModelProvider
 
-class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class LoadingAndUnloadingAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
 
@@ -39,12 +43,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
               .setValue(loading.AddUnLocodeYesNoPage, true)
               .setValue(loading.AddExtraInformationYesNoPage, false)
 
-            forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) {
-              (userAnswers, mode) =>
-                val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-                val section           = viewModelProvider.apply(userAnswers, mode).sections.head
-                section.rows.size mustEqual 4
-                section.sectionTitle.value mustEqual "Place of loading"
+            forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+              val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+              val section           = viewModelProvider.apply(userAnswers, mode).sections.head
+              section.rows.size mustEqual 4
+              section.sectionTitle.value mustEqual "Place of loading"
             }
           }
         }
@@ -56,12 +59,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
               .setValue(loading.AddUnLocodeYesNoPage, true)
               .setValue(loading.AddExtraInformationYesNoPage, true)
 
-            forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) {
-              (userAnswers, mode) =>
-                val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-                val section           = viewModelProvider.apply(userAnswers, mode).sections.head
-                section.rows.size mustEqual 6
-                section.sectionTitle.value mustEqual "Place of loading"
+            forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+              val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+              val section           = viewModelProvider.apply(userAnswers, mode).sections.head
+              section.rows.size mustEqual 6
+              section.sectionTitle.value mustEqual "Place of loading"
             }
           }
         }
@@ -73,12 +75,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
             .setValue(loadingAndUnloading.AddPlaceOfLoadingYesNoPage, true)
             .setValue(loading.AddUnLocodeYesNoPage, false)
 
-          forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(userAnswers, mode).sections.head
-              section.rows.size mustEqual 4
-              section.sectionTitle.value mustEqual "Place of loading"
+          forAll(arbitraryLoadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+            val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(userAnswers, mode).sections.head
+            section.rows.size mustEqual 4
+            section.sectionTitle.value mustEqual "Place of loading"
           }
         }
       }
@@ -87,12 +88,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
     "unloading answers" - {
       "when not adding a place of unloading" in {
         val userAnswers = emptyUserAnswers.setValue(loadingAndUnloading.AddPlaceOfUnloadingPage, false)
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-            val section           = viewModelProvider.apply(userAnswers, mode).sections.last
-            section.rows.size mustEqual 1
-            section.sectionTitle.value mustEqual "Place of unloading"
+        forAll(arbitrary[Mode]) { mode =>
+          val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+          val section           = viewModelProvider.apply(userAnswers, mode).sections.last
+          section.rows.size mustEqual 1
+          section.sectionTitle.value mustEqual "Place of unloading"
         }
       }
 
@@ -105,12 +105,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
                 .setValue(unloading.UnLocodeYesNoPage, true)
                 .setValue(unloading.AddExtraInformationYesNoPage, false)
 
-              forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) {
-                (userAnswers, mode) =>
-                  val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-                  val section           = viewModelProvider.apply(userAnswers, mode).sections.last
-                  section.rows.size mustEqual 4
-                  section.sectionTitle.value mustEqual "Place of unloading"
+              forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+                val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+                val section           = viewModelProvider.apply(userAnswers, mode).sections.last
+                section.rows.size mustEqual 4
+                section.sectionTitle.value mustEqual "Place of unloading"
               }
             }
           }
@@ -122,12 +121,11 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
                 .setValue(unloading.UnLocodeYesNoPage, true)
                 .setValue(unloading.AddExtraInformationYesNoPage, true)
 
-              forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) {
-                (userAnswers, mode) =>
-                  val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-                  val section           = viewModelProvider.apply(userAnswers, mode).sections.last
-                  section.rows.size mustEqual 6
-                  section.sectionTitle.value mustEqual "Place of unloading"
+              forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+                val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+                val section           = viewModelProvider.apply(userAnswers, mode).sections.last
+                section.rows.size mustEqual 6
+                section.sectionTitle.value mustEqual "Place of unloading"
               }
             }
           }
@@ -139,16 +137,16 @@ class LoadingAndUnloadingAnswersViewModelSpec extends SpecBase with AppWithDefau
               .setValue(loadingAndUnloading.AddPlaceOfUnloadingPage, true)
               .setValue(unloading.UnLocodeYesNoPage, false)
 
-            forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) {
-              (userAnswers, mode) =>
-                val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
-                val section           = viewModelProvider.apply(userAnswers, mode).sections.last
-                section.rows.size mustEqual 4
-                section.sectionTitle.value mustEqual "Place of unloading"
+            forAll(arbitraryUnloadingAnswers(initialAnswers), arbitrary[Mode]) { (userAnswers, mode) =>
+              val viewModelProvider = new LoadingAndUnloadingAnswersViewModelProvider()
+              val section           = viewModelProvider.apply(userAnswers, mode).sections.last
+              section.rows.size mustEqual 4
+              section.sectionTitle.value mustEqual "Place of unloading"
             }
           }
         }
       }
     }
   }
+
 }

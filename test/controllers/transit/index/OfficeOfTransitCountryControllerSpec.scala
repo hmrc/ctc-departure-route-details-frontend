@@ -52,7 +52,8 @@ class OfficeOfTransitCountryControllerSpec extends SpecBase with AppWithDefaultM
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
 
-  private lazy val officeOfTransitCountryRoute = routes.OfficeOfTransitCountryController.onPageLoad(lrn, mode, index).url
+  private lazy val officeOfTransitCountryRoute =
+    routes.OfficeOfTransitCountryController.onPageLoad(lrn, mode, index).url
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -225,4 +226,5 @@ class OfficeOfTransitCountryControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

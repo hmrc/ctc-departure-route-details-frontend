@@ -19,9 +19,10 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
-case class LocationOfGoodsIdentification(qualifier: String, description: String) extends Radioable[LocationOfGoodsIdentification] {
+case class LocationOfGoodsIdentification(qualifier: String, description: String)
+    extends Radioable[LocationOfGoodsIdentification] {
   override val messageKeyPrefix: String = "locationOfGoods.identification"
   override def toString: String         = s"$description"
 
@@ -31,13 +32,11 @@ case class LocationOfGoodsIdentification(qualifier: String, description: String)
 object LocationOfGoodsIdentification extends DynamicEnumerableType[LocationOfGoodsIdentification] {
 
   def reads(): Reads[LocationOfGoodsIdentification] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(LocationOfGoodsIdentification.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(LocationOfGoodsIdentification.apply)
 
   implicit val format: Format[LocationOfGoodsIdentification] = Json.format[LocationOfGoodsIdentification]
 
-  implicit val order: Order[LocationOfGoodsIdentification] = (x: LocationOfGoodsIdentification, y: LocationOfGoodsIdentification) =>
-    (x, y).compareBy(_.qualifier)
+  implicit val order: Order[LocationOfGoodsIdentification] =
+    (x: LocationOfGoodsIdentification, y: LocationOfGoodsIdentification) => (x, y).compareBy(_.qualifier)
+
 }

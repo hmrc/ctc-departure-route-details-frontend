@@ -47,13 +47,13 @@ class AddAnotherCountryOfRoutingViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "routing.addAnotherCountryOfRouting"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Transit route")
+  behave.like(pageWithSectionCaption("Route details - Transit route"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

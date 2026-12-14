@@ -39,9 +39,7 @@ object MappingsSpec {
   implicit val fooEnumerable: Enumerable[Foo] =
     Enumerable(
       Seq(Bar, Baz)
-        .map(
-          v => v.toString -> v
-        )*
+        .map(v => v.toString -> v)*
     )
 
 }
@@ -186,4 +184,5 @@ class MappingsSpec extends AnyFreeSpec with Matchers with OptionValues with Mapp
       result.errors must contain(FormError("value", "error.required"))
     }
   }
+
 }

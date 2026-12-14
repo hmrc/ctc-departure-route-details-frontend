@@ -28,94 +28,91 @@ import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.*
 import utils.cyaHelpers.exit.OfficeOfExitCheckYourAnswersHelper
 
-class OfficeOfExitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class OfficeOfExitCheckYourAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "OfficeOfExitCheckYourAnswersHelper" - {
 
     "officeOfExitCountry" - {
       "must return None" - {
-        "when OfficeOfExitCountryPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new OfficeOfExitCheckYourAnswersHelper(emptyUserAnswers, mode, index)
-              val result = helper.officeOfExitCountry
-              result must not be defined
+        "when OfficeOfExitCountryPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new OfficeOfExitCheckYourAnswersHelper(emptyUserAnswers, mode, index)
+            val result = helper.officeOfExitCountry
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when OfficeOfExitCountryPage defined" in {
-          forAll(arbitrary[Mode], arbitrary[Country]) {
-            (mode, country) =>
-              val answers = emptyUserAnswers
-                .setValue(OfficeOfExitCountryPage(index), country)
-              val helper = new OfficeOfExitCheckYourAnswersHelper(answers, mode, index)
-              val result = helper.officeOfExitCountry
+        "when OfficeOfExitCountryPage defined" in
+          forAll(arbitrary[Mode], arbitrary[Country]) { (mode, country) =>
+            val answers = emptyUserAnswers
+              .setValue(OfficeOfExitCountryPage(index), country)
+            val helper = new OfficeOfExitCheckYourAnswersHelper(answers, mode, index)
+            val result = helper.officeOfExitCountry
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Country".toText),
-                  value = Value(country.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = routes.OfficeOfExitCountryController.onPageLoad(answers.lrn, index, mode).url,
-                          visuallyHiddenText = Some("office of exit for transit’s country"),
-                          attributes = Map("id" -> "change-office-of-exit-country")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Country".toText),
+                value = Value(country.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = routes.OfficeOfExitCountryController.onPageLoad(answers.lrn, index, mode).url,
+                        visuallyHiddenText = Some("office of exit for transit’s country"),
+                        attributes = Map("id" -> "change-office-of-exit-country")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "officeOfExit" - {
       "must return None" - {
-        "when OfficeOfExitPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new OfficeOfExitCheckYourAnswersHelper(emptyUserAnswers, mode, index)
-              val result = helper.officeOfExit
-              result must not be defined
+        "when OfficeOfExitPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new OfficeOfExitCheckYourAnswersHelper(emptyUserAnswers, mode, index)
+            val result = helper.officeOfExit
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when OfficeOfExitPage defined" in {
-          forAll(arbitrary[Mode], arbitrary[CustomsOffice]) {
-            (mode, customsOffice) =>
-              val answers = emptyUserAnswers.setValue(OfficeOfExitPage(index), customsOffice)
-              val helper  = new OfficeOfExitCheckYourAnswersHelper(answers, mode, index)
-              val result  = helper.officeOfExit
+        "when OfficeOfExitPage defined" in
+          forAll(arbitrary[Mode], arbitrary[CustomsOffice]) { (mode, customsOffice) =>
+            val answers = emptyUserAnswers.setValue(OfficeOfExitPage(index), customsOffice)
+            val helper  = new OfficeOfExitCheckYourAnswersHelper(answers, mode, index)
+            val result  = helper.officeOfExit
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Office location".toText),
-                  value = Value(customsOffice.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = routes.OfficeOfExitController.onPageLoad(answers.lrn, index, mode).url,
-                          visuallyHiddenText = Some("office of exit for transit’s location"),
-                          attributes = Map("id" -> "change-office-of-exit")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Office location".toText),
+                value = Value(customsOffice.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = routes.OfficeOfExitController.onPageLoad(answers.lrn, index, mode).url,
+                        visuallyHiddenText = Some("office of exit for transit’s location"),
+                        attributes = Map("id" -> "change-office-of-exit")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
   }
+
 }

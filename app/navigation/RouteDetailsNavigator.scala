@@ -24,10 +24,12 @@ import models.journeyDomain.RouteDetailsDomain
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class RouteDetailsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends RouteDetailsNavigatorProvider {
+class RouteDetailsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends RouteDetailsNavigatorProvider {
 
   def apply(mode: Mode): UserAnswersNavigator =
     new RouteDetailsNavigator(mode)
+
 }
 
 trait RouteDetailsNavigatorProvider {
@@ -36,12 +38,13 @@ trait RouteDetailsNavigatorProvider {
 }
 
 class RouteDetailsNavigator(
-  override val mode: Mode
+    override val mode: Mode
 )(implicit override val config: FrontendAppConfig)
     extends UserAnswersNavigator {
 
   override type T = RouteDetailsDomain
 
-  implicit override val reader: UserAnswersReader[RouteDetailsDomain] =
+  override implicit val reader: UserAnswersReader[RouteDetailsDomain] =
     RouteDetailsDomain.userAnswersReader
+
 }

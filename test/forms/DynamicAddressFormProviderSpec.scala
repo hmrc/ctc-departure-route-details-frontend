@@ -46,60 +46,76 @@ class DynamicAddressFormProviderSpec extends StringFieldBehaviours with SpecBase
 
       val form = formProvider.apply(prefix, isPostalCodeRequired, args*)
 
-      behave like fieldThatBindsValidData(
-        form = form,
-        fieldName = fieldName,
-        validDataGenerator = stringsWithMaxLength(maxNumberAndStreetLength)
+      behave.like(
+        fieldThatBindsValidData(
+          form = form,
+          fieldName = fieldName,
+          validDataGenerator = stringsWithMaxLength(maxNumberAndStreetLength)
+        )
       )
 
-      behave like fieldWithMaxLength(
-        form = form,
-        fieldName = fieldName,
-        maxLength = maxNumberAndStreetLength,
-        lengthError = FormError(fieldName, lengthKey, Seq(NumberAndStreet.arg, arg1, arg2, maxNumberAndStreetLength))
+      behave.like(
+        fieldWithMaxLength(
+          form = form,
+          fieldName = fieldName,
+          maxLength = maxNumberAndStreetLength,
+          lengthError = FormError(fieldName, lengthKey, Seq(NumberAndStreet.arg, arg1, arg2, maxNumberAndStreetLength))
+        )
       )
 
-      behave like mandatoryField(
-        form = form,
-        fieldName = fieldName,
-        requiredError = FormError(fieldName, requiredKey, Seq(NumberAndStreet.arg, arg1, arg2))
+      behave.like(
+        mandatoryField(
+          form = form,
+          fieldName = fieldName,
+          requiredError = FormError(fieldName, requiredKey, Seq(NumberAndStreet.arg, arg1, arg2))
+        )
       )
 
-      behave like fieldWithInvalidCharacters(
-        form = form,
-        fieldName = fieldName,
-        error = FormError(fieldName, invalidKey, Seq(NumberAndStreet.arg, arg1, arg2)),
-        length = maxNumberAndStreetLength
+      behave.like(
+        fieldWithInvalidCharacters(
+          form = form,
+          fieldName = fieldName,
+          error = FormError(fieldName, invalidKey, Seq(NumberAndStreet.arg, arg1, arg2)),
+          length = maxNumberAndStreetLength
+        )
       )
 
       ".city" - {
 
         val fieldName = City.field
 
-        behave like fieldThatBindsValidData(
-          form = form,
-          fieldName = fieldName,
-          validDataGenerator = stringsWithMaxLength(City.length)
+        behave.like(
+          fieldThatBindsValidData(
+            form = form,
+            fieldName = fieldName,
+            validDataGenerator = stringsWithMaxLength(City.length)
+          )
         )
 
-        behave like fieldWithMaxLength(
-          form = form,
-          fieldName = fieldName,
-          maxLength = City.length,
-          lengthError = FormError(fieldName, lengthKey, Seq(City.arg, arg1, arg2, City.length))
+        behave.like(
+          fieldWithMaxLength(
+            form = form,
+            fieldName = fieldName,
+            maxLength = City.length,
+            lengthError = FormError(fieldName, lengthKey, Seq(City.arg, arg1, arg2, City.length))
+          )
         )
 
-        behave like mandatoryField(
-          form = form,
-          fieldName = fieldName,
-          requiredError = FormError(fieldName, requiredKey, Seq(City.arg, arg1, arg2))
+        behave.like(
+          mandatoryField(
+            form = form,
+            fieldName = fieldName,
+            requiredError = FormError(fieldName, requiredKey, Seq(City.arg, arg1, arg2))
+          )
         )
 
-        behave like fieldWithInvalidCharacters(
-          form = form,
-          fieldName = fieldName,
-          error = FormError(fieldName, invalidKey, Seq(City.arg, arg1, arg2)),
-          length = City.length
+        behave.like(
+          fieldWithInvalidCharacters(
+            form = form,
+            fieldName = fieldName,
+            error = FormError(fieldName, invalidKey, Seq(City.arg, arg1, arg2)),
+            length = City.length
+          )
         )
       }
 
@@ -111,31 +127,39 @@ class DynamicAddressFormProviderSpec extends StringFieldBehaviours with SpecBase
 
         val invalidPostalOverLength = stringsLongerThan(PostalCode.length + 1)
 
-        behave like fieldThatBindsValidData(
-          form = form,
-          fieldName = fieldName,
-          validDataGenerator = stringsWithMaxLength(PostalCode.length)
+        behave.like(
+          fieldThatBindsValidData(
+            form = form,
+            fieldName = fieldName,
+            validDataGenerator = stringsWithMaxLength(PostalCode.length)
+          )
         )
 
-        behave like fieldWithMaxLength(
-          form = form,
-          fieldName = fieldName,
-          maxLength = PostalCode.length,
-          lengthError = FormError(fieldName, lengthKey, Seq(PostalCode.arg, arg1, arg2, PostalCode.length)),
-          gen = invalidPostalOverLength
+        behave.like(
+          fieldWithMaxLength(
+            form = form,
+            fieldName = fieldName,
+            maxLength = PostalCode.length,
+            lengthError = FormError(fieldName, lengthKey, Seq(PostalCode.arg, arg1, arg2, PostalCode.length)),
+            gen = invalidPostalOverLength
+          )
         )
 
-        behave like mandatoryField(
-          form = form,
-          fieldName = fieldName,
-          requiredError = FormError(fieldName, requiredKey, Seq(PostalCode.arg, arg1, arg2))
+        behave.like(
+          mandatoryField(
+            form = form,
+            fieldName = fieldName,
+            requiredError = FormError(fieldName, requiredKey, Seq(PostalCode.arg, arg1, arg2))
+          )
         )
 
-        behave like fieldWithInvalidCharacters(
-          form = form,
-          fieldName = fieldName,
-          error = FormError(fieldName, postcodeInvalidKey, Seq(arg1, arg2)),
-          length = PostalCode.length
+        behave.like(
+          fieldWithInvalidCharacters(
+            form = form,
+            fieldName = fieldName,
+            error = FormError(fieldName, postcodeInvalidKey, Seq(arg1, arg2)),
+            length = PostalCode.length
+          )
         )
       }
     }
@@ -152,30 +176,39 @@ class DynamicAddressFormProviderSpec extends StringFieldBehaviours with SpecBase
 
         val form = formProvider.apply(prefix, isPostalCodeRequired, args*)
 
-        behave like fieldThatBindsValidData(
-          form = form,
-          fieldName = fieldName,
-          validDataGenerator = stringsWithMaxLength(maxNumberAndStreetLength)
+        behave.like(
+          fieldThatBindsValidData(
+            form = form,
+            fieldName = fieldName,
+            validDataGenerator = stringsWithMaxLength(maxNumberAndStreetLength)
+          )
         )
 
-        behave like fieldWithMaxLength(
-          form = form,
-          fieldName = fieldName,
-          maxLength = maxNumberAndStreetLength,
-          lengthError = FormError(fieldName, lengthKey, Seq(NumberAndStreet.arg, arg1, arg2, maxNumberAndStreetLength))
+        behave.like(
+          fieldWithMaxLength(
+            form = form,
+            fieldName = fieldName,
+            maxLength = maxNumberAndStreetLength,
+            lengthError =
+              FormError(fieldName, lengthKey, Seq(NumberAndStreet.arg, arg1, arg2, maxNumberAndStreetLength))
+          )
         )
 
-        behave like mandatoryField(
-          form = form,
-          fieldName = fieldName,
-          requiredError = FormError(fieldName, requiredKey, Seq(NumberAndStreet.arg, arg1, arg2))
+        behave.like(
+          mandatoryField(
+            form = form,
+            fieldName = fieldName,
+            requiredError = FormError(fieldName, requiredKey, Seq(NumberAndStreet.arg, arg1, arg2))
+          )
         )
 
-        behave like fieldWithInvalidCharacters(
-          form = form,
-          fieldName = fieldName,
-          error = FormError(fieldName, invalidKey, Seq(NumberAndStreet.arg, arg1, arg2)),
-          length = maxNumberAndStreetLength
+        behave.like(
+          fieldWithInvalidCharacters(
+            form = form,
+            fieldName = fieldName,
+            error = FormError(fieldName, invalidKey, Seq(NumberAndStreet.arg, arg1, arg2)),
+            length = maxNumberAndStreetLength
+          )
         )
       }
 
@@ -183,30 +216,38 @@ class DynamicAddressFormProviderSpec extends StringFieldBehaviours with SpecBase
 
         val fieldName = City.field
 
-        behave like fieldThatBindsValidData(
-          form = form,
-          fieldName = fieldName,
-          validDataGenerator = stringsWithMaxLength(City.length)
+        behave.like(
+          fieldThatBindsValidData(
+            form = form,
+            fieldName = fieldName,
+            validDataGenerator = stringsWithMaxLength(City.length)
+          )
         )
 
-        behave like fieldWithMaxLength(
-          form = form,
-          fieldName = fieldName,
-          maxLength = City.length,
-          lengthError = FormError(fieldName, lengthKey, Seq(City.arg, arg1, arg2, City.length))
+        behave.like(
+          fieldWithMaxLength(
+            form = form,
+            fieldName = fieldName,
+            maxLength = City.length,
+            lengthError = FormError(fieldName, lengthKey, Seq(City.arg, arg1, arg2, City.length))
+          )
         )
 
-        behave like mandatoryField(
-          form = form,
-          fieldName = fieldName,
-          requiredError = FormError(fieldName, requiredKey, Seq(City.arg, arg1, arg2))
+        behave.like(
+          mandatoryField(
+            form = form,
+            fieldName = fieldName,
+            requiredError = FormError(fieldName, requiredKey, Seq(City.arg, arg1, arg2))
+          )
         )
 
-        behave like fieldWithInvalidCharacters(
-          form = form,
-          fieldName = fieldName,
-          error = FormError(fieldName, invalidKey, Seq(City.arg, arg1, arg2)),
-          length = City.length
+        behave.like(
+          fieldWithInvalidCharacters(
+            form = form,
+            fieldName = fieldName,
+            error = FormError(fieldName, invalidKey, Seq(City.arg, arg1, arg2)),
+            length = City.length
+          )
         )
       }
 
@@ -218,32 +259,41 @@ class DynamicAddressFormProviderSpec extends StringFieldBehaviours with SpecBase
 
         val invalidPostalOverLength = stringsLongerThan(PostalCode.length + 1)
 
-        behave like fieldThatBindsValidData(
-          form = form,
-          fieldName = fieldName,
-          validDataGenerator = stringsWithMaxLength(PostalCode.length)
+        behave.like(
+          fieldThatBindsValidData(
+            form = form,
+            fieldName = fieldName,
+            validDataGenerator = stringsWithMaxLength(PostalCode.length)
+          )
         )
 
-        behave like fieldWithMaxLength(
-          form = form,
-          fieldName = fieldName,
-          maxLength = PostalCode.length,
-          lengthError = FormError(fieldName, lengthKey, Seq(PostalCode.arg, arg1, arg2, PostalCode.length)),
-          gen = invalidPostalOverLength
+        behave.like(
+          fieldWithMaxLength(
+            form = form,
+            fieldName = fieldName,
+            maxLength = PostalCode.length,
+            lengthError = FormError(fieldName, lengthKey, Seq(PostalCode.arg, arg1, arg2, PostalCode.length)),
+            gen = invalidPostalOverLength
+          )
         )
 
-        behave like optionalField(
-          form = form,
-          fieldName = fieldName
+        behave.like(
+          optionalField(
+            form = form,
+            fieldName = fieldName
+          )
         )
 
-        behave like fieldWithInvalidCharacters(
-          form = form,
-          fieldName = fieldName,
-          error = FormError(fieldName, postcodeInvalidKey, Seq(arg1, arg2)),
-          length = PostalCode.length
+        behave.like(
+          fieldWithInvalidCharacters(
+            form = form,
+            fieldName = fieldName,
+            error = FormError(fieldName, postcodeInvalidKey, Seq(arg1, arg2)),
+            length = PostalCode.length
+          )
         )
       }
     }
   }
+
 }

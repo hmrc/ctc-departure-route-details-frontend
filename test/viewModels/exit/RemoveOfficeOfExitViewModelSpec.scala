@@ -25,7 +25,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.exit.index.OfficeOfExitPage
 import viewModels.exit.RemoveOfficeOfExitViewModel.RemoveOfficeOfExitViewModelProvider
 
-class RemoveOfficeOfExitViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveOfficeOfExitViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val viewModelProvider = new RemoveOfficeOfExitViewModelProvider()
 
@@ -39,18 +43,16 @@ class RemoveOfficeOfExitViewModelSpec extends SpecBase with AppWithDefaultMockFi
       viewModel.heading mustEqual "Are you sure you want to remove this office of exit for transit?"
     }
 
-    "when office of exit defined at index" in {
-      forAll(arbitrary[CustomsOffice]) {
-        officeOfExit =>
-          val index       = Index(0)
-          val userAnswers = emptyUserAnswers.setValue(OfficeOfExitPage(index), officeOfExit)
-          val viewModel   = viewModelProvider(userAnswers, Index(0))
+    "when office of exit defined at index" in
+      forAll(arbitrary[CustomsOffice]) { officeOfExit =>
+        val index       = Index(0)
+        val userAnswers = emptyUserAnswers.setValue(OfficeOfExitPage(index), officeOfExit)
+        val viewModel   = viewModelProvider(userAnswers, Index(0))
 
-          viewModel.officeOfExit.value mustEqual officeOfExit
-          viewModel.title mustEqual s"Are you sure you want to remove this office of exit for transit?"
-          viewModel.heading mustEqual s"Are you sure you want to remove this office of exit for transit?"
+        viewModel.officeOfExit.value mustEqual officeOfExit
+        viewModel.title mustEqual s"Are you sure you want to remove this office of exit for transit?"
+        viewModel.heading mustEqual s"Are you sure you want to remove this office of exit for transit?"
       }
-    }
   }
 
 }

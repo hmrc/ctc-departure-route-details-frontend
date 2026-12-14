@@ -29,12 +29,12 @@ import viewModels.loadingAndUnloading.LoadingAndUnloadingAnswersViewModel.Loadin
 import views.html.loadingAndUnloading.LoadingAndUnloadingAnswersView
 
 class LoadingAndUnloadingAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: RouteDetailsNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: LoadingAndUnloadingAnswersView,
-  viewModelProvider: LoadingAndUnloadingAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: RouteDetailsNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: LoadingAndUnloadingAnswersView,
+    viewModelProvider: LoadingAndUnloadingAnswersViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {

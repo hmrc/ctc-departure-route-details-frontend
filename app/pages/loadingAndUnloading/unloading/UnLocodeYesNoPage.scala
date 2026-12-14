@@ -44,4 +44,5 @@ case object UnLocodeYesNoPage extends QuestionPage[Boolean] {
           .flatMap(_.remove(AddExtraInformationYesNoPage))
       case _ => super.cleanup(value, userAnswers)
     }
+
 }

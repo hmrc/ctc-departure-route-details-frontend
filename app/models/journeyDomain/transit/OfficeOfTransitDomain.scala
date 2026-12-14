@@ -28,9 +28,9 @@ import pages.sections.transit.OfficeOfTransitSection
 import pages.transit.index.*
 
 case class OfficeOfTransitDomain(
-  country: Option[Country],
-  customsOffice: CustomsOffice,
-  eta: Option[DateTime]
+    country: Option[Country],
+    customsOffice: CustomsOffice,
+    eta: Option[DateTime]
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -56,7 +56,9 @@ object OfficeOfTransitDomain {
             case true =>
               OfficeOfTransitETAPage(index).reader.toOption
             case false =>
-              AddOfficeOfTransitETAYesNoPage(index).filterOptionalDependent(identity)(OfficeOfTransitETAPage(index).reader)
+              AddOfficeOfTransitETAYesNoPage(index).filterOptionalDependent(identity)(
+                OfficeOfTransitETAPage(index).reader
+              )
           }
         case _ =>
           AddOfficeOfTransitETAYesNoPage(index).filterOptionalDependent(identity)(OfficeOfTransitETAPage(index).reader)
@@ -70,7 +72,9 @@ object OfficeOfTransitDomain {
 
     lazy val readsWithCountry: Read[OfficeOfTransitDomain] =
       (
-        UserAnswersReader.readInferred(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index)).toOption,
+        UserAnswersReader
+          .readInferred(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index))
+          .toOption,
         OfficeOfTransitPage(index).reader,
         etaReads
       ).map(OfficeOfTransitDomain.apply(_, _, _)(index))
@@ -94,4 +98,5 @@ object OfficeOfTransitDomain {
   }
   // scalastyle:on cyclomatic.complexity
   // scalastyle:on method.length
+
 }

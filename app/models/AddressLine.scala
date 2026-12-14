@@ -55,4 +55,5 @@ object AddressLine {
     def length: Int            = maxPostcodeLength
     override val regex: Regex  = alphaNumericWithSpacesRegex
   }
+
 }

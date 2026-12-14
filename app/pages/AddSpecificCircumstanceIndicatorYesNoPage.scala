@@ -37,4 +37,5 @@ case object AddSpecificCircumstanceIndicatorYesNoPage extends QuestionPage[Boole
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.routes.AddSpecificCircumstanceIndicatorYesNoController.onPageLoad(userAnswers.lrn, mode))
+
 }

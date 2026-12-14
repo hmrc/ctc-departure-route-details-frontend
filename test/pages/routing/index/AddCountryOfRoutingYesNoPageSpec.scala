@@ -34,20 +34,19 @@ class AddCountryOfRoutingYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must remove countries of routing" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val preChange = emptyUserAnswers
-                .setValue(CountryOfRoutingPage(Index(0)), country)
-                .setValue(CountryOfRoutingPage(Index(1)), country)
+        "must remove countries of routing" in
+          forAll(arbitrary[Country]) { country =>
+            val preChange = emptyUserAnswers
+              .setValue(CountryOfRoutingPage(Index(0)), country)
+              .setValue(CountryOfRoutingPage(Index(1)), country)
 
-              val postChange = preChange.setValue(AddCountryOfRoutingYesNoPage, false)
+            val postChange = preChange.setValue(AddCountryOfRoutingYesNoPage, false)
 
-              postChange.get(CountryOfRoutingPage(Index(0))) mustNot be(defined)
-              postChange.get(CountryOfRoutingPage(Index(1))) mustNot be(defined)
+            postChange.get(CountryOfRoutingPage(Index(0))) mustNot be(defined)
+            postChange.get(CountryOfRoutingPage(Index(1))) mustNot be(defined)
           }
-        }
       }
     }
   }
+
 }

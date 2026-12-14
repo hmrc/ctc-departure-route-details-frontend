@@ -37,21 +37,21 @@ class CountryViewSpec extends InputSelectViewBehaviours[Country] {
   override def applyView(form: Form[Country]): HtmlFormat.Appendable =
     injector.instanceOf[CountryView].apply(form, lrn, values, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Country] = arbitraryCountry
+  override implicit val arbitraryT: Arbitrary[Country] = arbitraryCountry
 
   override val prefix: String = "locationOfGoods.country"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the country, like Italy or Spain.")
+  behave.like(pageWithHint("Enter the country, like Italy or Spain."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

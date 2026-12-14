@@ -35,4 +35,5 @@ class AuthorisationNumberFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

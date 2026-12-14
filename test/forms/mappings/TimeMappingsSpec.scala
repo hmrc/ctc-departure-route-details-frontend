@@ -26,7 +26,13 @@ import play.api.data.{Form, FormError}
 
 import java.time.LocalTime
 
-class TimeMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with Generators with OptionValues with Mappings {
+class TimeMappingsSpec
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaCheckPropertyChecks
+    with Generators
+    with OptionValues
+    with Mappings {
 
   val form: Form[LocalTime] = Form(
     "value" -> localTime(
@@ -39,35 +45,29 @@ class TimeMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
   val genTime: Gen[LocalTime] = arbitraryLocalTime.arbitrary
 
-  "must bind valid data" in {
+  "must bind valid data" in
+    forAll(genTime -> "valid time") { time =>
+      val data = Map(
+        "valueHour"   -> time.getHour.toString,
+        "valueMinute" -> time.getMinute.toString
+      )
 
-    forAll(genTime -> "valid time") {
-      time =>
-        val data = Map(
-          "valueHour"   -> time.getHour.toString,
-          "valueMinute" -> time.getMinute.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.value.value mustEqual time
+      result.value.value mustEqual time
     }
-  }
 
-  "must bind valid data with spaces" in {
+  "must bind valid data with spaces" in
+    forAll(genTime -> "valid time") { time =>
+      val data = Map(
+        "valueHour"   -> s"${time.getHour.toString}   ",
+        "valueMinute" -> s"${time.getMinute.toString}   "
+      )
 
-    forAll(genTime -> "valid time") {
-      time =>
-        val data = Map(
-          "valueHour"   -> s"${time.getHour.toString}   ",
-          "valueMinute" -> s"${time.getMinute.toString}   "
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.value.value mustEqual time
+      result.value.value mustEqual time
     }
-  }
 
   "must fail to bind an empty time" in {
 
@@ -76,101 +76,83 @@ class TimeMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
     result.errors must contain only FormError("value", "error.required.multiple", List("hour", "minute"))
   }
 
-  "must fail to bind a time with a missing minute" in {
+  "must fail to bind a time with a missing minute" in
+    forAll(genTime -> "valid time") { time =>
+      val data = Map(
+        "valueHour"   -> time.getHour.toString,
+        "valueMinute" -> ""
+      )
 
-    forAll(genTime -> "valid time") {
-      time =>
-        val data = Map(
-          "valueHour"   -> time.getHour.toString,
-          "valueMinute" -> ""
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.minute", List("minute"))
+      result.errors must contain only FormError("value", "error.required.minute", List("minute"))
     }
-  }
 
-  "must fail to bind a time with an invalid minute" in {
+  "must fail to bind a time with an invalid minute" in
+    forAll(genTime -> "valid time", invalidField -> "invalid field") { (time, field) =>
+      val data = Map(
+        "valueHour"   -> time.getHour.toString,
+        "valueMinute" -> field
+      )
 
-    forAll(genTime -> "valid time", invalidField -> "invalid field") {
-      (time, field) =>
-        val data = Map(
-          "valueHour"   -> time.getHour.toString,
-          "valueMinute" -> field
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.invalid.minute", List("minute"))
+      result.errors must contain only FormError("value", "error.invalid.minute", List("minute"))
     }
-  }
 
-  "must fail to bind a time with a missing hour" in {
+  "must fail to bind a time with a missing hour" in
+    forAll(genTime -> "valid time") { time =>
+      val data = Map(
+        "valueHour"   -> "",
+        "valueMinute" -> time.getMinute.toString
+      )
 
-    forAll(genTime -> "valid time") {
-      time =>
-        val data = Map(
-          "valueHour"   -> "",
-          "valueMinute" -> time.getMinute.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.hour", List("hour"))
+      result.errors must contain only FormError("value", "error.required.hour", List("hour"))
     }
-  }
 
-  "must fail to bind a time with an invalid hour" in {
+  "must fail to bind a time with an invalid hour" in
+    forAll(genTime -> "valid data", invalidField -> "invalid field") { (time, field) =>
+      val data = Map(
+        "valueHour"   -> field,
+        "valueMinute" -> time.getMinute.toString
+      )
 
-    forAll(genTime -> "valid data", invalidField -> "invalid field") {
-      (time, field) =>
-        val data = Map(
-          "valueHour"   -> field,
-          "valueMinute" -> time.getMinute.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.invalid.hour", List("hour"))
+      result.errors must contain only FormError("value", "error.invalid.hour", List("hour"))
     }
-  }
 
-  "must fail to bind a time with a missing hour and an invalid minute" in {
+  "must fail to bind a time with a missing hour and an invalid minute" in
+    forAll(invalidField -> "invalid field") { field =>
+      val data = Map(
+        "valueHour"   -> "",
+        "valueMinute" -> field
+      )
 
-    forAll(invalidField -> "invalid field") {
-      field =>
-        val data = Map(
-          "valueHour"   -> "",
-          "valueMinute" -> field
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors mustEqual Seq(
-          FormError("value", "error.required.hour", List("hour")),
-          FormError("value", "error.invalid.minute", List("minute"))
-        )
+      result.errors mustEqual Seq(
+        FormError("value", "error.required.hour", List("hour")),
+        FormError("value", "error.invalid.minute", List("minute"))
+      )
     }
-  }
 
-  "must fail to bind a time with an invalid hour and a missing minute" in {
+  "must fail to bind a time with an invalid hour and a missing minute" in
+    forAll(invalidField -> "invalid field") { field =>
+      val data = Map(
+        "valueHour"   -> field,
+        "valueMinute" -> ""
+      )
 
-    forAll(invalidField -> "invalid field") {
-      field =>
-        val data = Map(
-          "valueHour"   -> field,
-          "valueMinute" -> ""
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors mustEqual Seq(
-          FormError("value", "error.invalid.hour", List("hour")),
-          FormError("value", "error.required.minute", List("minute"))
-        )
+      result.errors mustEqual Seq(
+        FormError("value", "error.invalid.hour", List("hour")),
+        FormError("value", "error.required.minute", List("minute"))
+      )
     }
-  }
 
   "must fail to bind an invalid time" - {
 
@@ -214,30 +196,25 @@ class TimeMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
       result.errors must contain only FormError("value", "error.invalid.multiple", List("hour", "minute"))
     }
 
-    "when hour and minute are invalid characters" in {
+    "when hour and minute are invalid characters" in
+      forAll(invalidField -> "invalid minute", invalidField -> "invalid hour") { (minute, hour) =>
+        val data = Map(
+          "valueHour"   -> hour,
+          "valueMinute" -> minute
+        )
 
-      forAll(invalidField -> "invalid minute", invalidField -> "invalid hour") {
-        (minute, hour) =>
-          val data = Map(
-            "valueHour"   -> hour,
-            "valueMinute" -> minute
-          )
+        val result = form.bind(data)
 
-          val result = form.bind(data)
-
-          result.errors must contain only FormError("value", "error.invalid.multiple", List("hour", "minute"))
+        result.errors must contain only FormError("value", "error.invalid.multiple", List("hour", "minute"))
       }
-    }
   }
 
-  "must unbind a time" in {
+  "must unbind a time" in
+    forAll(genTime -> "valid time") { time =>
+      val filledForm = form.fill(time)
 
-    forAll(genTime -> "valid time") {
-      time =>
-        val filledForm = form.fill(time)
-
-        filledForm("valueHour").value.value mustEqual time.getHour.toString
-        filledForm("valueMinute").value.value mustEqual time.getMinute.toString
+      filledForm("valueHour").value.value mustEqual time.getHour.toString
+      filledForm("valueMinute").value.value mustEqual time.getMinute.toString
     }
-  }
+
 }

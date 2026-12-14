@@ -23,7 +23,12 @@ import models.reference.{Country, CustomsOffice, SpecificCircumstanceIndicator}
 import models.{Index, Mode, UserAnswers}
 import pages.{AddSpecificCircumstanceIndicatorYesNoPage, SpecificCircumstanceIndicatorPage}
 import pages.routing.index.CountryOfRoutingPage
-import pages.routing.{AddCountryOfRoutingYesNoPage, BindingItineraryPage, CountryOfDestinationPage, OfficeOfDestinationPage}
+import pages.routing.{
+  AddCountryOfRoutingYesNoPage,
+  BindingItineraryPage,
+  CountryOfDestinationPage,
+  OfficeOfDestinationPage
+}
 import pages.sections.routing.CountriesOfRoutingSection
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
@@ -31,8 +36,10 @@ import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 import viewModels.{Link, ListItem}
 
-class RoutingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class RoutingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def addSpecificCircumstanceIndicatorYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = AddSpecificCircumstanceIndicatorYesNoPage,
@@ -95,12 +102,12 @@ class RoutingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implic
   }
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(CountriesOfRoutingSection) {
-      index =>
-        buildListItem[CountryOfRoutingDomain](
-          nameWhenComplete = _.country.toString,
-          nameWhenInProgress = userAnswers.get(CountryOfRoutingPage(index)).map(_.toString),
-          removeRoute = Some(routes.RemoveCountryOfRoutingYesNoController.onPageLoad(userAnswers.lrn, mode, index))
-        )(CountryOfRoutingDomain.userAnswersReader(index)(Nil))
+    buildListItems(CountriesOfRoutingSection) { index =>
+      buildListItem[CountryOfRoutingDomain](
+        nameWhenComplete = _.country.toString,
+        nameWhenInProgress = userAnswers.get(CountryOfRoutingPage(index)).map(_.toString),
+        removeRoute = Some(routes.RemoveCountryOfRoutingYesNoController.onPageLoad(userAnswers.lrn, mode, index))
+      )(CountryOfRoutingDomain.userAnswersReader(index)(Nil))
     }
+
 }

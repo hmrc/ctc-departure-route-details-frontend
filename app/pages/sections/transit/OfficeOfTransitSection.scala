@@ -28,4 +28,5 @@ case class OfficeOfTransitSection(index: Index) extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CheckOfficeOfTransitAnswersController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

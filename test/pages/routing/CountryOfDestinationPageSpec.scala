@@ -73,4 +73,5 @@ class CountryOfDestinationPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

@@ -31,4 +31,5 @@ case object AddAnotherOfficeOfExitPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherOfficeOfExitController.onPageLoad(userAnswers.lrn, mode))
+
 }

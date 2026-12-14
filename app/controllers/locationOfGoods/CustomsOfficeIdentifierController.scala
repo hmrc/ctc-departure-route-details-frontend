@@ -34,15 +34,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsOfficeIdentifierController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: LocationOfGoodsNavigatorProvider,
-  actions: Actions,
-  formProvider: OfficeFormProvider,
-  customsOfficesService: CustomsOfficesService,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: CustomsOfficeIdentifierView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: LocationOfGoodsNavigatorProvider,
+    actions: Actions,
+    formProvider: OfficeFormProvider,
+    customsOfficesService: CustomsOfficesService,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: CustomsOfficeIdentifierView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,43 +50,40 @@ class CustomsOfficeIdentifierController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(OfficeOfDeparturePage))
-    .async {
-      implicit request =>
-        val office = request.arg
-        customsOfficesService.getCustomsOfficesOfDepartureForCountry(office.countryId).map {
-          customsOfficeList =>
-            val form = formProvider("locationOfGoods.customsOfficeIdentifier", customsOfficeList)
-            val preparedForm = request.userAnswers.get(CustomsOfficeIdentifierPage) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, customsOfficeList.values, mode))
+    .async { implicit request =>
+      val office = request.arg
+      customsOfficesService.getCustomsOfficesOfDepartureForCountry(office.countryId).map { customsOfficeList =>
+        val form = formProvider("locationOfGoods.customsOfficeIdentifier", customsOfficeList)
+        val preparedForm = request.userAnswers.get(CustomsOfficeIdentifierPage) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, lrn, customsOfficeList.values, mode))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(OfficeOfDeparturePage))
-    .async {
-      implicit request =>
-        val office = request.arg
-        customsOfficesService.getCustomsOfficesOfDepartureForCountry(office.countryId).flatMap {
-          customsOfficeList =>
-            val form = formProvider("locationOfGoods.customsOfficeIdentifier", customsOfficeList)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, customsOfficeList.values, mode))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                  CustomsOfficeIdentifierPage
-                    .writeToUserAnswers(value)
-                    .updateTask()
-                    .writeToSession(sessionRepository)
-                    .navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      val office = request.arg
+      customsOfficesService.getCustomsOfficesOfDepartureForCountry(office.countryId).flatMap { customsOfficeList =>
+        val form = formProvider("locationOfGoods.customsOfficeIdentifier", customsOfficeList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, customsOfficeList.values, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              CustomsOfficeIdentifierPage
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

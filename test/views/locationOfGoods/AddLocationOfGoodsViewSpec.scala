@@ -29,21 +29,26 @@ class AddLocationOfGoodsViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "locationOfGoods.addLocationOfGoods"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is where Customs will carry out any physical checks.")
+  behave.like(pageWithContent("p", "This is where Customs will carry out any physical checks."))
 
-  behave like pageWithHint("Adding a location of goods is optional.")
+  behave.like(pageWithHint("Adding a location of goods is optional."))
 
-  behave like pageWithContent("p", "For goods not present at a customs office, this is their location at the time they are declared.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "For goods not present at a customs office, this is their location at the time they are declared."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -62,4 +62,5 @@ class CountryPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

@@ -47,7 +47,7 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
   private val mode         = NormalMode
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
-  private lazy val officeOfExitRoute                           = routes.OfficeOfExitController.onPageLoad(lrn, index, mode).url
+  private lazy val officeOfExitRoute = routes.OfficeOfExitController.onPageLoad(lrn, index, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -61,7 +61,8 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
 
       setExistingUserAnswers(baseAnswers)
 
@@ -79,7 +80,8 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
 
       val userAnswers = baseAnswers.setValue(OfficeOfExitPage(index), customsOffice1)
       setExistingUserAnswers(userAnswers)
@@ -100,7 +102,8 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
       setExistingUserAnswers(baseAnswers)
@@ -117,7 +120,8 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfExitForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
 
       setExistingUserAnswers(baseAnswers)
 
@@ -160,4 +164,5 @@ class OfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixture
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

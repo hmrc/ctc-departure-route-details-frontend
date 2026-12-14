@@ -31,7 +31,7 @@ class LockActionSpec extends SpecBase with AppWithDefaultMockFixtures {
 
   val dataRequest: DataRequest[AnyContent] = DataRequest(fakeRequest, eoriNumber, emptyUserAnswers)
 
-  final private val mockLockService = mock[LockService]
+  private final val mockLockService = mock[LockService]
 
   def harness(actionProvider: LockActionProvider): Result =
     actionProvider()

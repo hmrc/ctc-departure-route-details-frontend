@@ -26,517 +26,476 @@ import models.Mode
 import models.reference.Country
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.loadingAndUnloading.{loading, unloading, AddPlaceOfUnloadingPage}
+import pages.loadingAndUnloading.{AddPlaceOfUnloadingPage, loading, unloading}
 import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.*
 import utils.cyaHelpers.loadingAndUnloading.LoadingAndUnloadingCheckYourAnswersHelper
 
-class LoadingAndUnloadingCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class LoadingAndUnloadingCheckYourAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "LoadingAndUnloadingCheckYourAnswersHelper" - {
 
     "addLoading" - {
       "must return None" - {
-        "when AddLoadingYesNoPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addLoading
-              result must not be defined
+        "when AddLoadingYesNoPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addLoading
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddLoadingYesNoPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(AddPlaceOfLoadingYesNoPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addLoading
+        "when AddLoadingYesNoPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(AddPlaceOfLoadingYesNoPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addLoading
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add a place of loading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingAndUnloadingRoutes.AddPlaceOfLoadingYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add a place of loading"),
-                          attributes = Map("id" -> "change-add-loading")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add a place of loading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href =
+                          loadingAndUnloadingRoutes.AddPlaceOfLoadingYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want to add a place of loading"),
+                        attributes = Map("id" -> "change-add-loading")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addLoadingUnLocode" - {
       "must return None" - {
-        "when AddUnLocodeYesNoPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addLoadingUnLocode
-              result must not be defined
+        "when AddUnLocodeYesNoPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addLoadingUnLocode
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddUnLocodeYesNoPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(loading.AddUnLocodeYesNoPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addLoadingUnLocode
+        "when AddUnLocodeYesNoPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(loading.AddUnLocodeYesNoPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addLoadingUnLocode
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add a UN/LOCODE for the place of loading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingRoutes.AddUnLocodeYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want a UN/LOCODE for the place of loading"),
-                          attributes = Map("id" -> "change-add-loading-un-locode")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add a UN/LOCODE for the place of loading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = loadingRoutes.AddUnLocodeYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want a UN/LOCODE for the place of loading"),
+                        attributes = Map("id" -> "change-add-loading-un-locode")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "loadingUnLocode" - {
       "must return None" - {
-        "when UnLocodePage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.loadingUnLocode
-              result must not be defined
+        "when UnLocodePage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.loadingUnLocode
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when UnLocodePage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[String]) {
-            (mode, unLocode) =>
-              val answers = emptyUserAnswers.setValue(loading.UnLocodePage, unLocode)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.loadingUnLocode
+        "when UnLocodePage is defined" in
+          forAll(arbitrary[Mode], arbitrary[String]) { (mode, unLocode) =>
+            val answers = emptyUserAnswers.setValue(loading.UnLocodePage, unLocode)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.loadingUnLocode
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("UN/LOCODE".toText),
-                  value = Value(unLocode.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingRoutes.UnLocodeController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("UN/LOCODE for the place of loading"),
-                          attributes = Map("id" -> "change-loading-un-locode")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("UN/LOCODE".toText),
+                value = Value(unLocode.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = loadingRoutes.UnLocodeController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("UN/LOCODE for the place of loading"),
+                        attributes = Map("id" -> "change-loading-un-locode")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addLoadingCountryAndLocation" - {
       "must return None" - {
-        "when AddExtraInformationYesNoPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addLoadingCountryAndLocation
-              result must not be defined
+        "when AddExtraInformationYesNoPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addLoadingCountryAndLocation
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddExtraInformationYesNoPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(loading.AddExtraInformationYesNoPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addLoadingCountryAndLocation
+        "when AddExtraInformationYesNoPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(loading.AddExtraInformationYesNoPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addLoadingCountryAndLocation
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add extra information for the place of loading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingRoutes.AddExtraInformationYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add extra information for the place of loading"),
-                          attributes = Map("id" -> "change-add-loading-country-and-location")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add extra information for the place of loading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = loadingRoutes.AddExtraInformationYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want to add extra information for the place of loading"),
+                        attributes = Map("id" -> "change-add-loading-country-and-location")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "loadingCountry" - {
       "must return None" - {
-        "when CountryPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.loadingCountry
-              result must not be defined
+        "when CountryPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.loadingCountry
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when CountryPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[Country]) {
-            (mode, country) =>
-              val answers = emptyUserAnswers.setValue(loading.CountryPage, country)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.loadingCountry
+        "when CountryPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[Country]) { (mode, country) =>
+            val answers = emptyUserAnswers.setValue(loading.CountryPage, country)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.loadingCountry
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Country".toText),
-                  value = Value(country.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingRoutes.CountryController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("country for the place of loading"),
-                          attributes = Map("id" -> "change-loading-country")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Country".toText),
+                value = Value(country.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = loadingRoutes.CountryController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("country for the place of loading"),
+                        attributes = Map("id" -> "change-loading-country")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "loadingLocation" - {
       "must return None" - {
-        "when LocationPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.loadingLocation
-              result must not be defined
+        "when LocationPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.loadingLocation
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when LocationPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[String]) {
-            (mode, location) =>
-              val answers = emptyUserAnswers.setValue(loading.LocationPage, location)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.loadingLocation
+        "when LocationPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[String]) { (mode, location) =>
+            val answers = emptyUserAnswers.setValue(loading.LocationPage, location)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.loadingLocation
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Location".toText),
-                  value = Value(location.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingRoutes.LocationController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("location for the place of loading"),
-                          attributes = Map("id" -> "change-loading-location")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Location".toText),
+                value = Value(location.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = loadingRoutes.LocationController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("location for the place of loading"),
+                        attributes = Map("id" -> "change-loading-location")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addPlaceOfUnloading" - {
       "must return None" - {
-        "when AddPlaceOfUnloadingPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addPlaceOfUnloading
-              result must not be defined
+        "when AddPlaceOfUnloadingPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addPlaceOfUnloading
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddPlaceOfUnloadingPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(AddPlaceOfUnloadingPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addPlaceOfUnloading
+        "when AddPlaceOfUnloadingPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(AddPlaceOfUnloadingPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addPlaceOfUnloading
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add a place of unloading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = loadingAndUnloadingRoutes.AddPlaceOfUnloadingController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add a place of unloading"),
-                          attributes = Map("id" -> "change-add-place-of-unloading")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add a place of unloading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href =
+                          loadingAndUnloadingRoutes.AddPlaceOfUnloadingController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want to add a place of unloading"),
+                        attributes = Map("id" -> "change-add-place-of-unloading")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addUnloadingUnLocode" - {
       "must return None" - {
-        "when AddUnLocodeYesNoPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addUnloadingUnLocode
-              result must not be defined
+        "when AddUnLocodeYesNoPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addUnloadingUnLocode
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddUnLocodeYesNoPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(unloading.UnLocodeYesNoPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addUnloadingUnLocode
+        "when AddUnLocodeYesNoPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(unloading.UnLocodeYesNoPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addUnloadingUnLocode
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add a UN/LOCODE for the place of unloading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = unloadingRoutes.AddUnLocodeYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add a UN/LOCODE for the place of unloading"),
-                          attributes = Map("id" -> "change-add-unloading-un-locode")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add a UN/LOCODE for the place of unloading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = unloadingRoutes.AddUnLocodeYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want to add a UN/LOCODE for the place of unloading"),
+                        attributes = Map("id" -> "change-add-unloading-un-locode")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "unloadingUnLocode" - {
       "must return None" - {
-        "when UnLocodePage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.unloadingUnLocode
-              result must not be defined
+        "when UnLocodePage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.unloadingUnLocode
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when UnLocodePage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[String]) {
-            (mode, unLocode) =>
-              val answers = emptyUserAnswers.setValue(unloading.UnLocodePage, unLocode)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.unloadingUnLocode
+        "when UnLocodePage is defined" in
+          forAll(arbitrary[Mode], arbitrary[String]) { (mode, unLocode) =>
+            val answers = emptyUserAnswers.setValue(unloading.UnLocodePage, unLocode)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.unloadingUnLocode
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("UN/LOCODE".toText),
-                  value = Value(unLocode.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = unloadingRoutes.UnLocodeController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("UN/LOCODE for the place of unloading"),
-                          attributes = Map("id" -> "change-unloading-un-locode")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("UN/LOCODE".toText),
+                value = Value(unLocode.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = unloadingRoutes.UnLocodeController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("UN/LOCODE for the place of unloading"),
+                        attributes = Map("id" -> "change-unloading-un-locode")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addUnloadingCountryAndLocation" - {
       "must return None" - {
-        "when AddExtraInformationYesNoPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addUnloadingCountryAndLocation
-              result must not be defined
+        "when AddExtraInformationYesNoPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addUnloadingCountryAndLocation
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddExtraInformationYesNoPage is defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(unloading.AddExtraInformationYesNoPage, true)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addUnloadingCountryAndLocation
+        "when AddExtraInformationYesNoPage is defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(unloading.AddExtraInformationYesNoPage, true)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addUnloadingCountryAndLocation
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add extra information for the place of unloading?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = unloadingRoutes.AddExtraInformationYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add extra information for the place of unloading"),
-                          attributes = Map("id" -> "change-add-unloading-country-and-location")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add extra information for the place of unloading?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = unloadingRoutes.AddExtraInformationYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if you want to add extra information for the place of unloading"),
+                        attributes = Map("id" -> "change-add-unloading-country-and-location")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "unloadingCountry" - {
       "must return None" - {
-        "when CountryPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.unloadingCountry
-              result must not be defined
+        "when CountryPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.unloadingCountry
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when CountryPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[Country]) {
-            (mode, country) =>
-              val answers = emptyUserAnswers.setValue(unloading.CountryPage, country)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.unloadingCountry
+        "when CountryPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[Country]) { (mode, country) =>
+            val answers = emptyUserAnswers.setValue(unloading.CountryPage, country)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.unloadingCountry
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Country".toText),
-                  value = Value(country.toString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = unloadingRoutes.CountryController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("country for the place of unloading"),
-                          attributes = Map("id" -> "change-unloading-country")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Country".toText),
+                value = Value(country.toString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = unloadingRoutes.CountryController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("country for the place of unloading"),
+                        attributes = Map("id" -> "change-unloading-country")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "unloadingLocation" - {
       "must return None" - {
-        "when PlaceOfUnloadingLocationPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.unloadingLocation
-              result must not be defined
+        "when PlaceOfUnloadingLocationPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new LoadingAndUnloadingCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.unloadingLocation
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when PlaceOfUnloadingLocationPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[String]) {
-            (mode, location) =>
-              val answers = emptyUserAnswers.setValue(unloading.LocationPage, location)
-              val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
-              val result  = helper.unloadingLocation
+        "when PlaceOfUnloadingLocationPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[String]) { (mode, location) =>
+            val answers = emptyUserAnswers.setValue(unloading.LocationPage, location)
+            val helper  = new LoadingAndUnloadingCheckYourAnswersHelper(answers, mode)
+            val result  = helper.unloadingLocation
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Location".toText),
-                  value = Value(location.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = unloadingRoutes.LocationController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("location for the place of unloading"),
-                          attributes = Map("id" -> "change-unloading-location")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Location".toText),
+                value = Value(location.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = unloadingRoutes.LocationController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("location for the place of unloading"),
+                        attributes = Map("id" -> "change-unloading-location")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
   }
+
 }

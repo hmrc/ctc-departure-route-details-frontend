@@ -32,13 +32,13 @@ trait UserAnswersEntryGenerators {
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = generateRouteDetailsAnswer
 
   private def generateRouteDetailsAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateExternalAnswer orElse
-      generateSpecificCircumstanceIndicatorAnswer orElse
-      generateRoutingAnswer orElse
-      generateTransitAnswer orElse
-      generateExitAnswer orElse
-      generateLocationOfGoodsAnswer orElse
-      generateLoadingAndUnloadingAnswer
+    generateExternalAnswer
+      .orElse(generateSpecificCircumstanceIndicatorAnswer)
+      .orElse(generateRoutingAnswer)
+      .orElse(generateTransitAnswer)
+      .orElse(generateExitAnswer)
+      .orElse(generateLocationOfGoodsAnswer)
+      .orElse(generateLoadingAndUnloadingAnswer)
 
   private def generateExternalAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.external.*
@@ -112,9 +112,7 @@ trait UserAnswersEntryGenerators {
         case AddContactYesNoPage    => arbitrary[Boolean].map(JsBoolean)
       }
 
-      pf orElse
-        generateLocationOfGoodsIdentifierAnswer orElse
-        generateLocationOfGoodsContactAnswer
+      pf.orElse(generateLocationOfGoodsIdentifierAnswer).orElse(generateLocationOfGoodsContactAnswer)
     }
   }
 
@@ -144,13 +142,11 @@ trait UserAnswersEntryGenerators {
   private def generateLoadingAndUnloadingAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.loadingAndUnloading.*
     {
-      val pf: PartialFunction[Gettable[?], Gen[JsValue]] = {
-        case AddPlaceOfUnloadingPage => arbitrary[Boolean].map(JsBoolean)
+      val pf: PartialFunction[Gettable[?], Gen[JsValue]] = { case AddPlaceOfUnloadingPage =>
+        arbitrary[Boolean].map(JsBoolean)
       }
 
-      generateLoadingAnswer orElse
-        pf orElse
-        generateUnloadingAnswer
+      generateLoadingAnswer.orElse(pf).orElse(generateUnloadingAnswer)
     }
   }
 
@@ -177,4 +173,5 @@ trait UserAnswersEntryGenerators {
       case LocationPage                 => Gen.alphaNumStr.map(JsString.apply)
     }
   }
+
 }

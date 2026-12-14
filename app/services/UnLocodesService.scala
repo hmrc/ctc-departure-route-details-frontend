@@ -25,8 +25,8 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.matching.Regex
 
 class UnLocodesService @Inject() (
-  appConfig: FrontendAppConfig,
-  referenceDataConnector: ReferenceDataConnector
+    appConfig: FrontendAppConfig,
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   val regex: Regex = "^[A-Z0-9]{5}$".r
@@ -39,4 +39,5 @@ class UnLocodesService @Inject() (
         .getUnLocode(unLocode)
         .map(_.isDefined)
     }
+
 }

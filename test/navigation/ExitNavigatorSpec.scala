@@ -32,14 +32,12 @@ class ExitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with Sc
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to exit check your answers" in {
-          forAll(arbitraryExitAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(answers.lrn, mode))
+        "must redirect to exit check your answers" in
+          forAll(arbitraryExitAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(answers.lrn, mode))
           }
-        }
       }
     }
 
@@ -50,15 +48,14 @@ class ExitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with Sc
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to route details check your answers" in {
-          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
+        "must redirect to route details check your answers" in
+          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
           }
-        }
       }
     }
   }
+
 }

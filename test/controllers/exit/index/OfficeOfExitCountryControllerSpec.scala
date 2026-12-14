@@ -167,7 +167,9 @@ class OfficeOfExitCountryControllerSpec extends SpecBase with AppWithDefaultMock
       val request = FakeRequest(POST, officeOfExitCountryRoute).withFormUrlEncodedBody((field, country1.code.code))
 
       val boundForm = form
-        .withError(FormError(field, "This country does not have any offices of exit for transit. Select another country."))
+        .withError(
+          FormError(field, "This country does not have any offices of exit for transit. Select another country.")
+        )
 
       val result = route(app, request).value
 
@@ -205,4 +207,5 @@ class OfficeOfExitCountryControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

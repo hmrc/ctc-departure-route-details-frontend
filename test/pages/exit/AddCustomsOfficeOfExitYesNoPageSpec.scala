@@ -31,20 +31,19 @@ class AddCustomsOfficeOfExitYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must remove exit section" in {
-          forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) {
-            ua =>
-              val preChange = ua
-                .setValue(AddCustomsOfficeOfExitYesNoPage, true)
+        "must remove exit section" in
+          forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) { ua =>
+            val preChange = ua
+              .setValue(AddCustomsOfficeOfExitYesNoPage, true)
 
-              preChange.get(OfficeOfExitPage(index)) must be(defined)
+            preChange.get(OfficeOfExitPage(index)) must be(defined)
 
-              val postChange = preChange.setValue(AddCustomsOfficeOfExitYesNoPage, false)
+            val postChange = preChange.setValue(AddCustomsOfficeOfExitYesNoPage, false)
 
-              postChange.get(OfficeOfExitPage(index)) mustNot be(defined)
+            postChange.get(OfficeOfExitPage(index)) mustNot be(defined)
           }
-        }
       }
     }
   }
+
 }

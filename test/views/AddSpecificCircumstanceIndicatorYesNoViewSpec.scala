@@ -29,19 +29,24 @@ class AddSpecificCircumstanceIndicatorYesNoViewSpec extends YesNoViewBehaviours 
 
   override val prefix: String = "addSpecificCircumstanceIndicatorYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details")
+  behave.like(pageWithSectionCaption("Route details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This means you are an Authorised Economic Operator or use express consignments for exit summary declarations (EXS).")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means you are an Authorised Economic Operator or use express consignments for exit summary declarations (EXS)."
+    )
+  )
 
-  behave like pageWithHint("Adding a specific circumstance indicator is optional.")
+  behave.like(pageWithHint("Adding a specific circumstance indicator is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

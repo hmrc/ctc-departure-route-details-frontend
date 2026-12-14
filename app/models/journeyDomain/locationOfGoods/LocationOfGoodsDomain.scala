@@ -36,26 +36,25 @@ sealed trait LocationOfGoodsDomain extends JourneyDomainModel {
 object LocationOfGoodsDomain {
 
   implicit val userAnswersReader: Read[LocationOfGoodsDomain] =
-    UserAnswersReader.readInferred(LocationTypePage, InferredLocationTypePage).to {
-      typeOfLocation =>
-        UserAnswersReader.readInferred(IdentificationPage, InferredIdentificationPage).to {
-          _.qualifier match {
-            case CustomsOfficeIdentifier       => LocationOfGoodsV.userAnswersReader(typeOfLocation)
-            case EoriNumberIdentifier          => LocationOfGoodsX.userAnswersReader(typeOfLocation)
-            case AuthorisationNumberIdentifier => LocationOfGoodsY.userAnswersReader(typeOfLocation)
-            case UnlocodeIdentifier            => LocationOfGoodsU.userAnswersReader(typeOfLocation)
-            case CoordinatesIdentifier         => LocationOfGoodsW.userAnswersReader(typeOfLocation)
-            case AddressIdentifier             => LocationOfGoodsZ.userAnswersReader(typeOfLocation)
-            case x                             => throw new Exception(s"Unexpected Location of goods identifier value $x")
-          }
+    UserAnswersReader.readInferred(LocationTypePage, InferredLocationTypePage).to { typeOfLocation =>
+      UserAnswersReader.readInferred(IdentificationPage, InferredIdentificationPage).to {
+        _.qualifier match {
+          case CustomsOfficeIdentifier       => LocationOfGoodsV.userAnswersReader(typeOfLocation)
+          case EoriNumberIdentifier          => LocationOfGoodsX.userAnswersReader(typeOfLocation)
+          case AuthorisationNumberIdentifier => LocationOfGoodsY.userAnswersReader(typeOfLocation)
+          case UnlocodeIdentifier            => LocationOfGoodsU.userAnswersReader(typeOfLocation)
+          case CoordinatesIdentifier         => LocationOfGoodsW.userAnswersReader(typeOfLocation)
+          case AddressIdentifier             => LocationOfGoodsZ.userAnswersReader(typeOfLocation)
+          case x                             => throw new Exception(s"Unexpected Location of goods identifier value $x")
         }
+      }
     }
 
 }
 
 case class LocationOfGoodsV(
-  typeOfLocation: LocationType,
-  customsOffice: CustomsOffice
+    typeOfLocation: LocationType,
+    customsOffice: CustomsOffice
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsV {
@@ -64,95 +63,106 @@ object LocationOfGoodsV {
     RichTuple2(
       (UserAnswersReader.success(typeOfLocation), CustomsOfficeIdentifierPage.reader)
     ).map(LocationOfGoodsV.apply)
+
 }
 
 case class LocationOfGoodsX(
-  typeOfLocation: LocationType,
-  identificationNumber: String,
-  additionalIdentifier: Option[String],
-  override val additionalContact: Option[AdditionalContactDomain]
+    typeOfLocation: LocationType,
+    identificationNumber: String,
+    additionalIdentifier: Option[String],
+    override val additionalContact: Option[AdditionalContactDomain]
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsX {
 
   def userAnswersReader(typeOfLocation: LocationType): Read[LocationOfGoodsDomain] =
     RichTuple4(
-      (UserAnswersReader.success(typeOfLocation),
-       EoriPage.reader,
-       AddIdentifierYesNoPage.filterOptionalDependent(identity)(AdditionalIdentifierPage.reader),
-       AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
+      (
+        UserAnswersReader.success(typeOfLocation),
+        EoriPage.reader,
+        AddIdentifierYesNoPage.filterOptionalDependent(identity)(AdditionalIdentifierPage.reader),
+        AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
       )
     ).map(LocationOfGoodsX.apply)
+
 }
 
 case class LocationOfGoodsY(
-  typeOfLocation: LocationType,
-  authorisationNumber: String,
-  additionalIdentifier: Option[String],
-  override val additionalContact: Option[AdditionalContactDomain]
+    typeOfLocation: LocationType,
+    authorisationNumber: String,
+    additionalIdentifier: Option[String],
+    override val additionalContact: Option[AdditionalContactDomain]
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsY {
 
   def userAnswersReader(typeOfLocation: LocationType): Read[LocationOfGoodsDomain] =
     RichTuple4(
-      (UserAnswersReader.success(typeOfLocation),
-       AuthorisationNumberPage.reader,
-       AddIdentifierYesNoPage.filterOptionalDependent(identity)(AdditionalIdentifierPage.reader),
-       AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
+      (
+        UserAnswersReader.success(typeOfLocation),
+        AuthorisationNumberPage.reader,
+        AddIdentifierYesNoPage.filterOptionalDependent(identity)(AdditionalIdentifierPage.reader),
+        AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
       )
     ).map(LocationOfGoodsY.apply)
+
 }
 
 case class LocationOfGoodsW(
-  typeOfLocation: LocationType,
-  coordinates: Coordinates,
-  override val additionalContact: Option[AdditionalContactDomain]
+    typeOfLocation: LocationType,
+    coordinates: Coordinates,
+    override val additionalContact: Option[AdditionalContactDomain]
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsW {
 
   def userAnswersReader(typeOfLocation: LocationType): Read[LocationOfGoodsDomain] =
     RichTuple3(
-      (UserAnswersReader.success(typeOfLocation),
-       CoordinatesPage.reader,
-       AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
+      (
+        UserAnswersReader.success(typeOfLocation),
+        CoordinatesPage.reader,
+        AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
       )
     ).map(LocationOfGoodsW.apply)
+
 }
 
 case class LocationOfGoodsZ(
-  typeOfLocation: LocationType,
-  country: Country,
-  address: DynamicAddress,
-  override val additionalContact: Option[AdditionalContactDomain]
+    typeOfLocation: LocationType,
+    country: Country,
+    address: DynamicAddress,
+    override val additionalContact: Option[AdditionalContactDomain]
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsZ {
 
   def userAnswersReader(typeOfLocation: LocationType): Read[LocationOfGoodsDomain] =
     RichTuple4(
-      (UserAnswersReader.success(typeOfLocation),
-       CountryPage.reader,
-       AddressPage.reader,
-       AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
+      (
+        UserAnswersReader.success(typeOfLocation),
+        CountryPage.reader,
+        AddressPage.reader,
+        AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
       )
     ).map(LocationOfGoodsZ.apply)
+
 }
 
 case class LocationOfGoodsU(
-  typeOfLocation: LocationType,
-  unLocode: String,
-  override val additionalContact: Option[AdditionalContactDomain]
+    typeOfLocation: LocationType,
+    unLocode: String,
+    override val additionalContact: Option[AdditionalContactDomain]
 ) extends LocationOfGoodsDomain
 
 object LocationOfGoodsU {
 
   def userAnswersReader(typeOfLocation: LocationType): Read[LocationOfGoodsDomain] =
     RichTuple3(
-      (UserAnswersReader.success(typeOfLocation),
-       UnLocodePage.reader,
-       AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
+      (
+        UserAnswersReader.success(typeOfLocation),
+        UnLocodePage.reader,
+        AddContactYesNoPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader)
       )
     ).map(LocationOfGoodsU.apply)
+
 }

@@ -40,5 +40,7 @@ object RemoveOfficeOfExitViewModel {
 
     def apply(userAnswers: UserAnswers, index: Index): RemoveOfficeOfExitViewModel =
       new RemoveOfficeOfExitViewModel(userAnswers.get(OfficeOfExitPage(index)))
+
   }
+
 }

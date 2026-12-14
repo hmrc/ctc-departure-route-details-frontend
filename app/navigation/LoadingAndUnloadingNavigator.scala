@@ -24,7 +24,8 @@ import models.{CheckMode, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class LoadingAndUnloadingNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends LoadingAndUnloadingNavigatorProvider {
+class LoadingAndUnloadingNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends LoadingAndUnloadingNavigatorProvider {
 
   def apply(mode: Mode): UserAnswersNavigator =
     mode match {
@@ -33,6 +34,7 @@ class LoadingAndUnloadingNavigatorProviderImpl @Inject() (implicit config: Front
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait LoadingAndUnloadingNavigatorProvider {
@@ -40,10 +42,12 @@ trait LoadingAndUnloadingNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class LoadingAndUnloadingNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class LoadingAndUnloadingNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = LoadingAndUnloadingDomain
 
-  implicit override val reader: UserAnswersReader[LoadingAndUnloadingDomain] =
+  override implicit val reader: UserAnswersReader[LoadingAndUnloadingDomain] =
     LoadingAndUnloadingDomain.userAnswersReader.apply(Nil)
+
 }

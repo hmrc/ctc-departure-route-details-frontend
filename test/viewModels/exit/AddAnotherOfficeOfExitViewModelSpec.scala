@@ -24,42 +24,42 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.exit.AddAnotherOfficeOfExitViewModel.AddAnotherOfficeOfExitViewModelProvider
 
-class AddAnotherOfficeOfExitViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherOfficeOfExitViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one office of exit" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryOfficeOfExitAnswers(emptyUserAnswers, index).sample.value
+    "when there is one office of exit" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryOfficeOfExitAnswers(emptyUserAnswers, index).sample.value
 
-          val result = new AddAnotherOfficeOfExitViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherOfficeOfExitViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 office of exit for transit"
-          result.heading mustEqual "You have added 1 office of exit for transit"
-          result.legend mustEqual "Do you want to add another office of exit for transit?"
-          result.maxLimitLabel mustEqual "You cannot add any more offices of exit for transit. To add another office, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 office of exit for transit"
+        result.heading mustEqual "You have added 1 office of exit for transit"
+        result.legend mustEqual "Do you want to add another office of exit for transit?"
+        result.maxLimitLabel mustEqual "You cannot add any more offices of exit for transit. To add another office, you need to remove one first."
       }
-    }
 
     "when there are multiple offices of exit" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxOfficesOfExit)) {
-        (mode, count) =>
-          val userAnswers = (0 until count).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryOfficeOfExitAnswers(acc, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxOfficesOfExit)) { (mode, count) =>
+        val userAnswers = (0 until count).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryOfficeOfExitAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherOfficeOfExitViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherOfficeOfExitViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual count
-          result.title mustEqual s"You have added ${formatter.format(count)} offices of exit for transit"
-          result.heading mustEqual s"You have added ${formatter.format(count)} offices of exit for transit"
-          result.legend mustEqual "Do you want to add another office of exit for transit?"
-          result.maxLimitLabel mustEqual "You cannot add any more offices of exit for transit. To add another office, you need to remove one first."
+        result.listItems.length mustEqual count
+        result.title mustEqual s"You have added ${formatter.format(count)} offices of exit for transit"
+        result.heading mustEqual s"You have added ${formatter.format(count)} offices of exit for transit"
+        result.legend mustEqual "Do you want to add another office of exit for transit?"
+        result.maxLimitLabel mustEqual "You cannot add any more offices of exit for transit. To add another office, you need to remove one first."
       }
     }
   }

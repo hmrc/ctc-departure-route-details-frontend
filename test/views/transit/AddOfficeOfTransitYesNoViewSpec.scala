@@ -29,17 +29,19 @@ class AddOfficeOfTransitYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transit.addOfficeOfTransitYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You must add an office of transit every time your goods enter a new customs territory.")
+  behave.like(
+    pageWithContent("p", "You must add an office of transit every time your goods enter a new customs territory.")
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -32,4 +32,5 @@ case class OfficeOfExitPage(index: Index) extends QuestionPage[CustomsOffice] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.OfficeOfExitController.onPageLoad(userAnswers.lrn, index, mode))
+
 }

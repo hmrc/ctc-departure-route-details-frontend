@@ -151,4 +151,5 @@ class CountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -28,4 +28,5 @@ case class OfficeOfExitSection(index: Index) extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CheckOfficeOfExitAnswersController.onPageLoad(userAnswers.lrn, index, mode))
+
 }

@@ -39,4 +39,5 @@ case object AddExtraInformationYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(LoadingLocationSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

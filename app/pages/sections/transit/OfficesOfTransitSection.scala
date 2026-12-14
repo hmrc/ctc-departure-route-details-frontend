@@ -33,20 +33,18 @@ case object OfficesOfTransitSection extends AddAnotherSection {
   override val addAnotherPage: AddAnotherPage = AddAnotherOfficeOfTransitPage
 
   def atLeastOneOfficeOfTransitIsNotInCL147: Read[Boolean] =
-    this.arrayReader.apply(_).map(_.to(_.value.length)).flatMap {
-      case ReaderSuccess(numberOfOfficesOfTransit, pages) =>
-        (0 until numberOfOfficesOfTransit)
-          .foldLeft(UserAnswersReader.success(false)) {
-            (acc, index) =>
-              RichTuple2(
-                (acc, OfficeOfTransitInCL147Page(Index(index)).reader)
-              ).to {
-                case (areAnyOfficesOfTransitNotInCL147, isThisOfficeOfTransitInCL147) =>
-                  pages =>
-                    val result = areAnyOfficesOfTransitNotInCL147 || !isThisOfficeOfTransitInCL147
-                    ReaderSuccess(result, pages).toUserAnswersReader
-              }
+    this.arrayReader.apply(_).map(_.to(_.value.length)).flatMap { case ReaderSuccess(numberOfOfficesOfTransit, pages) =>
+      (0 until numberOfOfficesOfTransit)
+        .foldLeft(UserAnswersReader.success(false)) { (acc, index) =>
+          RichTuple2(
+            (acc, OfficeOfTransitInCL147Page(Index(index)).reader)
+          ).to { case (areAnyOfficesOfTransitNotInCL147, isThisOfficeOfTransitInCL147) =>
+            pages =>
+              val result = areAnyOfficesOfTransitNotInCL147 || !isThisOfficeOfTransitInCL147
+              ReaderSuccess(result, pages).toUserAnswersReader
           }
-          .apply(pages)
+        }
+        .apply(pages)
     }
+
 }

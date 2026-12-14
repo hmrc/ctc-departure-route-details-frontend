@@ -28,4 +28,5 @@ case class CountryOfRoutingSection(index: Index) extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherCountryOfRoutingController.onPageLoad(userAnswers.lrn, mode))
+
 }

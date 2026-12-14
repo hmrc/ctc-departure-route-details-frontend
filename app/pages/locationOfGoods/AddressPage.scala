@@ -31,4 +31,5 @@ case object AddressPage extends QuestionPage[DynamicAddress] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddressController.onPageLoad(userAnswers.lrn, mode))
+
 }

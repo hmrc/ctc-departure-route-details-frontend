@@ -35,17 +35,17 @@ class CheckOfficeOfExitAnswersViewSpec extends CheckYourAnswersViewBehaviours {
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[CheckOfficeOfExitAnswersView].apply(lrn, index, mode, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.CheckOfficeOfExitAnswersController.onSubmit(lrn, index, mode).url)
+  behave.like(pageWithFormAction(routes.CheckOfficeOfExitAnswersController.onSubmit(lrn, index, mode).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

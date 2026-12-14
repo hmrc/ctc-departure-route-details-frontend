@@ -30,7 +30,7 @@ class DateTimeFormProvider @Inject() extends Mappings {
   def apply(prefix: String, minimumDate: LocalDate, maximumDate: LocalDate): Form[DateTime] =
     Form(
       mapping(
-        "date" -> {
+        "date" ->
           localDate(
             invalidKey = s"$prefix.date.error.invalid",
             requiredKey = s"$prefix.date.error.required"
@@ -45,16 +45,13 @@ class DateTimeFormProvider @Inject() extends Mappings {
               s"$prefix.date.error.pastDate",
               minimumDate.minusDays(1).formatAsString +: LocalDateFormatter.fieldKeys*
             )
-          )
-        },
-        "time" -> {
+          ),
+        "time" ->
           localTime(
             invalidKey = s"$prefix.time.error.invalid",
             requiredKey = s"$prefix.time.error.required"
           )
-        }
-      )(DateTime.apply)(
-        dt => Some(Tuple.fromProductTyped(dt))
-      )
+      )(DateTime.apply)(dt => Some(Tuple.fromProductTyped(dt)))
     )
+
 }

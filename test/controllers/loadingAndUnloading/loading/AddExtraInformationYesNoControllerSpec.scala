@@ -140,4 +140,5 @@ class AddExtraInformationYesNoControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

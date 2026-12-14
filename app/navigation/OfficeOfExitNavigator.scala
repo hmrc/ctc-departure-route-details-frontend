@@ -24,7 +24,8 @@ import models.journeyDomain.exit.OfficeOfExitDomain
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class OfficeOfExitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends OfficeOfExitNavigatorProvider {
+class OfficeOfExitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends OfficeOfExitNavigatorProvider {
 
   def apply(mode: Mode, index: Index): UserAnswersNavigator =
     mode match {
@@ -33,6 +34,7 @@ class OfficeOfExitNavigatorProviderImpl @Inject() (implicit config: FrontendAppC
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait OfficeOfExitNavigatorProvider {
@@ -41,13 +43,14 @@ trait OfficeOfExitNavigatorProvider {
 }
 
 class OfficeOfExitNavigator(
-  override val mode: Mode,
-  index: Index
+    override val mode: Mode,
+    index: Index
 )(implicit override val config: FrontendAppConfig)
     extends UserAnswersNavigator {
 
   override type T = OfficeOfExitDomain
 
-  implicit override val reader: UserAnswersReader[OfficeOfExitDomain] =
+  override implicit val reader: UserAnswersReader[OfficeOfExitDomain] =
     OfficeOfExitDomain.userAnswersReader(index).apply(Nil)
+
 }

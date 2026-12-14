@@ -120,7 +120,8 @@ class UnLocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       val request = FakeRequest(POST, unLocodeRoute)
         .withFormUrlEncodedBody(("value", unknownAnswer))
 
-      val boundForm = form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
+      val boundForm =
+        form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
 
       val result = route(app, request).value
 
@@ -175,4 +176,5 @@ class UnLocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

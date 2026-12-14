@@ -24,7 +24,12 @@ import models.Index
 import models.journeyDomain.UserAnswersReader
 import models.reference.{Country, CustomsOffice}
 import org.scalacheck.Arbitrary.arbitrary
-import pages.external.{DeclarationTypePage, OfficeOfDepartureInCL112Page, OfficeOfDeparturePage, SecurityDetailsTypePage}
+import pages.external.{
+  DeclarationTypePage,
+  OfficeOfDepartureInCL112Page,
+  OfficeOfDeparturePage,
+  SecurityDetailsTypePage
+}
 import pages.routing.*
 import pages.routing.index.{CountryOfRoutingInCL112Page, CountryOfRoutingPage}
 import pages.sections.transit.OfficeOfTransitSection
@@ -117,7 +122,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
         val expectedResult = TransitDomain(
           isT2DeclarationType = None,
-          officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+          officesOfTransit =
+            Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
         )
 
         val result = UserAnswersReader[TransitDomain](
@@ -152,7 +158,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
           val expectedResult = TransitDomain(
             isT2DeclarationType = Some(true),
-            officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+            officesOfTransit =
+              Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
           )
 
           val result = UserAnswersReader[TransitDomain](
@@ -187,7 +194,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
             val expectedResult = TransitDomain(
               isT2DeclarationType = Some(false),
-              officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+              officesOfTransit =
+                Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
             )
 
             val result = UserAnswersReader[TransitDomain](
@@ -220,7 +228,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
             val expectedResult = TransitDomain(
               isT2DeclarationType = Some(false),
-              officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(None, officeOfTransit, None)(index))))
+              officesOfTransit =
+                Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(None, officeOfTransit, None)(index))))
             )
 
             val result = UserAnswersReader[TransitDomain](
@@ -258,7 +267,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
               val expectedResult = TransitDomain(
                 isT2DeclarationType = Some(false),
-                officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+                officesOfTransit =
+                  Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
               )
 
               val result = UserAnswersReader[TransitDomain](
@@ -329,7 +339,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
           val expectedResult = TransitDomain(
             isT2DeclarationType = None,
-            officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+            officesOfTransit =
+              Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
           )
 
           val result = UserAnswersReader[TransitDomain](
@@ -360,7 +371,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
           val expectedResult = TransitDomain(
             isT2DeclarationType = None,
-            officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(None, officeOfTransit, None)(index))))
+            officesOfTransit =
+              Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(None, officeOfTransit, None)(index))))
           )
 
           val result = UserAnswersReader[TransitDomain](
@@ -396,7 +408,8 @@ class TransitDomainSpec extends SpecBase with Generators {
 
             val expectedResult = TransitDomain(
               isT2DeclarationType = None,
-              officesOfTransit = Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
+              officesOfTransit =
+                Some(OfficesOfTransitDomain(Seq(OfficeOfTransitDomain(Some(country), officeOfTransit, None)(index))))
             )
 
             val result = UserAnswersReader[TransitDomain](
@@ -528,4 +541,5 @@ class TransitDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

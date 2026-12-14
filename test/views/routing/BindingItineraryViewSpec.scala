@@ -29,17 +29,22 @@ class BindingItineraryViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "routing.bindingItinerary"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Transit route")
+  behave.like(pageWithSectionCaption("Route details - Transit route"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This means diversions are not permitted on the route between the office of departure and the office of destination.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means diversions are not permitted on the route between the office of departure and the office of destination."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

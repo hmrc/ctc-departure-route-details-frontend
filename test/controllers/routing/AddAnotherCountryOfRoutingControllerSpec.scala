@@ -43,7 +43,11 @@ import views.html.routing.AddAnotherCountryOfRoutingView
 
 import scala.concurrent.Future
 
-class AddAnotherCountryOfRoutingControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherCountryOfRoutingControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -52,7 +56,8 @@ class AddAnotherCountryOfRoutingControllerSpec extends SpecBase with AppWithDefa
 
   private val mode = NormalMode
 
-  private lazy val addAnotherCountryOfRoutingRoute = routes.AddAnotherCountryOfRoutingController.onPageLoad(lrn, mode).url
+  private lazy val addAnotherCountryOfRoutingRoute =
+    routes.AddAnotherCountryOfRoutingController.onPageLoad(lrn, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherCountryOfRoutingViewModelProvider]
 
@@ -67,8 +72,8 @@ class AddAnotherCountryOfRoutingControllerSpec extends SpecBase with AppWithDefa
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxCountriesOfRouting)(listItem)
 
   private val viewModel = arbitrary[AddAnotherCountryOfRoutingViewModel].sample.value
@@ -196,7 +201,9 @@ class AddAnotherCountryOfRoutingControllerSpec extends SpecBase with AppWithDefa
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.routing.index.routes.CountryOfRoutingController.onPageLoad(lrn, mode, Index(listItems.length)).url
+            controllers.routing.index.routes.CountryOfRoutingController
+              .onPageLoad(lrn, mode, Index(listItems.length))
+              .url
 
           val userAnswerCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswerCaptor.capture())(any())
@@ -320,4 +327,5 @@ class AddAnotherCountryOfRoutingControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

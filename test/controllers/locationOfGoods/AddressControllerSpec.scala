@@ -41,8 +41,10 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
   private val testAddress = DynamicAddress("21 Test Lane", "Test Town", Some("TE1 1ST"))
   private val country     = arbitrary[Country].sample.value
 
-  private val formProvider                        = new DynamicAddressFormProvider()
-  private def form(isPostalCodeRequired: Boolean) = formProvider("locationOfGoods.address", isPostalCodeRequired, addressHolderName)
+  private val formProvider = new DynamicAddressFormProvider()
+
+  private def form(isPostalCodeRequired: Boolean) =
+    formProvider("locationOfGoods.address", isPostalCodeRequired, addressHolderName)
 
   private val mode              = NormalMode
   private lazy val addressRoute = routes.AddressController.onPageLoad(lrn, mode).url
@@ -60,7 +62,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = true
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -82,7 +85,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = false
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -108,7 +112,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = true
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -141,7 +146,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = false
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -202,7 +208,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = true
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -226,7 +233,8 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
         val isPostalCodeRequired = false
 
-        when(mockCountriesService.doesCountryRequireZip(any())(any())).thenReturn(Future.successful(isPostalCodeRequired))
+        when(mockCountriesService.doesCountryRequireZip(any())(any()))
+          .thenReturn(Future.successful(isPostalCodeRequired))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryPage, country)
@@ -282,4 +290,5 @@ class AddressControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
     }
 
   }
+
 }

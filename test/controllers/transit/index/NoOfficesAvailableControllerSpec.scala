@@ -27,77 +27,75 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import views.html.transit.index.NoOfficesAvailableView
 
-class NoOfficesAvailableControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class NoOfficesAvailableControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private lazy val noOfficesAvailableRoute = routes.NoOfficesAvailableController.onPageLoad(lrn, index).url
 
   "NoOfficesAvailableController" - {
 
     "must return OK and the correct view for a GET" - {
-      "when transit country defined at index" in {
-        forAll(arbitrary[Country], arbitrary[Country]) {
-          (destinationCounty, transitCountry) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(CountryOfDestinationPage, destinationCounty)
-              .setValue(OfficeOfTransitCountryPage(index), transitCountry)
+      "when transit country defined at index" in
+        forAll(arbitrary[Country], arbitrary[Country]) { (destinationCounty, transitCountry) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(CountryOfDestinationPage, destinationCounty)
+            .setValue(OfficeOfTransitCountryPage(index), transitCountry)
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(GET, noOfficesAvailableRoute)
+          val request = FakeRequest(GET, noOfficesAvailableRoute)
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            val view = injector.instanceOf[NoOfficesAvailableView]
+          val view = injector.instanceOf[NoOfficesAvailableView]
 
-            status(result) mustEqual OK
+          status(result) mustEqual OK
 
-            contentAsString(result) mustEqual
-              view(lrn, transitCountry)(request, messages).toString
+          contentAsString(result) mustEqual
+            view(lrn, transitCountry)(request, messages).toString
         }
-      }
 
-      "when inferred transit country defined at index" in {
-        forAll(arbitrary[Country], arbitrary[Country]) {
-          (destinationCounty, transitCountry) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(CountryOfDestinationPage, destinationCounty)
-              .setValue(InferredOfficeOfTransitCountryPage(index), transitCountry)
+      "when inferred transit country defined at index" in
+        forAll(arbitrary[Country], arbitrary[Country]) { (destinationCounty, transitCountry) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(CountryOfDestinationPage, destinationCounty)
+            .setValue(InferredOfficeOfTransitCountryPage(index), transitCountry)
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(GET, noOfficesAvailableRoute)
+          val request = FakeRequest(GET, noOfficesAvailableRoute)
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            val view = injector.instanceOf[NoOfficesAvailableView]
+          val view = injector.instanceOf[NoOfficesAvailableView]
 
-            status(result) mustEqual OK
+          status(result) mustEqual OK
 
-            contentAsString(result) mustEqual
-              view(lrn, transitCountry)(request, messages).toString
+          contentAsString(result) mustEqual
+            view(lrn, transitCountry)(request, messages).toString
         }
-      }
 
-      "when only the destination country defined" in {
-        forAll(arbitrary[Country]) {
-          destinationCounty =>
-            val userAnswers = emptyUserAnswers
-              .setValue(CountryOfDestinationPage, destinationCounty)
+      "when only the destination country defined" in
+        forAll(arbitrary[Country]) { destinationCounty =>
+          val userAnswers = emptyUserAnswers
+            .setValue(CountryOfDestinationPage, destinationCounty)
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(GET, noOfficesAvailableRoute)
+          val request = FakeRequest(GET, noOfficesAvailableRoute)
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            val view = injector.instanceOf[NoOfficesAvailableView]
+          val view = injector.instanceOf[NoOfficesAvailableView]
 
-            status(result) mustEqual OK
+          status(result) mustEqual OK
 
-            contentAsString(result) mustEqual
-              view(lrn, destinationCounty)(request, messages).toString
+          contentAsString(result) mustEqual
+            view(lrn, destinationCounty)(request, messages).toString
         }
-      }
     }
 
     "must redirect to Technical Difficulties for a GET if no country data is found" in {
@@ -122,4 +120,5 @@ class NoOfficesAvailableControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

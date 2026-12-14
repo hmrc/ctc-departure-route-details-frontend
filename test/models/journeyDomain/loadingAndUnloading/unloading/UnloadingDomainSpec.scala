@@ -106,4 +106,5 @@ class UnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Ge
       }
     }
   }
+
 }

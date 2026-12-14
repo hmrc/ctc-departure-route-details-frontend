@@ -24,42 +24,42 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.transit.AddAnotherOfficeOfTransitViewModel.AddAnotherOfficeOfTransitViewModelProvider
 
-class AddAnotherOfficeOfTransitViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherOfficeOfTransitViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one office of transit" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index).sample.value
+    "when there is one office of transit" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index).sample.value
 
-          val result = new AddAnotherOfficeOfTransitViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherOfficeOfTransitViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 office of transit"
-          result.heading mustEqual "You have added 1 office of transit"
-          result.legend mustEqual "Do you want to add another office of transit?"
-          result.maxLimitLabel mustEqual "You cannot add any more offices of transit. To add another office, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 office of transit"
+        result.heading mustEqual "You have added 1 office of transit"
+        result.legend mustEqual "Do you want to add another office of transit?"
+        result.maxLimitLabel mustEqual "You cannot add any more offices of transit. To add another office, you need to remove one first."
       }
-    }
 
     "when there are multiple offices of transit" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxOfficesOfTransit)) {
-        (mode, count) =>
-          val userAnswers = (0 until count).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryOfficeOfTransitAnswers(acc, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxOfficesOfTransit)) { (mode, count) =>
+        val userAnswers = (0 until count).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryOfficeOfTransitAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherOfficeOfTransitViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherOfficeOfTransitViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual count
-          result.title mustEqual s"You have added ${formatter.format(count)} offices of transit"
-          result.heading mustEqual s"You have added ${formatter.format(count)} offices of transit"
-          result.legend mustEqual "Do you want to add another office of transit?"
-          result.maxLimitLabel mustEqual "You cannot add any more offices of transit. To add another office, you need to remove one first."
+        result.listItems.length mustEqual count
+        result.title mustEqual s"You have added ${formatter.format(count)} offices of transit"
+        result.heading mustEqual s"You have added ${formatter.format(count)} offices of transit"
+        result.legend mustEqual "Do you want to add another office of transit?"
+        result.maxLimitLabel mustEqual "You cannot add any more offices of transit. To add another office, you need to remove one first."
       }
     }
   }

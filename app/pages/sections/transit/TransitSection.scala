@@ -29,4 +29,5 @@ case object TransitSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     OfficesOfTransitSection.route(userAnswers, mode)
+
 }

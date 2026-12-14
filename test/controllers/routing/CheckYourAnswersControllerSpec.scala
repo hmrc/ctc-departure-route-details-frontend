@@ -90,4 +90,5 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

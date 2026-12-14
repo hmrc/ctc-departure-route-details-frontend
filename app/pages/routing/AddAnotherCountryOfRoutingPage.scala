@@ -31,4 +31,5 @@ case object AddAnotherCountryOfRoutingPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherCountryOfRoutingController.onPageLoad(userAnswers.lrn, mode))
+
 }

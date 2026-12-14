@@ -36,7 +36,11 @@ import views.html.exit.index.ConfirmRemoveOfficeOfExitView
 
 import scala.concurrent.Future
 
-class ConfirmRemoveOfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class ConfirmRemoveOfficeOfExitControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val viewModel = arbitrary[RemoveOfficeOfExitViewModel].sample.value
 
@@ -58,99 +62,92 @@ class ConfirmRemoveOfficeOfExitControllerSpec extends SpecBase with AppWithDefau
     when(mockViewModelProvider.apply(any(), any())).thenReturn(viewModel)
   }
 
-  private def confirmRemoveOfficeOfExitRoute(index: Index) = routes.ConfirmRemoveOfficeOfExitController.onPageLoad(lrn, index, mode).url
+  private def confirmRemoveOfficeOfExitRoute(index: Index) =
+    routes.ConfirmRemoveOfficeOfExitController.onPageLoad(lrn, index, mode).url
 
   "ConfirmRemoveOfficeOfExit Controller" - {
 
     "must return OK and the correct view for a GET" - {
-      "when office of exit name has been answered" in {
-        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) {
-          userAnswers =>
-            setExistingUserAnswers(userAnswers)
+      "when office of exit name has been answered" in
+        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) { userAnswers =>
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(GET, confirmRemoveOfficeOfExitRoute(index))
-            val result  = route(app, request).value
+          val request = FakeRequest(GET, confirmRemoveOfficeOfExitRoute(index))
+          val result  = route(app, request).value
 
-            val view = injector.instanceOf[ConfirmRemoveOfficeOfExitView]
+          val view = injector.instanceOf[ConfirmRemoveOfficeOfExitView]
 
-            status(result) mustEqual OK
+          status(result) mustEqual OK
 
-            contentAsString(result) mustEqual
-              view(form, lrn, index, mode, viewModel, viewModel.officeName)(request, messages).toString
+          contentAsString(result) mustEqual
+            view(form, lrn, index, mode, viewModel, viewModel.officeName)(request, messages).toString
         }
-      }
     }
 
     "when yes submitted" - {
-      "must redirect to add another office of exit and remove office of exit at specified index" in {
-        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) {
-          answers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+      "must redirect to add another office of exit and remove office of exit at specified index" in
+        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) { answers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-            setExistingUserAnswers(answers)
+          setExistingUserAnswers(answers)
 
-            val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index))
-              .withFormUrlEncodedBody(("value", "true"))
+          val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index))
+            .withFormUrlEncodedBody(("value", "true"))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
+          status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual
-              controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
+          redirectLocation(result).value mustEqual
+            controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
 
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(OfficeOfExitSection(index)) mustNot be(defined)
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(OfficeOfExitSection(index)) mustNot be(defined)
         }
-      }
     }
 
     "when no submitted" - {
-      "must redirect to add another office of exit and not remove office of exit at specified index" in {
-        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) {
-          answers =>
-            reset(mockSessionRepository)
+      "must redirect to add another office of exit and not remove office of exit at specified index" in
+        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) { answers =>
+          reset(mockSessionRepository)
 
-            setExistingUserAnswers(answers)
+          setExistingUserAnswers(answers)
 
-            val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index))
-              .withFormUrlEncodedBody(("value", "false"))
+          val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index))
+            .withFormUrlEncodedBody(("value", "false"))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
+          status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual
-              controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
+          redirectLocation(result).value mustEqual
+            controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
 
-            verify(mockSessionRepository, never()).set(any())(any())
+          verify(mockSessionRepository, never()).set(any())(any())
         }
-      }
     }
 
     "must return a Bad Request and errors when invalid data is submitted" - {
-      "when office of exit name has been answered" in {
-        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) {
-          userAnswers =>
-            setExistingUserAnswers(userAnswers)
+      "when office of exit name has been answered" in
+        forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, index)) { userAnswers =>
+          setExistingUserAnswers(userAnswers)
 
-            val request   = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index)).withFormUrlEncodedBody(("value", ""))
-            val boundForm = form.bind(Map("value" -> ""))
+          val request   = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(index)).withFormUrlEncodedBody(("value", ""))
+          val boundForm = form.bind(Map("value" -> ""))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual BAD_REQUEST
 
-            val view = injector.instanceOf[ConfirmRemoveOfficeOfExitView]
+          val view = injector.instanceOf[ConfirmRemoveOfficeOfExitView]
 
-            val content = contentAsString(result)
+          val content = contentAsString(result)
 
-            content mustEqual
-              view(boundForm, lrn, index, mode, viewModel, viewModel.officeName)(request, messages).toString
+          content mustEqual
+            view(boundForm, lrn, index, mode, viewModel, viewModel.officeName)(request, messages).toString
         }
-      }
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -165,21 +162,19 @@ class ConfirmRemoveOfficeOfExitControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
 
-    "must redirect to add another for a GET if no existing data is found at given index" in {
-      forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, Index(0))) {
-        answers =>
-          setExistingUserAnswers(answers)
+    "must redirect to add another for a GET if no existing data is found at given index" in
+      forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, Index(0))) { answers =>
+        setExistingUserAnswers(answers)
 
-          val request = FakeRequest(GET, confirmRemoveOfficeOfExitRoute(Index(1)))
+        val request = FakeRequest(GET, confirmRemoveOfficeOfExitRoute(Index(1)))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual
-            controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value mustEqual
+          controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
       }
-    }
 
     "must redirect to Session Expired for a POST if no existing data is found" in {
       setNoExistingUserAnswers()
@@ -194,21 +189,20 @@ class ConfirmRemoveOfficeOfExitControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
 
-    "must redirect to add another for a POST if no existing data is found at given index" in {
-      forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, Index(0))) {
-        answers =>
-          setExistingUserAnswers(answers)
+    "must redirect to add another for a POST if no existing data is found at given index" in
+      forAll(arbitraryOfficeOfExitAnswers(emptyUserAnswers, Index(0))) { answers =>
+        setExistingUserAnswers(answers)
 
-          val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(Index(1)))
-            .withFormUrlEncodedBody(("value", "true"))
+        val request = FakeRequest(POST, confirmRemoveOfficeOfExitRoute(Index(1)))
+          .withFormUrlEncodedBody(("value", "true"))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual
-            controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value mustEqual
+          controllers.exit.routes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode).url
       }
-    }
   }
+
 }

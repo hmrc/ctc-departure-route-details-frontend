@@ -32,34 +32,31 @@ class LocationTypePageSpec extends PageBehaviours {
 
     "cleanup" - {
       "must remove location of goods identifier" - {
-        "when not inferred" in {
-          forAll(arbitrary[LocationType], arbitrary[LocationOfGoodsIdentification]) {
-            (locationType, identification) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(InferredLocationTypePage, locationType)
-                .setValue(IdentificationPage, identification)
+        "when not inferred" in
+          forAll(arbitrary[LocationType], arbitrary[LocationOfGoodsIdentification]) { (locationType, identification) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(InferredLocationTypePage, locationType)
+              .setValue(IdentificationPage, identification)
 
-              val result = userAnswers.setValue(LocationTypePage, locationType)
+            val result = userAnswers.setValue(LocationTypePage, locationType)
 
-              result.get(InferredLocationTypePage) must not be defined
-              result.get(IdentificationPage) must not be defined
+            result.get(InferredLocationTypePage) must not be defined
+            result.get(IdentificationPage) must not be defined
           }
-        }
 
-        "when inferred" in {
-          forAll(arbitrary[LocationType], arbitrary[LocationOfGoodsIdentification]) {
-            (locationType, identification) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(InferredLocationTypePage, locationType)
-                .setValue(InferredIdentificationPage, identification)
+        "when inferred" in
+          forAll(arbitrary[LocationType], arbitrary[LocationOfGoodsIdentification]) { (locationType, identification) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(InferredLocationTypePage, locationType)
+              .setValue(InferredIdentificationPage, identification)
 
-              val result = userAnswers.setValue(LocationTypePage, locationType)
+            val result = userAnswers.setValue(LocationTypePage, locationType)
 
-              result.get(InferredLocationTypePage) must not be defined
-              result.get(InferredIdentificationPage) must not be defined
+            result.get(InferredLocationTypePage) must not be defined
+            result.get(InferredIdentificationPage) must not be defined
           }
-        }
       }
     }
   }
+
 }

@@ -40,4 +40,5 @@ case object CountryPage extends QuestionPage[Country] {
       case Some(_) => userAnswers.remove(AddressPage)
       case None    => super.cleanup(value, userAnswers)
     }
+
 }

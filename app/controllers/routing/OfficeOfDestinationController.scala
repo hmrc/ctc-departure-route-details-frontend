@@ -35,16 +35,16 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OfficeOfDestinationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: RoutingNavigatorProvider,
-  actions: Actions,
-  formProvider: OfficeFormProvider,
-  customsOfficesService: CustomsOfficesService,
-  countriesService: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  view: OfficeOfDestinationView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: RoutingNavigatorProvider,
+    actions: Actions,
+    formProvider: OfficeFormProvider,
+    customsOfficesService: CustomsOfficesService,
+    countriesService: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    view: OfficeOfDestinationView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,46 +55,45 @@ class OfficeOfDestinationController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(CountryOfDestinationPage))
-    .async {
-      implicit request =>
-        val country = request.arg
-        customsOfficesService.getCustomsOfficesOfDestinationForCountry(country.code).map {
-          customsOfficeList =>
-            val preparedForm = request.userAnswers.get(OfficeOfDestinationPage) match {
-              case None        => form(customsOfficeList)
-              case Some(value) => form(customsOfficeList).fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, country.description, customsOfficeList.values, mode))
+    .async { implicit request =>
+      val country = request.arg
+      customsOfficesService.getCustomsOfficesOfDestinationForCountry(country.code).map { customsOfficeList =>
+        val preparedForm = request.userAnswers.get(OfficeOfDestinationPage) match {
+          case None        => form(customsOfficeList)
+          case Some(value) => form(customsOfficeList).fill(value)
         }
+
+        Ok(view(preparedForm, lrn, country.description, customsOfficeList.values, mode))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(CountryOfDestinationPage))
-    .async {
-      implicit request =>
-        val country = request.arg
-        customsOfficesService.getCustomsOfficesOfDestinationForCountry(country.code).flatMap {
-          customsOfficeList =>
-            form(customsOfficeList)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, country.description, customsOfficeList.values, mode))),
-                value =>
-                  for {
-                    isInCL112 <- countriesService.isInCL112(value.countryId)
-                    result <- {
-                      val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                      OfficeOfDestinationPage
-                        .writeToUserAnswers(value)
-                        .appendValue(OfficeOfDestinationInCL112Page, isInCL112)
-                        .updateTask()
-                        .writeToSession(sessionRepository)
-                        .navigateWith(navigator)
-                    }
-                  } yield result
-              )
-        }
+    .async { implicit request =>
+      val country = request.arg
+      customsOfficesService.getCustomsOfficesOfDestinationForCountry(country.code).flatMap { customsOfficeList =>
+        form(customsOfficeList)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future
+                .successful(BadRequest(view(formWithErrors, lrn, country.description, customsOfficeList.values, mode))),
+            value =>
+              for {
+                isInCL112 <- countriesService.isInCL112(value.countryId)
+                result <- {
+                  val navigator: UserAnswersNavigator = navigatorProvider(mode)
+                  OfficeOfDestinationPage
+                    .writeToUserAnswers(value)
+                    .appendValue(OfficeOfDestinationInCL112Page, isInCL112)
+                    .updateTask()
+                    .writeToSession(sessionRepository)
+                    .navigateWith(navigator)
+                }
+              } yield result
+          )
+      }
     }
+
 }

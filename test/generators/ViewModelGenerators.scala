@@ -28,7 +28,7 @@ import viewModels.exit.{AddAnotherOfficeOfExitViewModel, RemoveOfficeOfExitViewM
 import viewModels.routing.AddAnotherCountryOfRoutingViewModel
 import viewModels.sections.Section
 import viewModels.transit.{AddAnotherOfficeOfTransitViewModel, RemoveOfficeOfTransitViewModel}
-import viewModels.{sections, Link, ListItem}
+import viewModels.{Link, ListItem, sections}
 
 trait ViewModelGenerators {
   self: Generators =>
@@ -95,10 +95,9 @@ trait ViewModelGenerators {
   }
 
   implicit lazy val arbitrarySections: Arbitrary[List[sections.Section]] = Arbitrary {
-    listWithMaxLength[sections.Section]().retryUntil {
-      sections =>
-        val sectionTitles = sections.map(_.sectionTitle)
-        sectionTitles.distinct.size == sectionTitles.size
+    listWithMaxLength[sections.Section]().retryUntil { sections =>
+      val sectionTitles = sections.map(_.sectionTitle)
+      sectionTitles.distinct.size == sectionTitles.size
     }
   }
 
@@ -161,9 +160,7 @@ trait ViewModelGenerators {
     for {
       radioItems   <- listWithMaxLength[RadioItem]()
       checkedIndex <- Gen.choose(0, radioItems.length - 1)
-    } yield radioItems.zipWithIndex.map {
-      case (radioItem, index) => radioItem.copy(checked = index == checkedIndex)
-    }
+    } yield radioItems.zipWithIndex.map { case (radioItem, index) => radioItem.copy(checked = index == checkedIndex) }
   }
 
   implicit lazy val arbitraryListItem: Arbitrary[ListItem] = Arbitrary {
@@ -174,12 +171,13 @@ trait ViewModelGenerators {
     } yield ListItem(name, changeUrl, removeUrl)
   }
 
-  implicit lazy val arbitraryAddAnotherOfficeOfTransitViewModel: Arbitrary[AddAnotherOfficeOfTransitViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherOfficeOfTransitViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherOfficeOfTransitViewModel: Arbitrary[AddAnotherOfficeOfTransitViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherOfficeOfTransitViewModel(listItems, onSubmitCall)
+    }
 
   implicit lazy val arbitraryAddAnotherOfficeOfExitViewModel: Arbitrary[AddAnotherOfficeOfExitViewModel] = Arbitrary {
     for {
@@ -188,12 +186,13 @@ trait ViewModelGenerators {
     } yield AddAnotherOfficeOfExitViewModel(listItems, onSubmitCall)
   }
 
-  implicit lazy val arbitraryAddAnotherCountryOfRoutingViewModel: Arbitrary[AddAnotherCountryOfRoutingViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherCountryOfRoutingViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherCountryOfRoutingViewModel: Arbitrary[AddAnotherCountryOfRoutingViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherCountryOfRoutingViewModel(listItems, onSubmitCall)
+    }
 
   implicit lazy val arbitraryRemoveOfficeOfExitViewModel: Arbitrary[RemoveOfficeOfExitViewModel] = Arbitrary {
     for {
@@ -206,4 +205,5 @@ trait ViewModelGenerators {
       officeOfTransit <- Gen.option(arbitrary[CustomsOffice])
     } yield RemoveOfficeOfTransitViewModel(officeOfTransit)
   }
+
 }

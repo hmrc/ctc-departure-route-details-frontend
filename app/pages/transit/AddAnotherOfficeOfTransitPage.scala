@@ -31,4 +31,5 @@ case object AddAnotherOfficeOfTransitPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherOfficeOfTransitController.onPageLoad(userAnswers.lrn, mode))
+
 }

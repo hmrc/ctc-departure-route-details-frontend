@@ -29,17 +29,17 @@ class T2DeclarationTypeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transit.t2DeclarationTypeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details")
+  behave.like(pageWithSectionCaption("Route details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This type of declaration covers goods originating inside the European Union.")
+  behave.like(pageWithContent("p", "This type of declaration covers goods originating inside the European Union."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

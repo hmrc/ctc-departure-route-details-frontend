@@ -43,13 +43,13 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
 
 class RemoveCountryOfRoutingYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveCountryOfRoutingYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveCountryOfRoutingYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -64,49 +64,56 @@ class RemoveCountryOfRoutingYesNoController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireIndex(lrn, CountryOfRoutingSection(index), addAnother(lrn, mode))
-    .andThen(getMandatoryPage(CountryOfRoutingPage(index))) {
-      implicit request =>
-        Ok(view(form, lrn, mode, index, request.arg))
+    .andThen(getMandatoryPage(CountryOfRoutingPage(index))) { implicit request =>
+      Ok(view(form, lrn, mode, index, request.arg))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireIndex(lrn, CountryOfRoutingSection(index), addAnother(lrn, mode))
     .andThen(getMandatoryPage(CountryOfRoutingPage(index)))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, request.arg))),
-            {
-              case true =>
-                for {
-                  updatedAnswers <- Future.fromTry(
-                    request.userAnswers
-                      .remove(CountryOfRoutingSection(index))
-                      .flatMap(findAndRemoveOffices(_, OfficesOfTransitSection, OfficeOfTransitSection.apply, OfficeOfTransitPage.apply))
-                      .flatMap(findAndRemoveOffices(_, OfficesOfExitSection, OfficeOfExitSection.apply, OfficeOfExitPage.apply))
-                  )
-                  _ <- sessionRepository.set(updatedAnswers)
-                } yield Redirect(addAnother(lrn, mode))
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, request.arg))),
+          {
+            case true =>
+              for {
+                updatedAnswers <- Future.fromTry(
+                  request.userAnswers
+                    .remove(CountryOfRoutingSection(index))
+                    .flatMap(
+                      findAndRemoveOffices(
+                        _,
+                        OfficesOfTransitSection,
+                        OfficeOfTransitSection.apply,
+                        OfficeOfTransitPage.apply
+                      )
+                    )
+                    .flatMap(
+                      findAndRemoveOffices(_, OfficesOfExitSection, OfficeOfExitSection.apply, OfficeOfExitPage.apply)
+                    )
+                )
+                _ <- sessionRepository.set(updatedAnswers)
+              } yield Redirect(addAnother(lrn, mode))
 
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
 
   private def findAndRemoveOffices(
-    userAnswers: UserAnswers,
-    array: Section[JsArray],
-    obj: Index => Section[JsObject],
-    page: Index => QuestionPage[CustomsOffice]
+      userAnswers: UserAnswers,
+      array: Section[JsArray],
+      obj: Index => Section[JsObject],
+      page: Index => QuestionPage[CustomsOffice]
   )(implicit request: Request): Try[UserAnswers] =
-    (0 until userAnswers.get(array).length).foldRight(Try(userAnswers)) {
-      case (index, acc) =>
-        userAnswers.get(page(Index(index))) match {
-          case Some(value) if value.countryId == request.arg.code.code => acc.flatMap(_.remove(obj(Index(index))))
-          case _                                                       => acc
-        }
+    (0 until userAnswers.get(array).length).foldRight(Try(userAnswers)) { case (index, acc) =>
+      userAnswers.get(page(Index(index))) match {
+        case Some(value) if value.countryId == request.arg.code.code => acc.flatMap(_.remove(obj(Index(index))))
+        case _                                                       => acc
+      }
     }
+
 }

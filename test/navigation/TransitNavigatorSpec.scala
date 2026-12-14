@@ -21,7 +21,11 @@ import generators.Generators
 import models.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class TransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TransitNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "Transit Navigator" - {
 
@@ -32,14 +36,12 @@ class TransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to transit check your answers" in {
-          forAll(arbitraryTransitAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(answers.lrn, mode))
+        "must redirect to transit check your answers" in
+          forAll(arbitraryTransitAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(answers.lrn, mode))
           }
-        }
       }
     }
 
@@ -50,15 +52,14 @@ class TransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to route details check your answers" in {
-          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
+        "must redirect to route details check your answers" in
+          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
           }
-        }
       }
     }
   }
+
 }

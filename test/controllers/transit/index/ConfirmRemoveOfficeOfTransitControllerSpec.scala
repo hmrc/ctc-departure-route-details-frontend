@@ -36,7 +36,11 @@ import views.html.transit.index.ConfirmRemoveOfficeOfTransitView
 
 import scala.concurrent.Future
 
-class ConfirmRemoveOfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class ConfirmRemoveOfficeOfTransitControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val viewModel = arbitrary[RemoveOfficeOfTransitViewModel].sample.value
 
@@ -58,96 +62,89 @@ class ConfirmRemoveOfficeOfTransitControllerSpec extends SpecBase with AppWithDe
     when(mockViewModelProvider.apply(any(), any())).thenReturn(viewModel)
   }
 
-  private def confirmRemoveOfficeOfTransitRoute(index: Index) = routes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, index).url
+  private def confirmRemoveOfficeOfTransitRoute(index: Index) =
+    routes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, index).url
 
   "ConfirmRemoveOfficeOfTransit Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
-          setExistingUserAnswers(userAnswers)
+    "must return OK and the correct view for a GET" in
+      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) { userAnswers =>
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(GET, confirmRemoveOfficeOfTransitRoute(index))
-          val result  = route(app, request).value
+        val request = FakeRequest(GET, confirmRemoveOfficeOfTransitRoute(index))
+        val result  = route(app, request).value
 
-          val view = injector.instanceOf[ConfirmRemoveOfficeOfTransitView]
+        val view = injector.instanceOf[ConfirmRemoveOfficeOfTransitView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form, lrn, mode, index, viewModel, viewModel.officeName)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, mode, index, viewModel, viewModel.officeName)(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
-      "must redirect to add another office of transit and remove office of transit at specified index" in {
-        forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) {
-          answers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+      "must redirect to add another office of transit and remove office of transit at specified index" in
+        forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) { answers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-            setExistingUserAnswers(answers)
+          setExistingUserAnswers(answers)
 
-            val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index))
-              .withFormUrlEncodedBody(("value", "true"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
-
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(OfficeOfTransitSection(index)) mustNot be(defined)
-        }
-      }
-    }
-
-    "when no submitted" - {
-      "must redirect to add another office of transit and not remove office of transit at specified index" in {
-        forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) {
-          answers =>
-            reset(mockSessionRepository)
-
-            setExistingUserAnswers(answers)
-
-            val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index))
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
-
-            verify(mockSessionRepository, never()).set(any())(any())
-        }
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
-          setExistingUserAnswers(userAnswers)
-
-          val request   = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index)).withFormUrlEncodedBody(("value", ""))
-          val boundForm = form.bind(Map("value" -> ""))
+          val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index))
+            .withFormUrlEncodedBody(("value", "true"))
 
           val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[ConfirmRemoveOfficeOfTransitView]
+          redirectLocation(result).value mustEqual
+            controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
 
-          val content = contentAsString(result)
-
-          content mustEqual
-            view(boundForm, lrn, mode, index, viewModel, viewModel.officeName)(request, messages).toString
-      }
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(OfficeOfTransitSection(index)) mustNot be(defined)
+        }
     }
+
+    "when no submitted" - {
+      "must redirect to add another office of transit and not remove office of transit at specified index" in
+        forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) { answers =>
+          reset(mockSessionRepository)
+
+          setExistingUserAnswers(answers)
+
+          val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index))
+            .withFormUrlEncodedBody(("value", "false"))
+
+          val result = route(app, request).value
+
+          status(result) mustEqual SEE_OTHER
+
+          redirectLocation(result).value mustEqual
+            controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
+
+          verify(mockSessionRepository, never()).set(any())(any())
+        }
+    }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) { userAnswers =>
+        setExistingUserAnswers(userAnswers)
+
+        val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(index)).withFormUrlEncodedBody(("value", ""))
+        val boundForm = form.bind(Map("value" -> ""))
+
+        val result = route(app, request).value
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[ConfirmRemoveOfficeOfTransitView]
+
+        val content = contentAsString(result)
+
+        content mustEqual
+          view(boundForm, lrn, mode, index, viewModel, viewModel.officeName)(request, messages).toString
+      }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
       setNoExistingUserAnswers()
@@ -161,21 +158,19 @@ class ConfirmRemoveOfficeOfTransitControllerSpec extends SpecBase with AppWithDe
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
 
-    "must redirect to add another for a GET if no existing data is found at given index" in {
-      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, Index(0))) {
-        answers =>
-          setExistingUserAnswers(answers)
+    "must redirect to add another for a GET if no existing data is found at given index" in
+      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, Index(0))) { answers =>
+        setExistingUserAnswers(answers)
 
-          val request = FakeRequest(GET, confirmRemoveOfficeOfTransitRoute(Index(1)))
+        val request = FakeRequest(GET, confirmRemoveOfficeOfTransitRoute(Index(1)))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value
-          controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value
+        controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
       }
-    }
 
     "must redirect to Session Expired for a POST if no existing data is found" in {
       setNoExistingUserAnswers()
@@ -190,21 +185,20 @@ class ConfirmRemoveOfficeOfTransitControllerSpec extends SpecBase with AppWithDe
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
 
-    "must redirect to add another for a POST if no existing data is found at given index" in {
-      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, Index(0))) {
-        answers =>
-          setExistingUserAnswers(answers)
+    "must redirect to add another for a POST if no existing data is found at given index" in
+      forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, Index(0))) { answers =>
+        setExistingUserAnswers(answers)
 
-          val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(Index(1)))
-            .withFormUrlEncodedBody(("value", "true"))
+        val request = FakeRequest(POST, confirmRemoveOfficeOfTransitRoute(Index(1)))
+          .withFormUrlEncodedBody(("value", "true"))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual
-            controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value mustEqual
+          controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(lrn, mode).url
       }
-    }
   }
+
 }

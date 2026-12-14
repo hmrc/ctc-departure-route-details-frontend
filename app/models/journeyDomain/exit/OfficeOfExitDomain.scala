@@ -24,8 +24,8 @@ import pages.sections.Section
 import pages.sections.exit.OfficeOfExitSection
 
 case class OfficeOfExitDomain(
-  country: Country,
-  customsOffice: CustomsOffice
+    country: Country,
+    customsOffice: CustomsOffice
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -41,4 +41,5 @@ object OfficeOfExitDomain {
       OfficeOfExitCountryPage(index).reader,
       OfficeOfExitPage(index).reader
     ).map(OfficeOfExitDomain.apply(_, _)(index))
+
 }

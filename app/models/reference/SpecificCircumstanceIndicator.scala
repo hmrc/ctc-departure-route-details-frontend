@@ -19,11 +19,11 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class SpecificCircumstanceIndicator(
-  code: String,
-  description: String
+    code: String,
+    description: String
 ) extends Radioable[SpecificCircumstanceIndicator] {
 
   override def toString: String = s"$code - $description"
@@ -34,13 +34,11 @@ case class SpecificCircumstanceIndicator(
 object SpecificCircumstanceIndicator extends DynamicEnumerableType[SpecificCircumstanceIndicator] {
 
   def reads(): Reads[SpecificCircumstanceIndicator] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(SpecificCircumstanceIndicator.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(SpecificCircumstanceIndicator.apply)
 
   implicit val format: Format[SpecificCircumstanceIndicator] = Json.format[SpecificCircumstanceIndicator]
 
-  implicit val order: Order[SpecificCircumstanceIndicator] = (x: SpecificCircumstanceIndicator, y: SpecificCircumstanceIndicator) =>
-    (x, y).compareBy(_.description)
+  implicit val order: Order[SpecificCircumstanceIndicator] =
+    (x: SpecificCircumstanceIndicator, y: SpecificCircumstanceIndicator) => (x, y).compareBy(_.description)
+
 }

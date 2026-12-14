@@ -28,4 +28,5 @@ class AddAnotherOfficeOfTransitPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherOfficeOfTransitPage)
   }
+
 }

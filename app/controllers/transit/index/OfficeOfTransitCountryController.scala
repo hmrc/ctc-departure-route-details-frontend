@@ -40,23 +40,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OfficeOfTransitCountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: OfficeOfTransitNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  countriesService: CountriesService,
-  customsOfficesService: CustomsOfficesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: OfficeOfTransitCountryView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: OfficeOfTransitNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    countriesService: CountriesService,
+    customsOfficesService: CustomsOfficesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: OfficeOfTransitCountryView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "transit.index.officeOfTransitCountry"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       countriesService.getOfficeOfTransitCountries(request.userAnswers).flatMap {
         case SelectableList(country :: Nil) =>
           redirect(mode, index, InferredOfficeOfTransitCountryPage.apply, country)
@@ -69,37 +69,33 @@ class OfficeOfTransitCountryController @Inject() (
 
           Future.successful(Ok(view(preparedForm, lrn, countryList.values, mode, index)))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      countriesService.getOfficeOfTransitCountries(request.userAnswers).flatMap {
-        countryList =>
-          val form = formProvider(prefix, countryList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, index))),
-              value =>
-                customsOfficesService
-                  .getCustomsOfficesOfTransitForCountry(value.code)
-                  .flatMap {
-                    _ => redirect(mode, index, OfficeOfTransitCountryPage.apply, value)
-                  }
-                  .recover {
-                    case _: NoReferenceDataFoundException =>
-                      val formWithErrors = form.withError(FormError(field, s"$prefix.error.noOffices"))
-                      BadRequest(view(formWithErrors, lrn, countryList.values, mode, index))
-                  }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      countriesService.getOfficeOfTransitCountries(request.userAnswers).flatMap { countryList =>
+        val form = formProvider(prefix, countryList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, index))),
+            value =>
+              customsOfficesService
+                .getCustomsOfficesOfTransitForCountry(value.code)
+                .flatMap(_ => redirect(mode, index, OfficeOfTransitCountryPage.apply, value))
+                .recover { case _: NoReferenceDataFoundException =>
+                  val formWithErrors = form.withError(FormError(field, s"$prefix.error.noOffices"))
+                  BadRequest(view(formWithErrors, lrn, countryList.values, mode, index))
+                }
+          )
       }
-  }
+    }
 
   private def redirect(
-    mode: Mode,
-    index: Index,
-    page: Index => QuestionPage[Country],
-    country: Country
+      mode: Mode,
+      index: Index,
+      page: Index => QuestionPage[Country],
+      country: Country
   )(implicit request: DataRequest[?]): Future[Result] = {
     val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
     page(index)
@@ -108,4 +104,5 @@ class OfficeOfTransitCountryController @Inject() (
       .writeToSession(sessionRepository)
       .navigateWith(navigator)
   }
+
 }

@@ -29,19 +29,19 @@ class AddPlaceOfUnloadingViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "loadingAndUnloading.addPlaceOfUnloading"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of unloading")
+  behave.like(pageWithSectionCaption("Route details - Place of unloading"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is where the goods are unloaded.")
+  behave.like(pageWithContent("p", "This is where the goods are unloaded."))
 
-  behave like pageWithHint("Adding a place of unloading is optional.")
+  behave.like(pageWithHint("Adding a place of unloading is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

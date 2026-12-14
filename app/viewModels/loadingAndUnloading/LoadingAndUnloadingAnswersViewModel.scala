@@ -30,7 +30,10 @@ object LoadingAndUnloadingAnswersViewModel {
 
   class LoadingAndUnloadingAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): LoadingAndUnloadingAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): LoadingAndUnloadingAnswersViewModel = {
       val helper = new LoadingAndUnloadingCheckYourAnswersHelper(userAnswers, mode)
 
       val loadingSection = Section(
@@ -59,5 +62,7 @@ object LoadingAndUnloadingAnswersViewModel {
 
       new LoadingAndUnloadingAnswersViewModel(Seq(loadingSection, unloadingSection))
     }
+
   }
+
 }

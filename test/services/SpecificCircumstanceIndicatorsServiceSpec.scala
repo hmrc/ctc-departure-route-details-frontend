@@ -30,7 +30,7 @@ import scala.concurrent.Future
 class SpecificCircumstanceIndicatorsServiceSpec extends SpecBase with BeforeAndAfterEach {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
-  private val service                                      = new SpecificCircumstanceIndicatorsService(mockRefDataConnector)
+  private val service = new SpecificCircumstanceIndicatorsService(mockRefDataConnector)
 
   private val sci1                           = SpecificCircumstanceIndicator("A20", "Express consignments")
   private val sci2                           = SpecificCircumstanceIndicator("XXX", "Authorised Economic Operator")
@@ -56,4 +56,5 @@ class SpecificCircumstanceIndicatorsServiceSpec extends SpecBase with BeforeAndA
       }
     }
   }
+
 }

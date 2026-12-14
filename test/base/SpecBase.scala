@@ -85,6 +85,7 @@ trait SpecBase
       val page = Gen.oneOf(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index))
       userAnswers.setValue(page.sample.value, country)
     }
+
   }
 
   implicit class RichContent(c: Content) {

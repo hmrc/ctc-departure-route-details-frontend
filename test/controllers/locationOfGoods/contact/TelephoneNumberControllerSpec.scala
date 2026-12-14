@@ -150,4 +150,5 @@ class TelephoneNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

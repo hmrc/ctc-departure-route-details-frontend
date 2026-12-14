@@ -35,18 +35,18 @@ class CheckOfficeOfTransitAnswersViewSpec extends CheckYourAnswersViewBehaviours
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[CheckOfficeOfTransitAnswersView].apply(lrn, mode, index, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.CheckOfficeOfTransitAnswersController.onSubmit(lrn, mode, index).url)
+  behave.like(pageWithFormAction(routes.CheckOfficeOfTransitAnswersController.onSubmit(lrn, mode, index).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
 }

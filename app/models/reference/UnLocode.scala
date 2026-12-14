@@ -19,11 +19,11 @@ package models.reference
 import cats.Order
 import models.Selectable
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class UnLocode(
-  unLocodeExtendedCode: String,
-  name: String
+    unLocodeExtendedCode: String,
+    name: String
 ) extends Selectable {
 
   override def toString: String = s"$name ($unLocodeExtendedCode)"
@@ -34,10 +34,7 @@ case class UnLocode(
 object UnLocode {
 
   def reads(): Reads[UnLocode] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(UnLocode.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(UnLocode.apply)
 
   implicit val format: OFormat[UnLocode] = Json.format[UnLocode]
 
@@ -45,4 +42,5 @@ object UnLocode {
 
   def queryParams(code: String): Seq[(String, String)] =
     Seq("keys" -> code)
+
 }

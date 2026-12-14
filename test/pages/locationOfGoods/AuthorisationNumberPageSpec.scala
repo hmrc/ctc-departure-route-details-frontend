@@ -28,4 +28,5 @@ class AuthorisationNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](AuthorisationNumberPage)
   }
+
 }

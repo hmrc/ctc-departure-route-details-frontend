@@ -30,7 +30,10 @@ object ExitAnswersViewModel {
 
   class ExitAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): ExitAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): ExitAnswersViewModel = {
 
       val helper = new ExitCheckYourAnswersHelper(userAnswers, mode)
 
@@ -48,5 +51,7 @@ object ExitAnswersViewModel {
 
       new ExitAnswersViewModel(Seq(preSection, officesOfExitSection))
     }
+
   }
+
 }

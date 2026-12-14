@@ -32,42 +32,39 @@ class AddUnLocodeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up Loading section" in {
-          forAll(arbitrary[String], nonEmptyString, arbitrary[Country]) {
-            (unLocode, location, country) =>
-              val preChange = emptyUserAnswers
-                .setValue(AddUnLocodeYesNoPage, true)
-                .setValue(UnLocodePage, unLocode)
-                .setValue(AddExtraInformationYesNoPage, true)
-                .setValue(CountryPage, country)
-                .setValue(LocationPage, location)
+        "must clean up Loading section" in
+          forAll(arbitrary[String], nonEmptyString, arbitrary[Country]) { (unLocode, location, country) =>
+            val preChange = emptyUserAnswers
+              .setValue(AddUnLocodeYesNoPage, true)
+              .setValue(UnLocodePage, unLocode)
+              .setValue(AddExtraInformationYesNoPage, true)
+              .setValue(CountryPage, country)
+              .setValue(LocationPage, location)
 
-              val postChange = preChange.setValue(AddUnLocodeYesNoPage, false)
+            val postChange = preChange.setValue(AddUnLocodeYesNoPage, false)
 
-              postChange.get(UnLocodePage) mustNot be(defined)
-              postChange.get(AddExtraInformationYesNoPage) mustNot be(defined)
-              postChange.get(CountryPage) mustNot be(defined)
-              postChange.get(LocationPage) mustNot be(defined)
+            postChange.get(UnLocodePage) mustNot be(defined)
+            postChange.get(AddExtraInformationYesNoPage) mustNot be(defined)
+            postChange.get(CountryPage) mustNot be(defined)
+            postChange.get(LocationPage) mustNot be(defined)
           }
-        }
       }
       "when YES selected" - {
-        "must clean up Loading section" in {
-          forAll(nonEmptyString, arbitrary[Country]) {
-            (location, country) =>
-              val preChange = emptyUserAnswers
-                .setValue(AddUnLocodeYesNoPage, false)
-                .setValue(CountryPage, country)
-                .setValue(LocationPage, location)
+        "must clean up Loading section" in
+          forAll(nonEmptyString, arbitrary[Country]) { (location, country) =>
+            val preChange = emptyUserAnswers
+              .setValue(AddUnLocodeYesNoPage, false)
+              .setValue(CountryPage, country)
+              .setValue(LocationPage, location)
 
-              val postChange = preChange.setValue(AddUnLocodeYesNoPage, true)
+            val postChange = preChange.setValue(AddUnLocodeYesNoPage, true)
 
-              postChange.get(CountryPage) mustNot be(defined)
-              postChange.get(LocationPage) mustNot be(defined)
+            postChange.get(CountryPage) mustNot be(defined)
+            postChange.get(LocationPage) mustNot be(defined)
           }
-        }
       }
 
     }
   }
+
 }

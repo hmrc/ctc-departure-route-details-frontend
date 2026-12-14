@@ -40,39 +40,34 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
 
     "specificCircumstanceIndicatorReader" - {
       "can be parsed from UserAnswers" - {
-        "when security is 2 or 3 " in {
+        "when security is 2 or 3 " in
           forAll(
             Gen.oneOf(ExitSummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails),
             arbitrary[SpecificCircumstanceIndicator]
-          ) {
-            (securityDetailType, specificCircumstanceIndicator) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SecurityDetailsTypePage, securityDetailType)
-                .setValue(AddSpecificCircumstanceIndicatorYesNoPage, true)
-                .setValue(SpecificCircumstanceIndicatorPage, specificCircumstanceIndicator)
+          ) { (securityDetailType, specificCircumstanceIndicator) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SecurityDetailsTypePage, securityDetailType)
+              .setValue(AddSpecificCircumstanceIndicatorYesNoPage, true)
+              .setValue(SpecificCircumstanceIndicatorPage, specificCircumstanceIndicator)
 
-              val result = UserAnswersReader[Option[SpecificCircumstanceIndicator]](
-                RouteDetailsDomain.specificCircumstanceIndicatorReader.apply(Nil)
-              ).run(userAnswers)
+            val result = UserAnswersReader[Option[SpecificCircumstanceIndicator]](
+              RouteDetailsDomain.specificCircumstanceIndicatorReader.apply(Nil)
+            ).run(userAnswers)
 
-              result.value.value mustBe defined
+            result.value.value mustBe defined
           }
-        }
 
-        "when security is not 2 or 3 " in {
+        "when security is not 2 or 3 " in
+          forAll(Gen.oneOf(NoSecurityDetails, EntrySummaryDeclarationSecurityDetails)) { securityDetailType =>
+            val userAnswers = emptyUserAnswers.setValue(SecurityDetailsTypePage, securityDetailType)
 
-          forAll(Gen.oneOf(NoSecurityDetails, EntrySummaryDeclarationSecurityDetails)) {
-            securityDetailType =>
-              val userAnswers = emptyUserAnswers.setValue(SecurityDetailsTypePage, securityDetailType)
+            val result = UserAnswersReader[Option[SpecificCircumstanceIndicator]](
+              RouteDetailsDomain.specificCircumstanceIndicatorReader.apply(Nil)
+            ).run(userAnswers)
 
-              val result = UserAnswersReader[Option[SpecificCircumstanceIndicator]](
-                RouteDetailsDomain.specificCircumstanceIndicatorReader.apply(Nil)
-              ).run(userAnswers)
-
-              result.value.value must not be defined
-              result.value.pages mustEqual Nil
+            result.value.value must not be defined
+            result.value.pages mustEqual Nil
           }
-        }
       }
     }
 
@@ -89,28 +84,26 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
           result.value.pages mustEqual Nil
         }
 
-        "when not a TIR declaration type" in {
-          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) {
-            declarationType =>
-              val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
+        "when not a TIR declaration type" in
+          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) { declarationType =>
+            val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
 
-              forAll(arbitraryTransitAnswers(initialAnswers)) {
-                answers =>
-                  val result = UserAnswersReader[Option[TransitDomain]](
-                    RouteDetailsDomain.transitReader.apply(Nil)
-                  ).run(answers)
+            forAll(arbitraryTransitAnswers(initialAnswers)) { answers =>
+              val result = UserAnswersReader[Option[TransitDomain]](
+                RouteDetailsDomain.transitReader.apply(Nil)
+              ).run(answers)
 
-                  result.value.value mustBe defined
-              }
+              result.value.value mustBe defined
+            }
           }
-        }
       }
     }
 
     "exitReader" - {
       "can be parsed from UserAnswers" - {
         "when security is in set {2,3}" - {
-          val security = Gen.oneOf(ExitSummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
+          val security =
+            Gen.oneOf(ExitSummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
 
           "and at least one office of transit not in CL147" - {
             "and not adding offices of exit" in {
@@ -141,14 +134,13 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
 
               forAll(
                 arbitraryOfficeOfExitAnswers(initialAnswers, index)
-              ) {
-                answers =>
-                  val result = UserAnswersReader[Option[ExitDomain]](
-                    RouteDetailsDomain.exitReader.apply(Nil)
-                  ).run(answers)
+              ) { answers =>
+                val result = UserAnswersReader[Option[ExitDomain]](
+                  RouteDetailsDomain.exitReader.apply(Nil)
+                ).run(answers)
 
-                  result.value.value mustBe defined
-                  result.value.pages.head mustEqual AddCustomsOfficeOfExitYesNoPage
+                result.value.value mustBe defined
+                result.value.pages.head mustEqual AddCustomsOfficeOfExitYesNoPage
               }
             }
           }
@@ -188,7 +180,8 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
 
     "cannot be parsed from user answers" - {
       "when security is in set {2,3}" - {
-        val security = Gen.oneOf(ExitSummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
+        val security =
+          Gen.oneOf(ExitSummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
 
         "and at least one office of transit not in CL147" in {
 
@@ -252,13 +245,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                 .setValue(ProcedureTypePage, ProcedureType.Normal)
                 .setValue(AddLocationOfGoodsPage, true)
 
-              forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                answers =>
-                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                  ).run(answers)
+              forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                  RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                ).run(answers)
 
-                  result.value.value mustBe defined
+                result.value.value mustBe defined
               }
             }
           }
@@ -269,13 +261,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                 .setValue(AdditionalDeclarationTypePage, "D")
                 .setValue(ProcedureTypePage, ProcedureType.Simplified)
 
-              forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                answers =>
-                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                  ).run(answers)
+              forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                  RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                ).run(answers)
 
-                  result.value.value mustBe defined
+                result.value.value mustBe defined
               }
             }
           }
@@ -314,13 +305,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                   .setValue(ProcedureTypePage, ProcedureType.Normal)
                   .setValue(AddLocationOfGoodsPage, true)
 
-                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                  answers =>
-                    val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                      RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                    ).run(answers)
+                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                  ).run(answers)
 
-                    result.value.value mustBe defined
+                  result.value.value mustBe defined
                 }
               }
             }
@@ -335,13 +325,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                   .setValue(OfficeOfDepartureInCL147Page, true)
                   .setValue(ProcedureTypePage, ProcedureType.Simplified)
 
-                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                  answers =>
-                    val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                      RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                    ).run(answers)
+                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                  ).run(answers)
 
-                    result.value.value mustBe defined
+                  result.value.value mustBe defined
                 }
               }
             }
@@ -358,13 +347,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                   .setValue(OfficeOfDepartureInCL147Page, false)
                   .setValue(ProcedureTypePage, ProcedureType.Normal)
 
-                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                  answers =>
-                    val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                      RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                    ).run(answers)
+                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                  ).run(answers)
 
-                    result.value.value mustBe defined
+                  result.value.value mustBe defined
                 }
               }
             }
@@ -379,13 +367,12 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
                   .setValue(OfficeOfDepartureInCL147Page, false)
                   .setValue(ProcedureTypePage, ProcedureType.Simplified)
 
-                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-                  answers =>
-                    val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
-                      RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
-                    ).run(answers)
+                forAll(arbitraryLocationOfGoodsAnswers(initialAnswers)) { answers =>
+                  val result = UserAnswersReader[Option[LocationOfGoodsDomain]](
+                    RouteDetailsDomain.locationOfGoodsReader.apply(Nil)
+                  ).run(answers)
 
-                    result.value.value mustBe defined
+                  result.value.value mustBe defined
                 }
               }
             }
@@ -474,4 +461,5 @@ class RouteDetailsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with
       }
     }
   }
+
 }

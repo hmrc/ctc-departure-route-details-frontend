@@ -30,7 +30,10 @@ object LocationOfGoodsAnswersViewModel {
 
   class LocationOfGoodsAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): LocationOfGoodsAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): LocationOfGoodsAnswersViewModel = {
       val helper = new LocationOfGoodsCheckYourAnswersHelper(userAnswers, mode)
 
       val section = Section(
@@ -56,5 +59,7 @@ object LocationOfGoodsAnswersViewModel {
 
       new LocationOfGoodsAnswersViewModel(section)
     }
+
   }
+
 }

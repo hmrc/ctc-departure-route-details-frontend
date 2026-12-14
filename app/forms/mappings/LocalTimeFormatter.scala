@@ -23,8 +23,8 @@ import play.api.data.format.Formatter
 import java.time.LocalTime
 
 private[mappings] class LocalTimeFormatter(
-  override val invalidKey: String,
-  override val requiredKey: String
+    override val invalidKey: String,
+    override val requiredKey: String
 ) extends Formatter[LocalTime]
     with LocalDateTimeFormatter {
 
@@ -47,6 +47,7 @@ private[mappings] class LocalTimeFormatter(
       HourField.id(key)   -> value.getHour.toString,
       MinuteField.id(key) -> value.getMinute.toString
     )
+
 }
 
 object LocalTimeFormatter {

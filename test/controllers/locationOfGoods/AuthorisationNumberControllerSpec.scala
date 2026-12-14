@@ -142,4 +142,5 @@ class AuthorisationNumberControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

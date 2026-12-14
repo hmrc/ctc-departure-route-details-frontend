@@ -68,9 +68,7 @@ trait ModelGenerators {
     Arbitrary {
       Gen
         .pick(2, 'A' to 'Z')
-        .map(
-          code => CountryCode(code.mkString)
-        )
+        .map(code => CountryCode(code.mkString))
     }
 
   implicit lazy val arbitraryCountry: Arbitrary[Country] =
@@ -89,18 +87,21 @@ trait ModelGenerators {
       } yield UnLocode(unLocodeExtendedCode, name)
     }
 
-  implicit def arbitrarySelectableList[T <: Selectable](implicit arbitrary: Arbitrary[T]): Arbitrary[SelectableList[T]] = Arbitrary {
+  implicit def arbitrarySelectableList[T <: Selectable](
+      implicit arbitrary: Arbitrary[T]
+  ): Arbitrary[SelectableList[T]] = Arbitrary {
     for {
       values <- listWithMaxLength[T]()
     } yield SelectableList(values.distinctBy(_.value))
   }
 
-  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] = Arbitrary {
-    val listGen = for {
-      values <- listWithMaxLength[T]()
-    } yield values.distinctBy(_.code)
-    listGen.retryUntil(_.length > 1)
-  }
+  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] =
+    Arbitrary {
+      val listGen = for {
+        values <- listWithMaxLength[T]()
+      } yield values.distinctBy(_.code)
+      listGen.retryUntil(_.length > 1)
+    }
 
   implicit lazy val arbitraryCustomsOffice: Arbitrary[CustomsOffice] =
     Arbitrary {
@@ -244,4 +245,5 @@ trait ModelGenerators {
     Arbitrary {
       Gen.oneOf(Normal, Simplified)
     }
+
 }

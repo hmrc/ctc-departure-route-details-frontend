@@ -36,17 +36,15 @@ case object CountriesOfRoutingSection extends AddAnotherSection {
     this.arrayReader.apply(_).map(_.to(_.value.length)).flatMap {
       case ReaderSuccess(numberOfCountriesOfRouting, pages) =>
         (0 until numberOfCountriesOfRouting)
-          .foldLeft(UserAnswersReader.success(false)) {
-            (acc, index) =>
-              (
-                acc,
-                CountryOfRoutingInCL147Page(Index(index)).reader
-              ).to {
-                case (areAnyCountriesOfRoutingInCL147SoFar, isThisCountryOfRoutingInCL147) =>
-                  pages =>
-                    val result = areAnyCountriesOfRoutingInCL147SoFar || isThisCountryOfRoutingInCL147
-                    ReaderSuccess(result, pages).toUserAnswersReader
-              }
+          .foldLeft(UserAnswersReader.success(false)) { (acc, index) =>
+            (
+              acc,
+              CountryOfRoutingInCL147Page(Index(index)).reader
+            ).to { case (areAnyCountriesOfRoutingInCL147SoFar, isThisCountryOfRoutingInCL147) =>
+              pages =>
+                val result = areAnyCountriesOfRoutingInCL147SoFar || isThisCountryOfRoutingInCL147
+                ReaderSuccess(result, pages).toUserAnswersReader
+            }
           }
           .apply(pages)
     }
@@ -55,18 +53,17 @@ case object CountriesOfRoutingSection extends AddAnotherSection {
     this.arrayReader.apply(_).map(_.to(_.value.length)).flatMap {
       case ReaderSuccess(numberOfCountriesOfRouting, pages) =>
         (0 until numberOfCountriesOfRouting)
-          .foldLeft(UserAnswersReader.success(false)) {
-            (acc, index) =>
-              (
-                acc,
-                CountryOfRoutingInCL112Page(Index(index)).reader
-              ).to {
-                case (areAnyCountriesOfRoutingInCL112SoFar, isThisCountryOfRoutingInCL112) =>
-                  pages =>
-                    val result = areAnyCountriesOfRoutingInCL112SoFar || isThisCountryOfRoutingInCL112
-                    ReaderSuccess(result, pages).toUserAnswersReader
-              }
+          .foldLeft(UserAnswersReader.success(false)) { (acc, index) =>
+            (
+              acc,
+              CountryOfRoutingInCL112Page(Index(index)).reader
+            ).to { case (areAnyCountriesOfRoutingInCL112SoFar, isThisCountryOfRoutingInCL112) =>
+              pages =>
+                val result = areAnyCountriesOfRoutingInCL112SoFar || isThisCountryOfRoutingInCL112
+                ReaderSuccess(result, pages).toUserAnswersReader
+            }
           }
           .apply(pages)
     }
+
 }

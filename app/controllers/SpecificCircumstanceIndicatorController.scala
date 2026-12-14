@@ -34,42 +34,44 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SpecificCircumstanceIndicatorController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: RouteDetailsNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  specificCircumstanceIndicatorsService: SpecificCircumstanceIndicatorsService,
-  val controllerComponents: MessagesControllerComponents,
-  view: SpecificCircumstanceIndicatorView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: RouteDetailsNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    specificCircumstanceIndicatorsService: SpecificCircumstanceIndicatorsService,
+    val controllerComponents: MessagesControllerComponents,
+    view: SpecificCircumstanceIndicatorView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(specificCircumstanceIndicators: Seq[SpecificCircumstanceIndicator]): Form[SpecificCircumstanceIndicator] =
+  private def form(
+      specificCircumstanceIndicators: Seq[SpecificCircumstanceIndicator]
+  ): Form[SpecificCircumstanceIndicator] =
     formProvider("specificCircumstanceIndicator", specificCircumstanceIndicators)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      specificCircumstanceIndicatorsService.getSpecificCircumstanceIndicators().map {
-        specificCircumstanceIndicators =>
-          val preparedForm = request.userAnswers.get(SpecificCircumstanceIndicatorPage) match {
-            case None        => form(specificCircumstanceIndicators)
-            case Some(value) => form(specificCircumstanceIndicators).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      specificCircumstanceIndicatorsService.getSpecificCircumstanceIndicators().map { specificCircumstanceIndicators =>
+        val preparedForm = request.userAnswers.get(SpecificCircumstanceIndicatorPage) match {
+          case None        => form(specificCircumstanceIndicators)
+          case Some(value) => form(specificCircumstanceIndicators).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, specificCircumstanceIndicators, mode))
+        Ok(view(preparedForm, lrn, specificCircumstanceIndicators, mode))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       specificCircumstanceIndicatorsService.getSpecificCircumstanceIndicators().flatMap {
         specificCircumstanceIndicators =>
           form(specificCircumstanceIndicators)
             .bindFromRequest()
             .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, specificCircumstanceIndicators, mode))),
+              formWithErrors =>
+                Future.successful(BadRequest(view(formWithErrors, lrn, specificCircumstanceIndicators, mode))),
               value => {
                 val navigator: UserAnswersNavigator = navigatorProvider(mode)
                 SpecificCircumstanceIndicatorPage
@@ -80,5 +82,6 @@ class SpecificCircumstanceIndicatorController @Inject() (
               }
             )
       }
-  }
+    }
+
 }

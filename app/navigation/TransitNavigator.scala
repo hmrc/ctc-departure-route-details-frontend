@@ -33,6 +33,7 @@ class TransitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait TransitNavigatorProvider {
@@ -41,12 +42,13 @@ trait TransitNavigatorProvider {
 }
 
 class TransitNavigator(
-  override val mode: Mode
+    override val mode: Mode
 )(implicit override val config: FrontendAppConfig)
     extends UserAnswersNavigator {
 
   override type T = TransitDomain
 
-  implicit override val reader: UserAnswersReader[TransitDomain] =
+  override implicit val reader: UserAnswersReader[TransitDomain] =
     TransitDomain.userAnswersReader.apply(Nil)
+
 }

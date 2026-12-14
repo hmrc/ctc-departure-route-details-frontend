@@ -49,7 +49,8 @@ class LoadingAndUnloadingAnswersControllerSpec extends SpecBase with AppWithDefa
     "must return OK and the correct view for a GET" in {
       val sampleSections = arbitrary[List[Section]].sample.value
 
-      when(mockViewModelProvider.apply(any(), any())(any(), any())).thenReturn(LoadingAndUnloadingAnswersViewModel(sampleSections))
+      when(mockViewModelProvider.apply(any(), any())(any(), any()))
+        .thenReturn(LoadingAndUnloadingAnswersViewModel(sampleSections))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -89,4 +90,5 @@ class LoadingAndUnloadingAnswersControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

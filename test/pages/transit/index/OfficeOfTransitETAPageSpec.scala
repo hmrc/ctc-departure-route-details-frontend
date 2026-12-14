@@ -29,4 +29,5 @@ class OfficeOfTransitETAPageSpec extends PageBehaviours {
 
     beRemovable[DateTime](OfficeOfTransitETAPage(index))
   }
+
 }

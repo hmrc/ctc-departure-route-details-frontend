@@ -23,6 +23,7 @@ case class SelectableList[T <: Selectable](values: Seq[T]) {
 
   def filterNot(predicate: T => Boolean): SelectableList[T] =
     this.copy(values = values.filterNot(predicate))
+
 }
 
 object SelectableList {
@@ -32,4 +33,5 @@ object SelectableList {
 
   def apply[T <: Selectable](nonEmptySet: NonEmptySet[T]): SelectableList[T] =
     apply(nonEmptySet.toSeq)
+
 }

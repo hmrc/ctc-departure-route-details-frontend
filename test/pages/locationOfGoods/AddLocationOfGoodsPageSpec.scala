@@ -32,7 +32,7 @@ class AddLocationOfGoodsPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up location of goods pages" in {
+        "must clean up location of goods pages" in
           forAll(arbitrary[LocationType], arbitrary[LocationOfGoodsIdentification]) {
             (typeOfLocation, qualifierOfIdentification) =>
               val preChange = emptyUserAnswers
@@ -44,8 +44,8 @@ class AddLocationOfGoodsPageSpec extends PageBehaviours {
               postChange.get(LocationTypePage) mustNot be(defined)
               postChange.get(IdentificationPage) mustNot be(defined)
           }
-        }
       }
     }
   }
+
 }

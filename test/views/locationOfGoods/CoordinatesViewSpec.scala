@@ -33,17 +33,21 @@ class CoordinatesViewSpec extends CoordinatesViewBehaviours with Generators {
 
   override val prefix: String = "locationOfGoods.coordinates"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("These numbers can be positive or negative and need between 5 and 7 decimal places. For example, 50.96622 or 1.86201.")
+  behave.like(
+    pageWithHint(
+      "These numbers can be positive or negative and need between 5 and 7 decimal places. For example, 50.96622 or 1.86201."
+    )
+  )
 
-  behave like pageWithCoordinatesInput()
+  behave.like(pageWithCoordinatesInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

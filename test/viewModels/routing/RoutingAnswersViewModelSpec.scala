@@ -50,4 +50,5 @@ class RoutingAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtur
     sections(1).rows.size mustEqual 1
     sections(1).addAnotherLink must be(defined)
   }
+
 }

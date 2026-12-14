@@ -19,7 +19,7 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class LocationType(`type`: String, description: String) extends Radioable[LocationType] {
   override val messageKeyPrefix: String = "locationOfGoods.locationType"
@@ -31,10 +31,7 @@ case class LocationType(`type`: String, description: String) extends Radioable[L
 object LocationType extends DynamicEnumerableType[LocationType] {
 
   def reads(): Reads[LocationType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(LocationType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(LocationType.apply)
 
   implicit val format: Format[LocationType] = Json.format[LocationType]
 

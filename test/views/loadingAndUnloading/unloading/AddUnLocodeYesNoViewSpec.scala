@@ -29,22 +29,24 @@ class AddUnLocodeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "loadingAndUnloading.unloading.addUnLocodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of unloading")
+  behave.like(pageWithSectionCaption("Route details - Place of unloading"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "The United Nations Code for Trade and Transport Locations (UN/LOCODE) is a 5-character code. It is used to identify where the goods are loaded, such as a port or clearance depot."
+  behave.like(
+    pageWithContent(
+      "p",
+      "The United Nations Code for Trade and Transport Locations (UN/LOCODE) is a 5-character code. It is used to identify where the goods are loaded, such as a port or clearance depot."
+    )
   )
 
-  behave like pageWithHint("Adding a UN/LOCODE is optional.")
+  behave.like(pageWithHint("Adding a UN/LOCODE is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

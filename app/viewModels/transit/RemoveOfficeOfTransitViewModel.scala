@@ -40,5 +40,7 @@ object RemoveOfficeOfTransitViewModel {
 
     def apply(userAnswers: UserAnswers, index: Index): RemoveOfficeOfTransitViewModel =
       new RemoveOfficeOfTransitViewModel(userAnswers.get(OfficeOfTransitPage(index)))
+
   }
+
 }

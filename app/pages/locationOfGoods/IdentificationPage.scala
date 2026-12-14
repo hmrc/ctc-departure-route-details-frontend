@@ -20,7 +20,11 @@ import config.Constants.LocationOfGoodsIdentifier.CustomsOfficeIdentifier
 import controllers.locationOfGoods.routes
 import models.reference.LocationOfGoodsIdentification
 import models.{Mode, UserAnswers}
-import pages.sections.locationOfGoods.{LocationOfGoodsContactSection, LocationOfGoodsIdentifierSection, LocationOfGoodsSection}
+import pages.sections.locationOfGoods.{
+  LocationOfGoodsContactSection,
+  LocationOfGoodsIdentifierSection,
+  LocationOfGoodsSection
+}
 import pages.{InferredPage, QuestionPage}
 import play.api.libs.json.JsPath
 import play.api.mvc.Call
@@ -39,8 +43,9 @@ trait BaseIdentificationPage extends QuestionPage[LocationOfGoodsIdentification]
   override def cleanup(value: Option[LocationOfGoodsIdentification], userAnswers: UserAnswers): Try[UserAnswers] = {
     def removeContactPerson(value: LocationOfGoodsIdentification, userAnswers: UserAnswers): Try[UserAnswers] =
       value.code match {
-        case CustomsOfficeIdentifier => userAnswers.remove(AddContactYesNoPage).flatMap(_.remove(LocationOfGoodsContactSection))
-        case _                       => Success(userAnswers)
+        case CustomsOfficeIdentifier =>
+          userAnswers.remove(AddContactYesNoPage).flatMap(_.remove(LocationOfGoodsContactSection))
+        case _ => Success(userAnswers)
       }
 
     value match {
@@ -53,6 +58,7 @@ trait BaseIdentificationPage extends QuestionPage[LocationOfGoodsIdentification]
         super.cleanup(value, userAnswers)
     }
   }
+
 }
 
 case object IdentificationPage extends BaseIdentificationPage {
@@ -60,6 +66,7 @@ case object IdentificationPage extends BaseIdentificationPage {
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredIdentificationPage)
+
 }
 
 case object InferredIdentificationPage extends BaseIdentificationPage with InferredPage[LocationOfGoodsIdentification] {
@@ -67,4 +74,5 @@ case object InferredIdentificationPage extends BaseIdentificationPage with Infer
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(IdentificationPage)
+
 }

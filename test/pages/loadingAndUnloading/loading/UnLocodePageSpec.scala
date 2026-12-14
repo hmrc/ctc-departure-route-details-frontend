@@ -28,4 +28,5 @@ class UnLocodePageSpec extends PageBehaviours {
 
     beRemovable[String](UnLocodePage)
   }
+
 }

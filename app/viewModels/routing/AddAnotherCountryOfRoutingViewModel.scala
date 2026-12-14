@@ -27,8 +27,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherCountryOfRoutingViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "routing.addAnotherCountryOfRouting"
 
@@ -39,17 +39,20 @@ object AddAnotherCountryOfRoutingViewModel {
 
   class AddAnotherCountryOfRoutingViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): AddAnotherCountryOfRoutingViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherCountryOfRoutingViewModel = {
       val helper = new RoutingCheckYourAnswersHelper(userAnswers, mode)
 
-      val listItems = helper.listItems.collect {
-        case Right(value) => value
-      }
+      val listItems = helper.listItems.collect { case Right(value) => value }
 
       new AddAnotherCountryOfRoutingViewModel(
         listItems,
         onSubmitCall = routes.AddAnotherCountryOfRoutingController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

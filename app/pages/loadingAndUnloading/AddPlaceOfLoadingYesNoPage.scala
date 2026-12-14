@@ -40,4 +40,5 @@ case object AddPlaceOfLoadingYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(LoadingSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

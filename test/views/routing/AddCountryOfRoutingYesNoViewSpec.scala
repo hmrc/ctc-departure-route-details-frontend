@@ -29,19 +29,19 @@ class AddCountryOfRoutingYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "routing.addCountryOfRoutingYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Transit route")
+  behave.like(pageWithSectionCaption("Route details - Transit route"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be any country the transit passes through, not just the places it stops.")
+  behave.like(pageWithContent("p", "This can be any country the transit passes through, not just the places it stops."))
 
-  behave like pageWithHint("Adding a country to the transit route is optional.")
+  behave.like(pageWithHint("Adding a country to the transit route is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

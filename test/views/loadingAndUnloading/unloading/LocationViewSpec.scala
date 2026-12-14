@@ -38,21 +38,23 @@ class LocationViewSpec extends InputTextViewBehaviours[String] {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[LocationView].apply(form, lrn, location, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(location)
+  behave.like(pageWithTitle(location))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of unloading")
+  behave.like(pageWithSectionCaption("Route details - Place of unloading"))
 
-  behave like pageWithHeading(location)
+  behave.like(pageWithHeading(location))
 
-  behave like pageWithHint(
-    "Enter the specific location, such as the warehouse, shed or wharf, where the goods are being unloaded. This can be up to 35 characters long."
+  behave.like(
+    pageWithHint(
+      "Enter the specific location, such as the warehouse, shed or wharf, where the goods are being unloaded. This can be up to 35 characters long."
+    )
   )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

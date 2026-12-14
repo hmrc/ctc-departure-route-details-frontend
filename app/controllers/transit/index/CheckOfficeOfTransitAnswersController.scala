@@ -29,12 +29,12 @@ import viewModels.transit.OfficeOfTransitAnswersViewModel.OfficeOfTransitAnswers
 import views.html.transit.index.CheckOfficeOfTransitAnswersView
 
 class CheckOfficeOfTransitAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: TransitNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckOfficeOfTransitAnswersView,
-  viewModelProvider: OfficeOfTransitAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: TransitNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckOfficeOfTransitAnswersView,
+    viewModelProvider: OfficeOfTransitAnswersViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,4 +50,5 @@ class CheckOfficeOfTransitAnswersController @Inject() (
       val navigator: UserAnswersNavigator = navigatorProvider(mode)
       Redirect(navigator.nextPage(request.userAnswers, Some(OfficeOfTransitSection(index))))
   }
+
 }

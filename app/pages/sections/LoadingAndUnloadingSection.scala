@@ -29,4 +29,5 @@ case object LoadingAndUnloadingSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.LoadingAndUnloadingAnswersController.onPageLoad(userAnswers.lrn, mode))
+
 }

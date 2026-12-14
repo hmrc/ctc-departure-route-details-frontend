@@ -29,55 +29,47 @@ class CustomsOfficeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "CustomsOffice" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
-        (id, name, countryId) =>
-          val customsOffice = CustomsOffice(id, name, countryId)
-          Json.toJson(customsOffice) mustEqual Json.parse(s"""
-               |{
-               |  "id": "$id",
-               |  "name": "$name",
-               |  "countryId": "$countryId"
-               |}
-               |""".stripMargin)
-      }
-    }
-
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
-        (id, name, countryId) =>
-          val customsOffice = CustomsOffice(id, name, countryId)
-          Json
-            .parse(s"""
-                 |{
-                 |  "referenceNumber": "$id",
-                 |  "customsOfficeLsd": {
-                 |    "customsOfficeUsualName": "$name",
-                 |    "languageCode" : "EN"
-                 |  },
-                 |  "countryCode": "$countryId"
-                 |}
-                 |""".stripMargin)
-            .as[CustomsOffice](CustomsOffice.reads()) mustEqual customsOffice
-      }
-    }
-  }
-
-  "must convert to select item" in {
-    forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) {
-      (id, name, countryId, selected) =>
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) { (id, name, countryId) =>
         val customsOffice = CustomsOffice(id, name, countryId)
-        customsOffice.toSelectItem(selected) mustEqual SelectItem(Some(id), s"$name ($id)", selected)
-    }
+        Json.toJson(customsOffice) mustEqual Json.parse(s"""
+                                                           |{
+                                                           |  "id": "$id",
+                                                           |  "name": "$name",
+                                                           |  "countryId": "$countryId"
+                                                           |}
+                                                           |""".stripMargin)
+      }
+
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) { (id, name, countryId) =>
+        val customsOffice = CustomsOffice(id, name, countryId)
+        Json
+          .parse(s"""
+                    |{
+                    |  "referenceNumber": "$id",
+                    |  "customsOfficeLsd": {
+                    |    "customsOfficeUsualName": "$name",
+                    |    "languageCode" : "EN"
+                    |  },
+                    |  "countryCode": "$countryId"
+                    |}
+                    |""".stripMargin)
+          .as[CustomsOffice](CustomsOffice.reads()) mustEqual customsOffice
+      }
   }
 
-  "must format as string" in {
-    forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
-      (id, name, countryId) =>
-        val customsOffice = CustomsOffice(id, name, countryId)
-        customsOffice.toString mustEqual s"$name ($id)"
+  "must convert to select item" in
+    forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) { (id, name, countryId, selected) =>
+      val customsOffice = CustomsOffice(id, name, countryId)
+      customsOffice.toSelectItem(selected) mustEqual SelectItem(Some(id), s"$name ($id)", selected)
     }
-  }
+
+  "must format as string" in
+    forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) { (id, name, countryId) =>
+      val customsOffice = CustomsOffice(id, name, countryId)
+      customsOffice.toString mustEqual s"$name ($id)"
+    }
 
   "must order" in {
     val customsOffice1 = CustomsOffice("FRCONF03", "TEST CONF 02", "FR")
@@ -101,33 +93,33 @@ class CustomsOfficeSpec extends SpecBase with ScalaCheckPropertyChecks {
     "must read list of customs offices" - {
       "when offices have distinct IDs" in {
         val json = Json.parse("""
-            |[
-            |  {
-            |    "referenceNumber" : "AD000001",
-            |    "customsOfficeLsd" : {
-            |      "customsOfficeUsualName" : "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA",
-            |      "languageCode" : "EN"
-            |    },
-            |    "countryCode" : "AD"
-            |  },
-            |  {
-            |    "referenceNumber" : "AD000002",
-            |    "customsOfficeLsd" : {
-            |      "customsOfficeUsualName" : "DCNJ PORTA",
-            |      "languageCode" : "EN"
-            |    },
-            |    "countryCode" : "AD"
-            |  },
-            |  {
-            |    "referenceNumber" : "IT261101",
-            |    "customsOfficeLsd" : {
-            |      "customsOfficeUsualName" : "PASSO NUOVO",
-            |      "languageCode" : "IT"
-            |    },
-            |    "countryCode" : "IT"
-            |  }
-            |]
-            |""".stripMargin)
+                                |[
+                                |  {
+                                |    "referenceNumber" : "AD000001",
+                                |    "customsOfficeLsd" : {
+                                |      "customsOfficeUsualName" : "CUSTOMS OFFICE SANT JULIÀ DE LÒRIA",
+                                |      "languageCode" : "EN"
+                                |    },
+                                |    "countryCode" : "AD"
+                                |  },
+                                |  {
+                                |    "referenceNumber" : "AD000002",
+                                |    "customsOfficeLsd" : {
+                                |      "customsOfficeUsualName" : "DCNJ PORTA",
+                                |      "languageCode" : "EN"
+                                |    },
+                                |    "countryCode" : "AD"
+                                |  },
+                                |  {
+                                |    "referenceNumber" : "IT261101",
+                                |    "customsOfficeLsd" : {
+                                |      "customsOfficeUsualName" : "PASSO NUOVO",
+                                |      "languageCode" : "IT"
+                                |    },
+                                |    "countryCode" : "IT"
+                                |  }
+                                |]
+                                |""".stripMargin)
 
         val result = json.as[List[CustomsOffice]](CustomsOffice.listReads())
 
@@ -142,10 +134,10 @@ class CustomsOfficeSpec extends SpecBase with ScalaCheckPropertyChecks {
     "must fail to read list of customs offices" - {
       "when not an array" in {
         val json = Json.parse("""
-            |{
-            |  "foo" : "bar"
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "foo" : "bar"
+                                |}
+                                |""".stripMargin)
 
         val result = json.validate[List[CustomsOffice]](CustomsOffice.listReads())
 

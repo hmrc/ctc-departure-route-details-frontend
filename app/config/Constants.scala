@@ -60,4 +60,5 @@ object Constants {
     val ApprovedPlace      = "C"
     val Other              = "D"
   }
+
 }

@@ -30,7 +30,10 @@ object OfficeOfTransitAnswersViewModel {
 
   class OfficeOfTransitAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages, config: FrontendAppConfig): OfficeOfTransitAnswersViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
+    ): OfficeOfTransitAnswersViewModel = {
       val helper = new OfficeOfTransitCheckYourAnswersHelper(userAnswers, mode, index)
 
       val rows = Seq(
@@ -42,5 +45,7 @@ object OfficeOfTransitAnswersViewModel {
 
       new OfficeOfTransitAnswersViewModel(Section(rows))
     }
+
   }
+
 }

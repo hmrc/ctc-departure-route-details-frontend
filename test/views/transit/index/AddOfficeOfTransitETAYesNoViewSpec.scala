@@ -28,26 +28,30 @@ class AddOfficeOfTransitETAYesNoViewSpec extends YesNoViewBehaviours with Genera
   private val officeOfTransit = arbitraryCustomsOffice.arbitrary.sample.get
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddOfficeOfTransitETAYesNoView].apply(form, lrn, NormalMode, officeOfTransit, index)(fakeRequest, messages)
+    injector
+      .instanceOf[AddOfficeOfTransitETAYesNoView]
+      .apply(form, lrn, NormalMode, officeOfTransit, index)(fakeRequest, messages)
 
   override val prefix: String = "transit.index.addOfficeOfTransitETAYesNo"
 
-  behave like pageWithTitle(officeOfTransit)
+  behave.like(pageWithTitle(officeOfTransit))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading(officeOfTransit)
+  behave.like(pageWithHeading(officeOfTransit))
 
-  behave like pageWithContent(
-    "p",
-    "This information is only for reference. If the transit arrives earlier or later than expected, no further action will be required."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This information is only for reference. If the transit arrives earlier or later than expected, no further action will be required."
+    )
   )
 
-  behave like pageWithHint("Adding a time of arrival is optional.")
+  behave.like(pageWithHint("Adding a time of arrival is optional."))
 
-  behave like pageWithRadioItems(args = Seq(officeOfTransit))
+  behave.like(pageWithRadioItems(args = Seq(officeOfTransit)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

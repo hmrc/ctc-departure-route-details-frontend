@@ -21,7 +21,11 @@ import generators.Generators
 import models.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class OfficeOfTransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class OfficeOfTransitNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "Office of Transit Navigator" - {
 
@@ -32,14 +36,14 @@ class OfficeOfTransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtu
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to check your answers for office of transit" in {
-          forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.transit.index.routes.CheckOfficeOfTransitAnswersController.onPageLoad(lrn, mode, index))
+        "must redirect to check your answers for office of transit" in
+          forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.transit.index.routes.CheckOfficeOfTransitAnswersController.onPageLoad(lrn, mode, index)
+              )
           }
-        }
       }
     }
 
@@ -50,15 +54,14 @@ class OfficeOfTransitNavigatorSpec extends SpecBase with AppWithDefaultMockFixtu
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to route details check your answers" in {
-          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
+        "must redirect to route details check your answers" in
+          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
           }
-        }
       }
     }
   }
+
 }

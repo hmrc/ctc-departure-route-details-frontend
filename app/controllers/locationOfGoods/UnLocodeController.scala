@@ -34,14 +34,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class UnLocodeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: LocationOfGoodsNavigatorProvider,
-  actions: Actions,
-  formProvider: UnLocodeFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  unLocodesService: UnLocodesService,
-  view: UnLocodeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: LocationOfGoodsNavigatorProvider,
+    actions: Actions,
+    formProvider: UnLocodeFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    unLocodesService: UnLocodesService,
+    view: UnLocodeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,8 +58,8 @@ class UnLocodeController @Inject() (
       Ok(view(preparedForm, lrn, mode))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val boundForm = form.bindFromRequest()
       boundForm
         .fold(
@@ -78,5 +78,6 @@ class UnLocodeController @Inject() (
                 Future.successful(BadRequest(view(formWithErrors, lrn, mode)))
             }
         )
-  }
+    }
+
 }

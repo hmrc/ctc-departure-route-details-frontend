@@ -90,4 +90,5 @@ class CheckOfficeOfTransitAnswersControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

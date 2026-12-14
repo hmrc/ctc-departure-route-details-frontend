@@ -22,15 +22,17 @@ import pages.sections.exit.OfficesOfExitSection
 import play.api.mvc.Call
 
 case class ExitDomain(
-  officesOfExit: OfficesOfExitDomain
+    officesOfExit: OfficesOfExitDomain
 ) extends JourneyDomainModel {
 
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] =
     OfficesOfExitSection.route(userAnswers, mode)
+
 }
 
 object ExitDomain {
 
   implicit val userAnswersReader: Read[ExitDomain] =
     OfficesOfExitDomain.userAnswersReader.map(ExitDomain.apply)
+
 }

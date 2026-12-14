@@ -23,8 +23,8 @@ import play.api.data.format.Formatter
 import java.time.{LocalDate, Month, Year}
 
 private[mappings] class LocalDateFormatter(
-  override val invalidKey: String,
-  override val requiredKey: String
+    override val invalidKey: String,
+    override val requiredKey: String
 ) extends Formatter[LocalDate]
     with LocalDateTimeFormatter {
 
@@ -35,14 +35,10 @@ private[mappings] class LocalDateFormatter(
     bind(key, data, DayField, days)(identity)(1 to days contains _)
 
   private def bindMonth(key: String, data: Map[String, String]): Either[FieldError, Month] =
-    bind(key, data, MonthField)(Month.of) {
-      _ => true
-    }
+    bind(key, data, MonthField)(Month.of)(_ => true)
 
   private def bindYear(key: String, data: Map[String, String]): Either[FieldError, Year] =
-    bind(key, data, YearField)(Year.of) {
-      _ => true
-    }
+    bind(key, data, YearField)(Year.of)(_ => true)
 
   override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], LocalDate] =
     (bindMonth(key, data), bindYear(key, data)) match {
@@ -67,6 +63,7 @@ private[mappings] class LocalDateFormatter(
       MonthField.id(key) -> value.getMonthValue.toString,
       YearField.id(key)  -> value.getYear.toString
     )
+
 }
 
 object LocalDateFormatter {

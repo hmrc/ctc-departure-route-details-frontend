@@ -30,4 +30,5 @@ case object LocationOfGoodsSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CheckYourAnswersController.onPageLoad(userAnswers.lrn, mode))
+
 }

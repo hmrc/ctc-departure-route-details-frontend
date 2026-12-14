@@ -21,7 +21,11 @@ import generators.Generators
 import models.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class CountryOfRoutingNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class CountryOfRoutingNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "Country of Routing Navigator" - {
 
@@ -32,14 +36,12 @@ class CountryOfRoutingNavigatorSpec extends SpecBase with AppWithDefaultMockFixt
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to add another country of routing" in {
-          forAll(arbitraryCountryOfRoutingAnswers(emptyUserAnswers, index)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routing.routes.AddAnotherCountryOfRoutingController.onPageLoad(answers.lrn, mode))
+        "must redirect to add another country of routing" in
+          forAll(arbitraryCountryOfRoutingAnswers(emptyUserAnswers, index)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routing.routes.AddAnotherCountryOfRoutingController.onPageLoad(answers.lrn, mode))
           }
-        }
       }
     }
 
@@ -50,15 +52,14 @@ class CountryOfRoutingNavigatorSpec extends SpecBase with AppWithDefaultMockFixt
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to route details check your answers" in {
-          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
+        "must redirect to route details check your answers" in
+          forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
           }
-        }
       }
     }
   }
+
 }

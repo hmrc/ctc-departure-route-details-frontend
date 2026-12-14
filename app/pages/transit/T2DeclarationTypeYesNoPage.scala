@@ -38,4 +38,5 @@ case object T2DeclarationTypeYesNoPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.T2DeclarationTypeYesNoController.onPageLoad(userAnswers.lrn, mode))
+
 }

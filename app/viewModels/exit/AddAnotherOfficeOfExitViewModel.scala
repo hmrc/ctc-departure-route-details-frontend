@@ -27,8 +27,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherOfficeOfExitViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "exit.addAnotherOfficeOfExit"
 
@@ -39,7 +39,10 @@ object AddAnotherOfficeOfExitViewModel {
 
   class AddAnotherOfficeOfExitViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): AddAnotherOfficeOfExitViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherOfficeOfExitViewModel = {
       val helper = new ExitCheckYourAnswersHelper(userAnswers, mode)
 
       val listItems = helper.listItems.collect {
@@ -52,5 +55,7 @@ object AddAnotherOfficeOfExitViewModel {
         onSubmitCall = routes.AddAnotherOfficeOfExitController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

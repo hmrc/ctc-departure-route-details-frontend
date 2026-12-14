@@ -29,4 +29,5 @@ class CoordinatesPageSpec extends PageBehaviours {
 
     beRemovable[Coordinates](CoordinatesPage)
   }
+
 }

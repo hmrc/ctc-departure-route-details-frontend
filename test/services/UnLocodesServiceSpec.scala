@@ -32,7 +32,7 @@ class UnLocodesServiceSpec extends SpecBase with BeforeAndAfterEach {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
   private val mockFrontendAppConfig: FrontendAppConfig     = mock[FrontendAppConfig]
-  private val service                                      = new UnLocodesService(mockFrontendAppConfig, mockRefDataConnector)
+  private val service = new UnLocodesService(mockFrontendAppConfig, mockRefDataConnector)
 
   private val unLocode: UnLocode = UnLocode("ADALV", "Andorra la Vella")
 
@@ -85,4 +85,5 @@ class UnLocodesServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

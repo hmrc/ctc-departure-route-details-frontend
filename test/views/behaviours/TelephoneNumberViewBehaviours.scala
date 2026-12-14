@@ -21,11 +21,11 @@ import viewModels.InputSize
 
 trait TelephoneNumberViewBehaviours extends InputTextViewBehaviours[String] {
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
   def pageWithTelephoneNumberInput(): Unit = {
 
-    behave like pageWithInputText(Some(InputSize.Width20))
+    behave.like(pageWithInputText(Some(InputSize.Width20)))
 
     "page with a telephone number field" - {
 

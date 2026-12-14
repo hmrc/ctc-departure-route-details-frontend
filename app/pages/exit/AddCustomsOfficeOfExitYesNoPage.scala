@@ -39,4 +39,5 @@ case object AddCustomsOfficeOfExitYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(OfficesOfExitSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

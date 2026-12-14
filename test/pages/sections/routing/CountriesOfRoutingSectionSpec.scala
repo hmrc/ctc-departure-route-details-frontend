@@ -63,7 +63,8 @@ class CountriesOfRoutingSectionSpec extends SpecBase {
       }
 
       "when no countries of routing" in {
-        val result = CountriesOfRoutingSection.atLeastOneCountryOfRoutingIsInCL147.apply(Nil).run(emptyUserAnswers).value
+        val result =
+          CountriesOfRoutingSection.atLeastOneCountryOfRoutingIsInCL147.apply(Nil).run(emptyUserAnswers).value
 
         result.value mustEqual false
         result.pages mustEqual Nil
@@ -119,4 +120,5 @@ class CountriesOfRoutingSectionSpec extends SpecBase {
       }
     }
   }
+
 }

@@ -23,10 +23,10 @@ import pages.sections.Section
 import pages.sections.routing.RoutingSection
 
 case class RoutingDomain(
-  countryOfDestination: Country,
-  officeOfDestination: CustomsOffice,
-  bindingItinerary: Boolean,
-  countriesOfRouting: CountriesOfRoutingDomain
+    countryOfDestination: Country,
+    officeOfDestination: CustomsOffice,
+    bindingItinerary: Boolean,
+    countriesOfRouting: CountriesOfRoutingDomain
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = Some(RoutingSection)
@@ -41,4 +41,5 @@ object RoutingDomain {
       BindingItineraryPage.reader,
       CountriesOfRoutingDomain.userAnswersReader
     ).map(RoutingDomain.apply)
+
 }

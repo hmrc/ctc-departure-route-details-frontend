@@ -38,28 +38,27 @@ class DateTimeFormProviderSpec extends FieldBehaviours with Generators {
 
       val localDateTime = arbitraryLocalDateTime.arbitrary
 
-      forAll(localDateTime) {
-        dateTime =>
-          val data: Map[String, String] = Map(
-            "timeHour"   -> dateTime.getHour.toString,
-            "timeMinute" -> dateTime.getMinute.toString,
-            "dateDay"    -> dateTime.getDayOfMonth.toString,
-            "dateMonth"  -> dateTime.getMonthValue.toString,
-            "dateYear"   -> dateTime.getYear.toString
-          )
+      forAll(localDateTime) { dateTime =>
+        val data: Map[String, String] = Map(
+          "timeHour"   -> dateTime.getHour.toString,
+          "timeMinute" -> dateTime.getMinute.toString,
+          "dateDay"    -> dateTime.getDayOfMonth.toString,
+          "dateMonth"  -> dateTime.getMonthValue.toString,
+          "dateYear"   -> dateTime.getYear.toString
+        )
 
-          val dateBefore = dateTime.toLocalDate.minusDays(1)
-          val dateAfter  = dateTime.toLocalDate.plusDays(1)
+        val dateBefore = dateTime.toLocalDate.minusDays(1)
+        val dateAfter  = dateTime.toLocalDate.plusDays(1)
 
-          val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
+        val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
 
-          val result: Form[DateTime] = form.bind(data)
+        val result: Form[DateTime] = form.bind(data)
 
-          val date = dateTime.toLocalDate
-          val time = dateTime.toLocalTime
+        val date = dateTime.toLocalDate
+        val time = dateTime.toLocalTime
 
-          result.errors mustEqual List.empty
-          result.value.value mustEqual DateTime(date, time)
+        result.errors mustEqual List.empty
+        result.value.value mustEqual DateTime(date, time)
       }
     }
 
@@ -67,28 +66,27 @@ class DateTimeFormProviderSpec extends FieldBehaviours with Generators {
 
       val localDateTime = arbitraryLocalDateTime.arbitrary
 
-      forAll(localDateTime) {
-        dateTime =>
-          val invalidDateTime = dateTime.plusDays(2)
+      forAll(localDateTime) { dateTime =>
+        val invalidDateTime = dateTime.plusDays(2)
 
-          val data: Map[String, String] = Map(
-            "timeHour"   -> invalidDateTime.getHour.toString,
-            "timeMinute" -> invalidDateTime.getMinute.toString,
-            "dateDay"    -> invalidDateTime.getDayOfMonth.toString,
-            "dateMonth"  -> invalidDateTime.getMonthValue.toString,
-            "dateYear"   -> invalidDateTime.getYear.toString
-          )
+        val data: Map[String, String] = Map(
+          "timeHour"   -> invalidDateTime.getHour.toString,
+          "timeMinute" -> invalidDateTime.getMinute.toString,
+          "dateDay"    -> invalidDateTime.getDayOfMonth.toString,
+          "dateMonth"  -> invalidDateTime.getMonthValue.toString,
+          "dateYear"   -> invalidDateTime.getYear.toString
+        )
 
-          val dateBefore = dateTime.toLocalDate.minusDays(1)
-          val dateAfter  = dateTime.toLocalDate.plusDays(1)
+        val dateBefore = dateTime.toLocalDate.minusDays(1)
+        val dateAfter  = dateTime.toLocalDate.plusDays(1)
 
-          val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
+        val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
 
-          val result: Form[DateTime] = form.bind(data)
+        val result: Form[DateTime] = form.bind(data)
 
-          val formattedArg = invalidDateTime.toLocalDate.formatAsString
+        val formattedArg = invalidDateTime.toLocalDate.formatAsString
 
-          result.errors mustEqual Seq(FormError(fieldName, List(maxDate), List(formattedArg, "day", "month", "year")))
+        result.errors mustEqual Seq(FormError(fieldName, List(maxDate), List(formattedArg, "day", "month", "year")))
       }
     }
 
@@ -96,29 +94,29 @@ class DateTimeFormProviderSpec extends FieldBehaviours with Generators {
 
       val localDateTime = arbitraryLocalDateTime.arbitrary
 
-      forAll(localDateTime) {
-        dateTime =>
-          val invalidDateTime = dateTime.minusDays(2)
+      forAll(localDateTime) { dateTime =>
+        val invalidDateTime = dateTime.minusDays(2)
 
-          val data: Map[String, String] = Map(
-            "timeHour"   -> invalidDateTime.getHour.toString,
-            "timeMinute" -> invalidDateTime.getMinute.toString,
-            "dateDay"    -> invalidDateTime.getDayOfMonth.toString,
-            "dateMonth"  -> invalidDateTime.getMonthValue.toString,
-            "dateYear"   -> invalidDateTime.getYear.toString
-          )
+        val data: Map[String, String] = Map(
+          "timeHour"   -> invalidDateTime.getHour.toString,
+          "timeMinute" -> invalidDateTime.getMinute.toString,
+          "dateDay"    -> invalidDateTime.getDayOfMonth.toString,
+          "dateMonth"  -> invalidDateTime.getMonthValue.toString,
+          "dateYear"   -> invalidDateTime.getYear.toString
+        )
 
-          val dateBefore = dateTime.toLocalDate.minusDays(1)
-          val dateAfter  = dateTime.toLocalDate.plusDays(1)
+        val dateBefore = dateTime.toLocalDate.minusDays(1)
+        val dateAfter  = dateTime.toLocalDate.plusDays(1)
 
-          val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
+        val form = new DateTimeFormProvider()(prefix, dateBefore, dateAfter)
 
-          val result: Form[DateTime] = form.bind(data)
+        val result: Form[DateTime] = form.bind(data)
 
-          val formattedArg = invalidDateTime.toLocalDate.formatAsString
+        val formattedArg = invalidDateTime.toLocalDate.formatAsString
 
-          result.errors mustEqual Seq(FormError(fieldName, List(minDate), List(formattedArg, "day", "month", "year")))
+        result.errors mustEqual Seq(FormError(fieldName, List(minDate), List(formattedArg, "day", "month", "year")))
       }
     }
   }
+
 }

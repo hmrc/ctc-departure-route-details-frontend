@@ -42,15 +42,15 @@ class SpecificCircumstanceIndicatorViewSpec extends EnumerableViewBehaviours[Spe
     SpecificCircumstanceIndicator("A20", "Express consignments")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details")
+  behave.like(pageWithSectionCaption("Route details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

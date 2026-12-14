@@ -23,7 +23,8 @@ import play.api.Configuration
 @Singleton
 class FrontendAppConfig @Inject() (configuration: Configuration, servicesConfig: MyServicesConfig) {
 
-  lazy val disableUnLocodeExtendedLookup: Boolean = configuration.get[Boolean]("feature-flags.disable-un-locode-extended-lookup")
+  lazy val disableUnLocodeExtendedLookup: Boolean =
+    configuration.get[Boolean]("feature-flags.disable-un-locode-extended-lookup")
 
   val appName: String = configuration.get[String]("appName")
 
