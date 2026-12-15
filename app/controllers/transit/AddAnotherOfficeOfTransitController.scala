@@ -37,14 +37,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherOfficeOfTransitController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: RouteDetailsNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  viewModelProvider: AddAnotherOfficeOfTransitViewModelProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherOfficeOfTransitView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: RouteDetailsNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    viewModelProvider: AddAnotherOfficeOfTransitViewModelProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherOfficeOfTransitView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -66,8 +66,8 @@ class AddAnotherOfficeOfTransitController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
         .bindFromRequest()
@@ -87,5 +87,6 @@ class AddAnotherOfficeOfTransitController @Inject() (
                 }
               }
         )
-  }
+    }
+
 }

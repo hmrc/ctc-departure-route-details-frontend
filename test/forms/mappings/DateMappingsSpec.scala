@@ -26,7 +26,13 @@ import play.api.data.{Form, FormError}
 
 import java.time.LocalDate
 
-class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with Generators with OptionValues with Mappings {
+class DateMappingsSpec
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaCheckPropertyChecks
+    with Generators
+    with OptionValues
+    with Mappings {
 
   val form = Form(
     "value" -> localDate(
@@ -42,37 +48,31 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
   val invalidField: Gen[String] = nonEmptyString.retryUntil(_.toIntOption.isEmpty)
 
-  "must bind valid data" in {
+  "must bind valid data" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> date.getDayOfMonth.toString,
+        "valueMonth" -> date.getMonthValue.toString,
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> date.getDayOfMonth.toString,
-          "valueMonth" -> date.getMonthValue.toString,
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.value.value mustEqual date
+      result.value.value mustEqual date
     }
-  }
 
-  "must bind valid data after trim" in {
+  "must bind valid data after trim" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> s"   ${date.getDayOfMonth.toString}   ",
+        "valueMonth" -> s"   ${date.getMonthValue.toString}   ",
+        "valueYear"  -> s"   ${date.getYear.toString}   "
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> s"   ${date.getDayOfMonth.toString}   ",
-          "valueMonth" -> s"   ${date.getMonthValue.toString}   ",
-          "valueYear"  -> s"   ${date.getYear.toString}   "
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.value.value mustEqual date
+      result.value.value mustEqual date
     }
-  }
 
   "must bind valid data after spaces removed" in {
 
@@ -94,109 +94,91 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
     result.errors must contain only FormError("value", "error.required.all", List("day", "month", "year"))
   }
 
-  "must fail to bind a date with a missing day" in {
+  "must fail to bind a date with a missing day" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> "",
+        "valueMonth" -> date.getMonthValue.toString,
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> "",
-          "valueMonth" -> date.getMonthValue.toString,
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.day", List("day"))
+      result.errors must contain only FormError("value", "error.required.day", List("day"))
     }
-  }
 
-  "must fail to bind a date with an invalid day" in {
+  "must fail to bind a date with an invalid day" in
+    forAll(validData -> "valid date", invalidField -> "invalid field") { (date, field) =>
+      val data = Map(
+        "valueDay"   -> field,
+        "valueMonth" -> date.getMonthValue.toString,
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid date", invalidField -> "invalid field") {
-      (date, field) =>
-        val data = Map(
-          "valueDay"   -> field,
-          "valueMonth" -> date.getMonthValue.toString,
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
+      val days = date.getMonth.length(date.isLeapYear)
 
-        val days = date.getMonth.length(date.isLeapYear)
-
-        result.errors must contain only FormError("value", "error.invalid.day", List(days, "day"))
+      result.errors must contain only FormError("value", "error.invalid.day", List(days, "day"))
     }
-  }
 
-  "must fail to bind a date with a missing month" in {
+  "must fail to bind a date with a missing month" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> date.getDayOfMonth.toString,
+        "valueMonth" -> "",
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> date.getDayOfMonth.toString,
-          "valueMonth" -> "",
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.month", List("month"))
+      result.errors must contain only FormError("value", "error.required.month", List("month"))
     }
-  }
 
-  "must fail to bind a date with an invalid month" in {
+  "must fail to bind a date with an invalid month" in
+    forAll(validData -> "valid data", invalidField -> "invalid field") { (date, field) =>
+      val data = Map(
+        "valueDay"   -> date.getDayOfMonth.toString,
+        "valueMonth" -> field,
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid data", invalidField -> "invalid field") {
-      (date, field) =>
-        val data = Map(
-          "valueDay"   -> date.getDayOfMonth.toString,
-          "valueMonth" -> field,
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.invalid.month", List("month"))
+      result.errors must contain only FormError("value", "error.invalid.month", List("month"))
     }
-  }
 
-  "must fail to bind a date with a missing day and an invalid month" in {
+  "must fail to bind a date with a missing day and an invalid month" in
+    forAll(validData -> "valid data", invalidField -> "invalid field") { (date, field) =>
+      val data = Map(
+        "valueDay"   -> "",
+        "valueMonth" -> field,
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid data", invalidField -> "invalid field") {
-      (date, field) =>
-        val data = Map(
-          "valueDay"   -> "",
-          "valueMonth" -> field,
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors mustEqual Seq(
-          FormError("value", "error.required.day", List("day")),
-          FormError("value", "error.invalid.month", List("month"))
-        )
+      result.errors mustEqual Seq(
+        FormError("value", "error.required.day", List("day")),
+        FormError("value", "error.invalid.month", List("month"))
+      )
     }
-  }
 
-  "must fail to bind a date with an invalid day and a missing month" in {
+  "must fail to bind a date with an invalid day and a missing month" in
+    forAll(validData -> "valid data", invalidField -> "invalid field") { (date, field) =>
+      val data = Map(
+        "valueDay"   -> field,
+        "valueMonth" -> "",
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid data", invalidField -> "invalid field") {
-      (date, field) =>
-        val data = Map(
-          "valueDay"   -> field,
-          "valueMonth" -> "",
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors mustEqual Seq(
-          FormError("value", "error.invalid.day", List(31, "day")),
-          FormError("value", "error.required.month", List("month"))
-        )
+      result.errors mustEqual Seq(
+        FormError("value", "error.invalid.day", List(31, "day")),
+        FormError("value", "error.required.month", List("month"))
+      )
     }
-  }
 
   "must fail to bind a date with a missing year" in {
 
@@ -211,72 +193,59 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
     result.errors must contain only FormError("value", "error.required.year", List("year"))
   }
 
-  "must fail to bind a date with an invalid year" in {
+  "must fail to bind a date with an invalid year" in
+    forAll(validData -> "valid data", invalidField -> "invalid field") { (date, field) =>
+      val data = Map(
+        "valueDay"   -> date.getDayOfMonth.toString,
+        "valueMonth" -> date.getMonthValue.toString,
+        "valueYear"  -> field
+      )
 
-    forAll(validData -> "valid data", invalidField -> "invalid field") {
-      (date, field) =>
-        val data = Map(
-          "valueDay"   -> date.getDayOfMonth.toString,
-          "valueMonth" -> date.getMonthValue.toString,
-          "valueYear"  -> field
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.invalid.year", List("year"))
+      result.errors must contain only FormError("value", "error.invalid.year", List("year"))
     }
-  }
 
-  "must fail to bind a date with a missing day and month" in {
+  "must fail to bind a date with a missing day and month" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> "",
+        "valueMonth" -> "",
+        "valueYear"  -> date.getYear.toString
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> "",
-          "valueMonth" -> "",
-          "valueYear"  -> date.getYear.toString
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.multiple", List("day", "month"))
+      result.errors must contain only FormError("value", "error.required.multiple", List("day", "month"))
     }
-  }
 
-  "must fail to bind a date with a missing day and year" in {
+  "must fail to bind a date with a missing day and year" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> "",
+        "valueMonth" -> date.getMonthValue.toString,
+        "valueYear"  -> ""
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> "",
-          "valueMonth" -> date.getMonthValue.toString,
-          "valueYear"  -> ""
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.multiple", List("day", "year"))
+      result.errors must contain only FormError("value", "error.required.multiple", List("day", "year"))
     }
-  }
 
-  "must fail to bind a date with a missing month and year" in {
+  "must fail to bind a date with a missing month and year" in
+    forAll(validData -> "valid date") { date =>
+      val data = Map(
+        "valueDay"   -> date.getDayOfMonth.toString,
+        "valueMonth" -> "",
+        "valueYear"  -> ""
+      )
 
-    forAll(validData -> "valid date") {
-      date =>
-        val data = Map(
-          "valueDay"   -> date.getDayOfMonth.toString,
-          "valueMonth" -> "",
-          "valueYear"  -> ""
-        )
+      val result = form.bind(data)
 
-        val result = form.bind(data)
-
-        result.errors must contain only FormError("value", "error.required.multiple", List("month", "year"))
+      result.errors must contain only FormError("value", "error.required.multiple", List("month", "year"))
     }
-  }
 
-  "must fail to bind an invalid day and month" in {
-
+  "must fail to bind an invalid day and month" in
     forAll(validData -> "valid date", invalidField -> "invalid day", invalidField -> "invalid month") {
       (date, day, month) =>
         val data = Map(
@@ -289,10 +258,8 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
         result.errors must contain only FormError("value", "error.invalid.multiple", List("day", "month"))
     }
-  }
 
-  "must fail to bind an invalid day and year" in {
-
+  "must fail to bind an invalid day and year" in
     forAll(validData -> "valid date", invalidField -> "invalid day", invalidField -> "invalid year") {
       (date, day, year) =>
         val data = Map(
@@ -305,10 +272,8 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
         result.errors must contain only FormError("value", "error.invalid.multiple", List("day", "year"))
     }
-  }
 
-  "must fail to bind an invalid month and year" in {
-
+  "must fail to bind an invalid month and year" in
     forAll(validData -> "valid date", invalidField -> "invalid month", invalidField -> "invalid year") {
       (date, month, year) =>
         val data = Map(
@@ -321,10 +286,8 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
         result.errors must contain only FormError("value", "error.invalid.multiple", List("month", "year"))
     }
-  }
 
-  "must fail to bind an invalid day, month and year" in {
-
+  "must fail to bind an invalid day, month and year" in
     forAll(invalidField -> "valid day", invalidField -> "invalid month", invalidField -> "invalid year") {
       (day, month, year) =>
         val data = Map(
@@ -337,7 +300,6 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
 
         result.errors must contain only FormError("value", "error.invalid.all", List("day", "month", "year"))
     }
-  }
 
   "must fail to bind an invalid date" - {
 
@@ -493,15 +455,13 @@ class DateMappingsSpec extends AnyFreeSpec with Matchers with ScalaCheckProperty
     }
   }
 
-  "must unbind a date" in {
+  "must unbind a date" in
+    forAll(validData -> "valid date") { date =>
+      val filledForm = form.fill(date)
 
-    forAll(validData -> "valid date") {
-      date =>
-        val filledForm = form.fill(date)
-
-        filledForm("valueDay").value.value mustEqual date.getDayOfMonth.toString
-        filledForm("valueMonth").value.value mustEqual date.getMonthValue.toString
-        filledForm("valueYear").value.value mustEqual date.getYear.toString
+      filledForm("valueDay").value.value mustEqual date.getDayOfMonth.toString
+      filledForm("valueMonth").value.value mustEqual date.getMonthValue.toString
+      filledForm("valueYear").value.value mustEqual date.getYear.toString
     }
-  }
+
 }

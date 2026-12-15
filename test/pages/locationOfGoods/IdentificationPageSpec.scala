@@ -34,7 +34,7 @@ class IdentificationPageSpec extends PageBehaviours {
     beRemovable[LocationOfGoodsIdentification](IdentificationPage)
 
     "cleanup" - {
-      "must clean up LocationOfGoodsIdentifierSection and inferred value" in {
+      "must clean up LocationOfGoodsIdentifierSection and inferred value" in
         forAll(arbitrary[LocationOfGoodsIdentification].retryUntil(_.code != CustomsOfficeIdentifier)) {
           qualifierOfIdentification =>
             val userAnswers = emptyUserAnswers
@@ -51,28 +51,29 @@ class IdentificationPageSpec extends PageBehaviours {
             result.get(AddContactYesNoPage) mustBe defined
             result.get(LocationOfGoodsContactSection) mustBe defined
         }
-      }
 
-      "must clean up contact when customs office identifier chosen" in {
-        forAll(arbitrary[LocationOfGoodsIdentification]) {
-          qualifierOfIdentification =>
-            val userAnswers = emptyUserAnswers
-              .setValue(InferredIdentificationPage, qualifierOfIdentification)
-              .setValue(LocationOfGoodsIdentifierSection, Json.obj("foo" -> "bar"))
-              .setValue(AddContactYesNoPage, true)
-              .setValue(LocationOfGoodsContactSection, Json.obj("foo" -> "bar"))
+      "must clean up contact when customs office identifier chosen" in
+        forAll(arbitrary[LocationOfGoodsIdentification]) { qualifierOfIdentification =>
+          val userAnswers = emptyUserAnswers
+            .setValue(InferredIdentificationPage, qualifierOfIdentification)
+            .setValue(LocationOfGoodsIdentifierSection, Json.obj("foo" -> "bar"))
+            .setValue(AddContactYesNoPage, true)
+            .setValue(LocationOfGoodsContactSection, Json.obj("foo" -> "bar"))
 
-            val result = userAnswers.setValue(IdentificationPage, qualifierOfIdentification.copy(qualifier = CustomsOfficeIdentifier))
+          val result = userAnswers.setValue(
+            IdentificationPage,
+            qualifierOfIdentification.copy(qualifier = CustomsOfficeIdentifier)
+          )
 
-            result.get(IdentificationPage) mustBe defined
-            result.get(InferredIdentificationPage) must not be defined
-            result.get(LocationOfGoodsIdentifierSection) must not be defined
-            result.get(AddContactYesNoPage) must not be defined
-            result.get(LocationOfGoodsContactSection) must not be defined
+          result.get(IdentificationPage) mustBe defined
+          result.get(InferredIdentificationPage) must not be defined
+          result.get(LocationOfGoodsIdentifierSection) must not be defined
+          result.get(AddContactYesNoPage) must not be defined
+          result.get(LocationOfGoodsContactSection) must not be defined
         }
-      }
     }
   }
+
 }
 
 class InferredIdentificationPageSpec extends PageBehaviours {
@@ -86,7 +87,7 @@ class InferredIdentificationPageSpec extends PageBehaviours {
     beRemovable[LocationOfGoodsIdentification](InferredIdentificationPage)
 
     "cleanup" - {
-      "must clean up LocationOfGoodsIdentifierSection and non-inferred value" in {
+      "must clean up LocationOfGoodsIdentifierSection and non-inferred value" in
         forAll(arbitrary[LocationOfGoodsIdentification].retryUntil(_.code != CustomsOfficeIdentifier)) {
           qualifierOfIdentification =>
             val userAnswers = emptyUserAnswers
@@ -103,26 +104,27 @@ class InferredIdentificationPageSpec extends PageBehaviours {
             result.get(AddContactYesNoPage) mustBe defined
             result.get(LocationOfGoodsContactSection) mustBe defined
         }
-      }
 
-      "must clean up contact when customs office identifier chosen" in {
-        forAll(arbitrary[LocationOfGoodsIdentification]) {
-          qualifierOfIdentification =>
-            val userAnswers = emptyUserAnswers
-              .setValue(IdentificationPage, qualifierOfIdentification)
-              .setValue(LocationOfGoodsIdentifierSection, Json.obj("foo" -> "bar"))
-              .setValue(AddContactYesNoPage, true)
-              .setValue(LocationOfGoodsContactSection, Json.obj("foo" -> "bar"))
+      "must clean up contact when customs office identifier chosen" in
+        forAll(arbitrary[LocationOfGoodsIdentification]) { qualifierOfIdentification =>
+          val userAnswers = emptyUserAnswers
+            .setValue(IdentificationPage, qualifierOfIdentification)
+            .setValue(LocationOfGoodsIdentifierSection, Json.obj("foo" -> "bar"))
+            .setValue(AddContactYesNoPage, true)
+            .setValue(LocationOfGoodsContactSection, Json.obj("foo" -> "bar"))
 
-            val result = userAnswers.setValue(InferredIdentificationPage, qualifierOfIdentification.copy(qualifier = CustomsOfficeIdentifier))
+          val result = userAnswers.setValue(
+            InferredIdentificationPage,
+            qualifierOfIdentification.copy(qualifier = CustomsOfficeIdentifier)
+          )
 
-            result.get(InferredIdentificationPage) mustBe defined
-            result.get(IdentificationPage) must not be defined
-            result.get(LocationOfGoodsIdentifierSection) must not be defined
-            result.get(AddContactYesNoPage) must not be defined
-            result.get(LocationOfGoodsContactSection) must not be defined
+          result.get(InferredIdentificationPage) mustBe defined
+          result.get(IdentificationPage) must not be defined
+          result.get(LocationOfGoodsIdentifierSection) must not be defined
+          result.get(AddContactYesNoPage) must not be defined
+          result.get(LocationOfGoodsContactSection) must not be defined
         }
-      }
     }
   }
+
 }

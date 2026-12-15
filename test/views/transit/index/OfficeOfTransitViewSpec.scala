@@ -35,23 +35,25 @@ class OfficeOfTransitViewSpec extends InputSelectViewBehaviours[CustomsOffice] {
   override val field: String = formProvider.field
 
   override def applyView(form: Form[CustomsOffice]): HtmlFormat.Appendable =
-    injector.instanceOf[OfficeOfTransitView].apply(form, lrn, values, countryName, NormalMode, index)(fakeRequest, messages)
+    injector
+      .instanceOf[OfficeOfTransitView]
+      .apply(form, lrn, values, countryName, NormalMode, index)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
+  override implicit val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
 
   override val prefix: String = "transit.index.officeOfTransit"
 
-  behave like pageWithTitle(countryName)
+  behave.like(pageWithTitle(countryName))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading(countryName)
+  behave.like(pageWithHeading(countryName))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the office location or code, like Calais or FR620001.")
+  behave.like(pageWithHint("Enter the office location or code, like Calais or FR620001."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

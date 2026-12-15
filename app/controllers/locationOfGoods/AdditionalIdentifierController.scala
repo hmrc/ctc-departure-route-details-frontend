@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalIdentifierController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: LocationOfGoodsNavigatorProvider,
-  formProvider: AdditionalIdentifierFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalIdentifierView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: LocationOfGoodsNavigatorProvider,
+    formProvider: AdditionalIdentifierFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalIdentifierView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,8 +54,8 @@ class AdditionalIdentifierController @Inject() (
       Ok(view(preparedForm, lrn, mode))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -69,5 +69,6 @@ class AdditionalIdentifierController @Inject() (
               .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

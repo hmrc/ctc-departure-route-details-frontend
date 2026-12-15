@@ -23,22 +23,25 @@ import models.*
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class RouteDetailsNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RouteDetailsNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "Route Details Navigator" - {
 
     "when answers complete" - {
-      "must redirect to check your answers" in {
-        forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers), arbitrary[Mode]) {
-          (answers, mode) =>
-            val navigatorProvider = new RouteDetailsNavigatorProviderImpl()
-            val navigator         = navigatorProvider.apply(mode)
+      "must redirect to check your answers" in
+        forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers), arbitrary[Mode]) { (answers, mode) =>
+          val navigatorProvider = new RouteDetailsNavigatorProviderImpl()
+          val navigator         = navigatorProvider.apply(mode)
 
-            navigator
-              .nextPage(answers, None)
-              .mustEqual(routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
+          navigator
+            .nextPage(answers, None)
+            .mustEqual(routes.RouteDetailsAnswersController.onPageLoad(answers.lrn))
         }
-      }
     }
   }
+
 }

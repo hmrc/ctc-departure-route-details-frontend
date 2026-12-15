@@ -24,42 +24,42 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.routing.AddAnotherCountryOfRoutingViewModel.AddAnotherCountryOfRoutingViewModelProvider
 
-class AddAnotherCountryOfRoutingViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherCountryOfRoutingViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one country of routing" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryCountryOfRoutingAnswers(emptyUserAnswers, index).sample.value
+    "when there is one country of routing" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryCountryOfRoutingAnswers(emptyUserAnswers, index).sample.value
 
-          val result = new AddAnotherCountryOfRoutingViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherCountryOfRoutingViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 country to the transit route"
-          result.heading mustEqual "You have added 1 country to the transit route"
-          result.legend mustEqual "Do you want to add another country to the transit route?"
-          result.maxLimitLabel mustEqual "You cannot add any more countries to the transit route. To add another country, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 country to the transit route"
+        result.heading mustEqual "You have added 1 country to the transit route"
+        result.legend mustEqual "Do you want to add another country to the transit route?"
+        result.maxLimitLabel mustEqual "You cannot add any more countries to the transit route. To add another country, you need to remove one first."
       }
-    }
 
     "when there are multiple countries of routing" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxCountriesOfRouting)) {
-        (mode, count) =>
-          val userAnswers = (0 until count).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryCountryOfRoutingAnswers(acc, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxCountriesOfRouting)) { (mode, count) =>
+        val userAnswers = (0 until count).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryCountryOfRoutingAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherCountryOfRoutingViewModelProvider()(userAnswers, mode)
+        val result = new AddAnotherCountryOfRoutingViewModelProvider()(userAnswers, mode)
 
-          result.listItems.length mustEqual count
-          result.title mustEqual s"You have added ${formatter.format(count)} countries to the transit route"
-          result.heading mustEqual s"You have added ${formatter.format(count)} countries to the transit route"
-          result.legend mustEqual "Do you want to add another country to the transit route?"
-          result.maxLimitLabel mustEqual "You cannot add any more countries to the transit route. To add another country, you need to remove one first."
+        result.listItems.length mustEqual count
+        result.title mustEqual s"You have added ${formatter.format(count)} countries to the transit route"
+        result.heading mustEqual s"You have added ${formatter.format(count)} countries to the transit route"
+        result.legend mustEqual "Do you want to add another country to the transit route?"
+        result.maxLimitLabel mustEqual "You cannot add any more countries to the transit route. To add another country, you need to remove one first."
       }
     }
   }

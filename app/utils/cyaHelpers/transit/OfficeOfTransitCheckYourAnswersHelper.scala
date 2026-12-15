@@ -19,13 +19,20 @@ package utils.cyaHelpers.transit
 import config.FrontendAppConfig
 import models.reference.{Country, CustomsOffice}
 import models.{DateTime, Index, Mode, UserAnswers}
-import pages.transit.index.{AddOfficeOfTransitETAYesNoPage, OfficeOfTransitCountryPage, OfficeOfTransitETAPage, OfficeOfTransitPage}
+import pages.transit.index.{
+  AddOfficeOfTransitETAYesNoPage,
+  OfficeOfTransitCountryPage,
+  OfficeOfTransitETAPage,
+  OfficeOfTransitPage
+}
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 
-class OfficeOfTransitCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class OfficeOfTransitCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, index: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def officeOfTransitCountry: Option[SummaryListRow] = getAnswerAndBuildRow[Country](
     page = OfficeOfTransitCountryPage(index),

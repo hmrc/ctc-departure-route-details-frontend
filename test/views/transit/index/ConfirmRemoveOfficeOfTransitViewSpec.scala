@@ -41,17 +41,17 @@ class ConfirmRemoveOfficeOfTransitViewSpec extends YesNoViewBehaviours with Gene
 
   override val prefix: String = "transit.index.confirmRemoveOfficeOfTransit"
 
-  behave like pageWithTitle(officeOfTransit.name)
+  behave.like(pageWithTitle(officeOfTransit.name))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading(officeOfTransit.name)
+  behave.like(pageWithHeading(officeOfTransit.name))
 
-  behave like pageWithRadioItems(args = Seq(officeOfTransit.name))
+  behave.like(pageWithRadioItems(args = Seq(officeOfTransit.name)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when no office name is present in user answers" - {
     val viewModel = new RemoveOfficeOfTransitViewModel(None)
@@ -61,8 +61,9 @@ class ConfirmRemoveOfficeOfTransitViewSpec extends YesNoViewBehaviours with Gene
       .apply(form, lrn, mode, index, viewModel, viewModel.officeName)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithTitle(doc, prefix)
+    behave.like(pageWithTitle(doc, prefix))
 
-    behave like pageWithHeading(doc, prefix)
+    behave.like(pageWithHeading(doc, prefix))
   }
+
 }

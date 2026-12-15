@@ -31,30 +31,27 @@ class AddIdentifierYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up AdditionalIdentifierPage" in {
-          forAll(arbitrary[String]) {
-            str =>
-              val preChange = emptyUserAnswers.setValue(AdditionalIdentifierPage, str)
+        "must clean up AdditionalIdentifierPage" in
+          forAll(arbitrary[String]) { str =>
+            val preChange = emptyUserAnswers.setValue(AdditionalIdentifierPage, str)
 
-              val postChange = preChange.setValue(AddIdentifierYesNoPage, false)
+            val postChange = preChange.setValue(AddIdentifierYesNoPage, false)
 
-              postChange.get(AdditionalIdentifierPage) mustNot be(defined)
+            postChange.get(AdditionalIdentifierPage) mustNot be(defined)
           }
-        }
       }
 
       "when YES selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String]) {
-            str =>
-              val preChange = emptyUserAnswers.setValue(AdditionalIdentifierPage, str)
+        "must do nothing" in
+          forAll(arbitrary[String]) { str =>
+            val preChange = emptyUserAnswers.setValue(AdditionalIdentifierPage, str)
 
-              val postChange = preChange.setValue(AddIdentifierYesNoPage, true)
+            val postChange = preChange.setValue(AddIdentifierYesNoPage, true)
 
-              postChange.get(AdditionalIdentifierPage) must be(defined)
+            postChange.get(AdditionalIdentifierPage) must be(defined)
           }
-        }
       }
     }
   }
+
 }

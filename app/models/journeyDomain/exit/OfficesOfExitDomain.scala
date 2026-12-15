@@ -22,13 +22,14 @@ import pages.sections.Section
 import pages.sections.exit.OfficesOfExitSection
 
 case class OfficesOfExitDomain(
-  officesOfExit: Seq[OfficeOfExitDomain]
+    officesOfExit: Seq[OfficeOfExitDomain]
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = officesOfExit match {
     case Nil => None
     case _   => Some(OfficesOfExitSection)
   }
+
 }
 
 object OfficesOfExitDomain {
@@ -45,4 +46,5 @@ object OfficesOfExitDomain {
 
     officesOfExitReader.map(OfficesOfExitDomain.apply)
   }
+
 }

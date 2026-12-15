@@ -36,7 +36,11 @@ import viewModels.sections.Section
 import viewModels.transit.TransitAnswersViewModel
 import viewModels.transit.TransitAnswersViewModel.TransitAnswersViewModelProvider
 
-class RouteDetailsAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RouteDetailsAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mockRoutingAnswersViewModelProvider             = mock[RoutingAnswersViewModelProvider]
   private val mockTransitAnswersViewModelProvider             = mock[TransitAnswersViewModelProvider]
@@ -66,24 +70,29 @@ class RouteDetailsAnswersViewModelSpec extends SpecBase with AppWithDefaultMockF
         mockLoadingAndUnloadingAnswersViewModelProvider
       )
 
-      forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) {
-        answers =>
-          beforeEach()
+      forAll(arbitraryRouteDetailsAnswers(emptyUserAnswers)) { answers =>
+        beforeEach()
 
-          when(mockRoutingAnswersViewModelProvider.apply(any(), any())(any(), any())).thenReturn(RoutingAnswersViewModel(dummySections))
-          when(mockTransitAnswersViewModelProvider.apply(any(), any())(any(), any())).thenReturn(TransitAnswersViewModel(dummySections))
-          when(mockExitAnswersViewModelProvider.apply(any(), any())(any(), any())).thenReturn(ExitAnswersViewModel(dummySections))
-          when(mockLocationOfGoodsAnswersViewModelProvider.apply(any(), any())(any(), any())).thenReturn(LocationOfGoodsAnswersViewModel(dummySection))
-          when(mockLoadingAndUnloadingAnswersViewModelProvider.apply(any(), any())(any(), any())).thenReturn(LoadingAndUnloadingAnswersViewModel(dummySections))
+        when(mockRoutingAnswersViewModelProvider.apply(any(), any())(any(), any()))
+          .thenReturn(RoutingAnswersViewModel(dummySections))
+        when(mockTransitAnswersViewModelProvider.apply(any(), any())(any(), any()))
+          .thenReturn(TransitAnswersViewModel(dummySections))
+        when(mockExitAnswersViewModelProvider.apply(any(), any())(any(), any()))
+          .thenReturn(ExitAnswersViewModel(dummySections))
+        when(mockLocationOfGoodsAnswersViewModelProvider.apply(any(), any())(any(), any()))
+          .thenReturn(LocationOfGoodsAnswersViewModel(dummySection))
+        when(mockLoadingAndUnloadingAnswersViewModelProvider.apply(any(), any())(any(), any()))
+          .thenReturn(LoadingAndUnloadingAnswersViewModel(dummySections))
 
-          viewModelProvider.apply(answers)
+        viewModelProvider.apply(answers)
 
-          verify(mockRoutingAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
-          verify(mockTransitAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
-          verify(mockExitAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
-          verify(mockLocationOfGoodsAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
-          verify(mockLoadingAndUnloadingAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
+        verify(mockRoutingAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
+        verify(mockTransitAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
+        verify(mockExitAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
+        verify(mockLocationOfGoodsAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
+        verify(mockLoadingAndUnloadingAnswersViewModelProvider).apply(eqTo(answers), eqTo(CheckMode))(any(), any())
       }
     }
   }
+
 }

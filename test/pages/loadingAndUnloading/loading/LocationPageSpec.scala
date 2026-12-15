@@ -28,4 +28,5 @@ class LocationPageSpec extends PageBehaviours {
 
     beRemovable[String](LocationPage)
   }
+
 }

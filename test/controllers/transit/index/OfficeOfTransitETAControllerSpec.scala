@@ -76,7 +76,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(form, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when only country of destination defined" in {
@@ -95,7 +98,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(form, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
     }
 
@@ -128,7 +134,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when only country of destination defined" in {
@@ -159,7 +168,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
     }
 
@@ -208,7 +220,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         val view = injector.instanceOf[OfficeOfTransitETAView]
 
         contentAsString(result) mustEqual
-          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when only country of destination defined" in {
@@ -229,7 +244,10 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
         val view = injector.instanceOf[OfficeOfTransitETAView]
 
         contentAsString(result) mustEqual
-          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(request, messages).toString
+          view(filledForm, lrn, transitCountry.description, transitCustomsOffice.name, mode, index)(
+            request,
+            messages
+          ).toString
       }
     }
 
@@ -266,4 +284,5 @@ class OfficeOfTransitETAControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

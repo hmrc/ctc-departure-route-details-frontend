@@ -37,30 +37,39 @@ class UnloadingLocationFormProviderSpec extends StringFieldBehaviours with SpecB
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(unloadingLocationMaxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(unloadingLocationMaxLength)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = unloadingLocationMaxLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(unloadingLocationMaxLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = unloadingLocationMaxLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(unloadingLocationMaxLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(stringFieldRegex.regex)),
-      unloadingLocationMaxLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(stringFieldRegex.regex)),
+        unloadingLocationMaxLength
+      )
     )
   }
+
 }

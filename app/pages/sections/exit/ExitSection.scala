@@ -29,4 +29,5 @@ case object ExitSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     OfficesOfExitSection.route(userAnswers, mode)
+
 }

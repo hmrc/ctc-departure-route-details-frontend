@@ -32,9 +32,20 @@ class TelephoneNumberFormProvider @Inject() extends Mappings {
           StopOnFirstFail[String](
             regexp(telephoneNumberCharacterRegex, s"$prefix.error.invalidCharacters", args = args),
             regexp(telephoneNumberFormatRegex, s"$prefix.error.invalidFormat", args = args),
-            minLength(minTelephoneNumberLength, s"$prefix.error.minLength", args = args :+ minTelephoneNumberLength, trim = true),
-            maxLength(maxTelephoneNumberLength, s"$prefix.error.maxLength", args = args :+ maxTelephoneNumberLength, trim = true)
+            minLength(
+              minTelephoneNumberLength,
+              s"$prefix.error.minLength",
+              args = args :+ minTelephoneNumberLength,
+              trim = true
+            ),
+            maxLength(
+              maxTelephoneNumberLength,
+              s"$prefix.error.maxLength",
+              args = args :+ maxTelephoneNumberLength,
+              trim = true
+            )
           )
         )
     )
+
 }

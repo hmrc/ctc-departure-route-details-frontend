@@ -29,19 +29,19 @@ class AddExtraInformationYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "loadingAndUnloading.loading.addExtraInformationYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of loading")
+  behave.like(pageWithSectionCaption("Route details - Place of loading"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This includes the country and location of loading.")
+  behave.like(pageWithContent("p", "This includes the country and location of loading."))
 
-  behave like pageWithHint("Adding extra information is optional.")
+  behave.like(pageWithHint("Adding extra information is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

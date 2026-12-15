@@ -28,4 +28,5 @@ class EoriPageSpec extends PageBehaviours {
 
     beRemovable[String](EoriPage)
   }
+
 }

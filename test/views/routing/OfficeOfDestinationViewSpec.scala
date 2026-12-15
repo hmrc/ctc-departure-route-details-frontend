@@ -37,25 +37,27 @@ class OfficeOfDestinationViewSpec extends InputSelectViewBehaviours[CustomsOffic
   override val field: String = formProvider.field
 
   override def applyView(form: Form[CustomsOffice]): HtmlFormat.Appendable =
-    injector.instanceOf[OfficeOfDestinationView].apply(form, lrn, country.description, values, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[OfficeOfDestinationView]
+      .apply(form, lrn, country.description, values, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
+  override implicit val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
 
   override val prefix: String = "routing.officeOfDestination"
 
-  behave like pageWithTitle(country.description)
+  behave.like(pageWithTitle(country.description))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Transit route")
+  behave.like(pageWithSectionCaption("Route details - Transit route"))
 
-  behave like pageWithHeading(country.description)
+  behave.like(pageWithHeading(country.description))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the office location or code, like Wien-Flughafen or AT330200.")
+  behave.like(pageWithHint("Enter the office location or code, like Wien-Flughafen or AT330200."))
 
-  behave like pageWithContent("p", "This is the customs office where the transit movement ends.")
+  behave.like(pageWithContent("p", "This is the customs office where the transit movement ends."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

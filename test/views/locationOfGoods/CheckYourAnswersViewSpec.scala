@@ -34,15 +34,15 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours {
 
   override val prefix: String = "locationOfGoods.checkYourAnswers"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(controllers.locationOfGoods.routes.CheckYourAnswersController.onSubmit(lrn, mode).url)
+  behave.like(pageWithFormAction(controllers.locationOfGoods.routes.CheckYourAnswersController.onSubmit(lrn, mode).url))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 }

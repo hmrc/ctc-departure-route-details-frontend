@@ -25,27 +25,30 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.exit.index.OfficeOfExitCountryPage
 import viewModels.exit.OfficeOfExitAnswersViewModel.OfficeOfExitAnswersViewModelProvider
 
-class OfficeOfExitAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class OfficeOfExitAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
 
     "must return row for each answer" - {
 
-      "must return 1 rows" in {
-        forAll(arbitrary[Mode], arbitrary[Country]) {
-          (mode, country) =>
-            val answers = emptyUserAnswers
-              .setValue(OfficeOfExitCountryPage(index), country)
+      "must return 1 rows" in
+        forAll(arbitrary[Mode], arbitrary[Country]) { (mode, country) =>
+          val answers = emptyUserAnswers
+            .setValue(OfficeOfExitCountryPage(index), country)
 
-            val viewModelProvider = new OfficeOfExitAnswersViewModelProvider()
+          val viewModelProvider = new OfficeOfExitAnswersViewModelProvider()
 
-            val section = viewModelProvider.apply(answers, mode, index).section
+          val section = viewModelProvider.apply(answers, mode, index).section
 
-            section.sectionTitle mustNot be(defined)
-            section.rows.size mustEqual 1
+          section.sectionTitle mustNot be(defined)
+          section.rows.size mustEqual 1
         }
 
-      }
     }
   }
+
 }

@@ -48,19 +48,16 @@ class BindingItineraryPageSpec extends PageBehaviours {
 
         "and securityDetailsTypePage has security" - {
 
-          "then must remove AddCountryOfRoutingYesNo" in {
+          "then must remove AddCountryOfRoutingYesNo" in
+            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) { security =>
+              val preChange = emptyUserAnswers
+                .setValue(AddCountryOfRoutingYesNoPage, true)
+                .setValue(SecurityDetailsTypePage, security)
 
-            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) {
-              security =>
-                val preChange = emptyUserAnswers
-                  .setValue(AddCountryOfRoutingYesNoPage, true)
-                  .setValue(SecurityDetailsTypePage, security)
+              val postChange = preChange.setValue(BindingItineraryPage, false)
 
-                val postChange = preChange.setValue(BindingItineraryPage, false)
-
-                postChange.get(AddCountryOfRoutingYesNoPage) mustNot be(defined)
+              postChange.get(AddCountryOfRoutingYesNoPage) mustNot be(defined)
             }
-          }
         }
 
         "and securityDetailsTypePage has no security" - {
@@ -79,4 +76,5 @@ class BindingItineraryPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

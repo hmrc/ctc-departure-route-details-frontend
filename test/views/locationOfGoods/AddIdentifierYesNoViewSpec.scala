@@ -29,19 +29,19 @@ class AddIdentifierYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "locationOfGoods.addIdentifierYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is an alternative reference number to identify the location.")
+  behave.like(pageWithContent("p", "This is an alternative reference number to identify the location."))
 
-  behave like pageWithHint("Adding an additional identifier is optional.")
+  behave.like(pageWithHint("Adding an additional identifier is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

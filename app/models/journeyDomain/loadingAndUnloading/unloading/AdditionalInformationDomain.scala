@@ -21,8 +21,8 @@ import models.reference.Country
 import pages.loadingAndUnloading.unloading.{CountryPage, LocationPage}
 
 case class AdditionalInformationDomain(
-  country: Country,
-  location: String
+    country: Country,
+    location: String
 ) extends JourneyDomainModel
 
 object AdditionalInformationDomain {

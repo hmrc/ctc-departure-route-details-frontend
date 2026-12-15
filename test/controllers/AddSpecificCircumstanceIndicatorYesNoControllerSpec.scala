@@ -32,12 +32,17 @@ import views.html.AddSpecificCircumstanceIndicatorYesNoView
 
 import scala.concurrent.Future
 
-class AddSpecificCircumstanceIndicatorYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddSpecificCircumstanceIndicatorYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
-  private val formProvider                                    = new YesNoFormProvider()
-  private val form                                            = formProvider("addSpecificCircumstanceIndicatorYesNo")
-  private val mode                                            = NormalMode
-  private lazy val addSpecificCircumstanceIndicatorYesNoRoute = controllers.routes.AddSpecificCircumstanceIndicatorYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("addSpecificCircumstanceIndicatorYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addSpecificCircumstanceIndicatorYesNoRoute =
+    controllers.routes.AddSpecificCircumstanceIndicatorYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -100,7 +105,7 @@ class AddSpecificCircumstanceIndicatorYesNoControllerSpec extends SpecBase with 
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request   = FakeRequest(POST, addSpecificCircumstanceIndicatorYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request = FakeRequest(POST, addSpecificCircumstanceIndicatorYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val boundForm = form.bind(Map("value" -> ""))
 
       val result = route(app, request).value
@@ -140,4 +145,5 @@ class AddSpecificCircumstanceIndicatorYesNoControllerSpec extends SpecBase with 
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

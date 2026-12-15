@@ -22,13 +22,14 @@ import pages.sections.Section
 import pages.sections.transit.OfficesOfTransitSection
 
 case class OfficesOfTransitDomain(
-  officesOfTransit: Seq[OfficeOfTransitDomain]
+    officesOfTransit: Seq[OfficeOfTransitDomain]
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = officesOfTransit match {
     case Nil => None
     case _   => Some(OfficesOfTransitSection)
   }
+
 }
 
 object OfficesOfTransitDomain {
@@ -45,4 +46,5 @@ object OfficesOfTransitDomain {
 
     officesOfTransitReader.map(OfficesOfTransitDomain.apply)
   }
+
 }

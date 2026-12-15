@@ -33,6 +33,7 @@ class ExitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) e
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait ExitNavigatorProvider {
@@ -40,10 +41,12 @@ trait ExitNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class ExitNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class ExitNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = ExitDomain
 
-  implicit override val reader: UserAnswersReader[ExitDomain] =
+  override implicit val reader: UserAnswersReader[ExitDomain] =
     ExitDomain.userAnswersReader.apply(Nil)
+
 }

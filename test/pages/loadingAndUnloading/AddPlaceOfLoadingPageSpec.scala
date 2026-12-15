@@ -52,4 +52,5 @@ class AddPlaceOfLoadingPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

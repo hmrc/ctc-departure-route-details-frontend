@@ -30,12 +30,12 @@ import views.html.exit.index.CheckOfficeOfExitAnswersView
 import javax.inject.Inject
 
 class CheckOfficeOfExitAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: ExitNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckOfficeOfExitAnswersView,
-  viewModelProvider: OfficeOfExitAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: ExitNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckOfficeOfExitAnswersView,
+    viewModelProvider: OfficeOfExitAnswersViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,4 +51,5 @@ class CheckOfficeOfExitAnswersController @Inject() (
       val navigator: UserAnswersNavigator = navigatorProvider(mode)
       Redirect(navigator.nextPage(request.userAnswers, Some(OfficeOfExitSection(index))))
   }
+
 }

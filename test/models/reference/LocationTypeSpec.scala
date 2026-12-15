@@ -25,61 +25,59 @@ import org.scalatestplus.mockito.MockitoSugar.mock
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.libs.json.Json
 
-class LocationTypeSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with OptionValues with Generators {
+class LocationTypeSpec
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaCheckPropertyChecks
+    with OptionValues
+    with Generators {
 
   "LocationType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val locationType = LocationType(code, description)
-          Json.toJson(locationType) mustEqual Json.parse(s"""
-            |{
-            |  "type": "$code",
-            |  "description": "$description"
-            |}
-            |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val locationType = LocationType(code, description)
+        Json.toJson(locationType) mustEqual Json.parse(s"""
+                                                          |{
+                                                          |  "type": "$code",
+                                                          |  "description": "$description"
+                                                          |}
+                                                          |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val locationType = LocationType(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "type": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[LocationType] mustEqual locationType
-        }
-      }
-
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val locationType = LocationType(code, description)
-            Json
-              .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-              .as[LocationType](LocationType.reads()) mustEqual locationType
-        }
-      }
-    }
-
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
           val locationType = LocationType(code, description)
-          locationType.toString mustEqual s"$description"
-      }
+          Json
+            .parse(s"""
+                      |{
+                      |  "type": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[LocationType] mustEqual locationType
+        }
+
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val locationType = LocationType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[LocationType](LocationType.reads()) mustEqual locationType
+        }
     }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val locationType = LocationType(code, description)
+        locationType.toString mustEqual s"$description"
+      }
   }
+
 }

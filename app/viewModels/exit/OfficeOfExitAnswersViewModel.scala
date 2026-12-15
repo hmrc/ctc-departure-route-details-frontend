@@ -30,7 +30,10 @@ object OfficeOfExitAnswersViewModel {
 
   class OfficeOfExitAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages, config: FrontendAppConfig): OfficeOfExitAnswersViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
+    ): OfficeOfExitAnswersViewModel = {
       val helper = new OfficeOfExitCheckYourAnswersHelper(userAnswers, mode, index)
 
       val rows = Seq(
@@ -40,5 +43,7 @@ object OfficeOfExitAnswersViewModel {
 
       new OfficeOfExitAnswersViewModel(Section(rows))
     }
+
   }
+
 }

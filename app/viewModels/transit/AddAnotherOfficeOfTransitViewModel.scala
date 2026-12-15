@@ -27,8 +27,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherOfficeOfTransitViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "transit.addAnotherOfficeOfTransit"
 
@@ -40,8 +40,8 @@ object AddAnotherOfficeOfTransitViewModel {
   class AddAnotherOfficeOfTransitViewModelProvider @Inject() () {
 
     def apply(
-      userAnswers: UserAnswers,
-      mode: Mode
+        userAnswers: UserAnswers,
+        mode: Mode
     )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherOfficeOfTransitViewModel = {
       val helper = new TransitCheckYourAnswersHelper(userAnswers, mode)
 
@@ -55,5 +55,7 @@ object AddAnotherOfficeOfTransitViewModel {
         onSubmitCall = routes.AddAnotherOfficeOfTransitController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

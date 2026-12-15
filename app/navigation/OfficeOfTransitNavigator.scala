@@ -24,7 +24,8 @@ import models.journeyDomain.transit.OfficeOfTransitDomain
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class OfficeOfTransitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends OfficeOfTransitNavigatorProvider {
+class OfficeOfTransitNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends OfficeOfTransitNavigatorProvider {
 
   def apply(mode: Mode, index: Index): UserAnswersNavigator =
     mode match {
@@ -33,6 +34,7 @@ class OfficeOfTransitNavigatorProviderImpl @Inject() (implicit config: FrontendA
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait OfficeOfTransitNavigatorProvider {
@@ -41,13 +43,14 @@ trait OfficeOfTransitNavigatorProvider {
 }
 
 class OfficeOfTransitNavigator(
-  override val mode: Mode,
-  index: Index
+    override val mode: Mode,
+    index: Index
 )(implicit override val config: FrontendAppConfig)
     extends UserAnswersNavigator {
 
   override type T = OfficeOfTransitDomain
 
-  implicit override val reader: UserAnswersReader[OfficeOfTransitDomain] =
+  override implicit val reader: UserAnswersReader[OfficeOfTransitDomain] =
     OfficeOfTransitDomain.userAnswersReader(index).apply(Nil)
+
 }

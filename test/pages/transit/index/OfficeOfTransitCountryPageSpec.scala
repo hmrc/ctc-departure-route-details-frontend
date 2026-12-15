@@ -33,21 +33,20 @@ class OfficeOfTransitCountryPageSpec extends PageBehaviours {
 
   "cleanup" - {
 
-    "must clean up Office Of Transit page and inferred value" in {
-      forAll(arbitrary[Country], arbitrary[CustomsOffice]) {
-        (country, customsOffice) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(InferredOfficeOfTransitCountryPage(index), country)
-            .setValue(OfficeOfTransitPage(index), customsOffice)
+    "must clean up Office Of Transit page and inferred value" in
+      forAll(arbitrary[Country], arbitrary[CustomsOffice]) { (country, customsOffice) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(InferredOfficeOfTransitCountryPage(index), country)
+          .setValue(OfficeOfTransitPage(index), customsOffice)
 
-          val result = userAnswers.setValue(OfficeOfTransitCountryPage(index), country)
+        val result = userAnswers.setValue(OfficeOfTransitCountryPage(index), country)
 
-          result.get(OfficeOfTransitCountryPage(index)) mustBe defined
-          result.get(InferredOfficeOfTransitCountryPage(index)) must not be defined
-          result.get(OfficeOfTransitPage(index)) must not be defined
+        result.get(OfficeOfTransitCountryPage(index)) mustBe defined
+        result.get(InferredOfficeOfTransitCountryPage(index)) must not be defined
+        result.get(OfficeOfTransitPage(index)) must not be defined
       }
-    }
   }
+
 }
 
 class InferredOfficeOfTransitCountryPageSpec extends PageBehaviours {
@@ -63,19 +62,18 @@ class InferredOfficeOfTransitCountryPageSpec extends PageBehaviours {
 
   "cleanup" - {
 
-    "must clean up Office Of Transit page and non-inferred value" in {
-      forAll(arbitrary[Country], arbitrary[CustomsOffice]) {
-        (country, customsOffice) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(OfficeOfTransitCountryPage(index), country)
-            .setValue(OfficeOfTransitPage(index), customsOffice)
+    "must clean up Office Of Transit page and non-inferred value" in
+      forAll(arbitrary[Country], arbitrary[CustomsOffice]) { (country, customsOffice) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(OfficeOfTransitCountryPage(index), country)
+          .setValue(OfficeOfTransitPage(index), customsOffice)
 
-          val result = userAnswers.setValue(InferredOfficeOfTransitCountryPage(index), country)
+        val result = userAnswers.setValue(InferredOfficeOfTransitCountryPage(index), country)
 
-          result.get(InferredOfficeOfTransitCountryPage(index)) mustBe defined
-          result.get(OfficeOfTransitCountryPage(index)) must not be defined
-          result.get(OfficeOfTransitPage(index)) must not be defined
+        result.get(InferredOfficeOfTransitCountryPage(index)) mustBe defined
+        result.get(OfficeOfTransitCountryPage(index)) must not be defined
+        result.get(OfficeOfTransitPage(index)) must not be defined
       }
-    }
   }
+
 }

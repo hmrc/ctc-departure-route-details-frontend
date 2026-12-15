@@ -32,4 +32,5 @@ case object CountryPage extends QuestionPage[Country] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CountryController.onPageLoad(userAnswers.lrn, mode))
+
 }

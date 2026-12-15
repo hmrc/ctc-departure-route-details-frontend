@@ -52,8 +52,7 @@ class CoordinatesFormProvider @Inject() extends Mappings {
               )
             )
         }
-      )(Coordinates.apply)(
-        c => Some(Tuple.fromProductTyped(c))
-      )
+      )(Coordinates.apply)(c => Some(Tuple.fromProductTyped(c)))
     )
+
 }

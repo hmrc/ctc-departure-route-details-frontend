@@ -29,19 +29,23 @@ import views.html.transit.index.NoOfficesAvailableView
 import javax.inject.Inject
 
 class NoOfficesAvailableController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: NoOfficesAvailableView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: NoOfficesAvailableView
 ) extends FrontendBaseController
     with I18nSupport
     with Logging {
 
   def onPageLoad(lrn: LocalReferenceNumber, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index), CountryOfDestinationPage)) {
-      implicit request =>
-        Ok(view(lrn, request.arg))
-    }
+    .andThen(
+      getMandatoryPage(
+        OfficeOfTransitCountryPage(index),
+        InferredOfficeOfTransitCountryPage(index),
+        CountryOfDestinationPage
+      )
+    )(implicit request => Ok(view(lrn, request.arg)))
+
 }

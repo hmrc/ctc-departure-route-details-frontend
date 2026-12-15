@@ -140,4 +140,5 @@ class AddOfficeOfTransitYesNoControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -28,4 +28,5 @@ class AdditionalIdentifierPageSpec extends PageBehaviours {
 
     beRemovable[String](AdditionalIdentifierPage)
   }
+
 }

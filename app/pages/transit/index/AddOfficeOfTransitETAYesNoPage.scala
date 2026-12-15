@@ -39,4 +39,5 @@ case class AddOfficeOfTransitETAYesNoPage(index: Index) extends QuestionPage[Boo
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddOfficeOfTransitETAYesNoController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

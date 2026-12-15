@@ -33,14 +33,16 @@ case class RouteDetailsAnswersViewModel(sections: Seq[Section])
 object RouteDetailsAnswersViewModel {
 
   class RouteDetailsAnswersViewModelProvider @Inject() (
-    routingAnswersViewModelProvider: RoutingAnswersViewModelProvider,
-    transitAnswersViewModelProvider: TransitAnswersViewModelProvider,
-    exitAnswersViewModelProvider: ExitAnswersViewModelProvider,
-    locationOfGoodsAnswersViewModelProvider: LocationOfGoodsAnswersViewModelProvider,
-    loadingAndUnloadingAnswersViewModelProvider: LoadingAndUnloadingAnswersViewModelProvider
+      routingAnswersViewModelProvider: RoutingAnswersViewModelProvider,
+      transitAnswersViewModelProvider: TransitAnswersViewModelProvider,
+      exitAnswersViewModelProvider: ExitAnswersViewModelProvider,
+      locationOfGoodsAnswersViewModelProvider: LocationOfGoodsAnswersViewModelProvider,
+      loadingAndUnloadingAnswersViewModelProvider: LoadingAndUnloadingAnswersViewModelProvider
   ) {
 
-    def apply(userAnswers: UserAnswers)(implicit messages: Messages, config: FrontendAppConfig): RouteDetailsAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers
+    )(implicit messages: Messages, config: FrontendAppConfig): RouteDetailsAnswersViewModel = {
       val mode = CheckMode
       new RouteDetailsAnswersViewModel(
         routingAnswersViewModelProvider.apply(userAnswers, mode).sections ++
@@ -52,4 +54,5 @@ object RouteDetailsAnswersViewModel {
     }
 
   }
+
 }

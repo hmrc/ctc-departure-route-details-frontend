@@ -28,8 +28,8 @@ import pages.loadingAndUnloading.{AddPlaceOfLoadingYesNoPage, AddPlaceOfUnloadin
 import pages.sections.{LoadingAndUnloadingSection, Section}
 
 case class LoadingAndUnloadingDomain(
-  loading: Option[LoadingDomain],
-  unloading: Option[UnloadingDomain]
+    loading: Option[LoadingDomain],
+    unloading: Option[UnloadingDomain]
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = Some(LoadingAndUnloadingSection)
@@ -65,4 +65,5 @@ object LoadingAndUnloadingDomain {
       loadingReader,
       unloadingReader
     ).map(LoadingAndUnloadingDomain.apply)
+
 }

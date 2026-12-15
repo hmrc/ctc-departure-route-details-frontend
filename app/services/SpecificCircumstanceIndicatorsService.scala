@@ -24,7 +24,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SpecificCircumstanceIndicatorsService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   def getSpecificCircumstanceIndicators()(implicit hc: HeaderCarrier): Future[Seq[SpecificCircumstanceIndicator]] =
@@ -32,4 +32,5 @@ class SpecificCircumstanceIndicatorsService @Inject() (
       .getSpecificCircumstanceIndicators()
       .map(_.resolve())
       .map(_.toSeq)
+
 }

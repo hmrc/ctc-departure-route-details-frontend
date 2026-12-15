@@ -25,8 +25,10 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 
-class LocationOfGoodsCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class LocationOfGoodsCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def addLocationOfGoods: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = AddLocationOfGoodsPage,
@@ -132,4 +134,5 @@ class LocationOfGoodsCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode
     prefix = "locationOfGoods.contact.telephoneNumber",
     id = Some("change-location-of-goods-contact-phone-number")
   )
+
 }

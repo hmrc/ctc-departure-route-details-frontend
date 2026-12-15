@@ -39,4 +39,5 @@ case object AddCountryOfRoutingYesNoPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddCountryOfRoutingYesNoController.onPageLoad(userAnswers.lrn, mode))
+
 }

@@ -32,36 +32,33 @@ class AddExtraInformationYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up country and location" in {
-          forAll(arbitrary[Country], arbitrary[String]) {
-            (country, str) =>
-              val preChange = emptyUserAnswers
-                .setValue(CountryPage, country)
-                .setValue(LocationPage, str)
+        "must clean up country and location" in
+          forAll(arbitrary[Country], arbitrary[String]) { (country, str) =>
+            val preChange = emptyUserAnswers
+              .setValue(CountryPage, country)
+              .setValue(LocationPage, str)
 
-              val postChange = preChange.setValue(AddExtraInformationYesNoPage, false)
+            val postChange = preChange.setValue(AddExtraInformationYesNoPage, false)
 
-              postChange.get(CountryPage) mustNot be(defined)
-              postChange.get(LocationPage) mustNot be(defined)
+            postChange.get(CountryPage) mustNot be(defined)
+            postChange.get(LocationPage) mustNot be(defined)
           }
-        }
       }
 
       "when YES selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[Country], arbitrary[String]) {
-            (country, str) =>
-              val preChange = emptyUserAnswers
-                .setValue(CountryPage, country)
-                .setValue(LocationPage, str)
+        "must do nothing" in
+          forAll(arbitrary[Country], arbitrary[String]) { (country, str) =>
+            val preChange = emptyUserAnswers
+              .setValue(CountryPage, country)
+              .setValue(LocationPage, str)
 
-              val postChange = preChange.setValue(AddExtraInformationYesNoPage, true)
+            val postChange = preChange.setValue(AddExtraInformationYesNoPage, true)
 
-              postChange.get(CountryPage) must be(defined)
-              postChange.get(LocationPage) must be(defined)
+            postChange.get(CountryPage) must be(defined)
+            postChange.get(LocationPage) must be(defined)
           }
-        }
       }
     }
   }
+
 }

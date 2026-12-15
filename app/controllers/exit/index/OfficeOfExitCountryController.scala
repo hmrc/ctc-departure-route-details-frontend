@@ -37,15 +37,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OfficeOfExitCountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: OfficeOfExitNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  countriesService: CountriesService,
-  customsOfficesService: CustomsOfficesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: OfficeOfExitCountryView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: OfficeOfExitNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    countriesService: CountriesService,
+    customsOfficesService: CustomsOfficesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: OfficeOfExitCountryView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,49 +54,44 @@ class OfficeOfExitCountryController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, index: Index, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        countriesService.getCountries().flatMap {
-          countryList =>
-            val form = formProvider(prefix, countryList)
-            val preparedForm = request.userAnswers.get(OfficeOfExitCountryPage(index)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Future.successful(Ok(view(preparedForm, lrn, countryList.values, index, mode)))
+    .async { implicit request =>
+      countriesService.getCountries().flatMap { countryList =>
+        val form = formProvider(prefix, countryList)
+        val preparedForm = request.userAnswers.get(OfficeOfExitCountryPage(index)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Future.successful(Ok(view(preparedForm, lrn, countryList.values, index, mode)))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, index: Index, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        countriesService.getCountries().flatMap {
-          countryList =>
-            val form = formProvider(prefix, countryList)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, index, mode))),
-                value =>
-                  customsOfficesService
-                    .getCustomsOfficesOfExitForCountry(value.code)
-                    .flatMap {
-                      _ =>
-                        val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                        OfficeOfExitCountryPage(index)
-                          .writeToUserAnswers(value)
-                          .updateTask()
-                          .writeToSession(sessionRepository)
-                          .navigateWith(navigator)
-                    }
-                    .recover {
-                      case _: NoReferenceDataFoundException =>
-                        val formWithErrors = form.withError(FormError(field, s"$prefix.error.noOffices"))
-                        BadRequest(view(formWithErrors, lrn, countryList.values, index, mode))
-                    }
-              )
-        }
+    .async { implicit request =>
+      countriesService.getCountries().flatMap { countryList =>
+        val form = formProvider(prefix, countryList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, index, mode))),
+            value =>
+              customsOfficesService
+                .getCustomsOfficesOfExitForCountry(value.code)
+                .flatMap { _ =>
+                  val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+                  OfficeOfExitCountryPage(index)
+                    .writeToUserAnswers(value)
+                    .updateTask()
+                    .writeToSession(sessionRepository)
+                    .navigateWith(navigator)
+                }
+                .recover { case _: NoReferenceDataFoundException =>
+                  val formWithErrors = form.withError(FormError(field, s"$prefix.error.noOffices"))
+                  BadRequest(view(formWithErrors, lrn, countryList.values, index, mode))
+                }
+          )
+      }
     }
+
 }

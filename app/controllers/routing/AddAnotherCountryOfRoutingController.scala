@@ -37,14 +37,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherCountryOfRoutingController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: RoutingNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  viewModelProvider: AddAnotherCountryOfRoutingViewModelProvider,
-  view: AddAnotherCountryOfRoutingView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: RoutingNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    viewModelProvider: AddAnotherCountryOfRoutingViewModelProvider,
+    view: AddAnotherCountryOfRoutingView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -66,8 +66,8 @@ class AddAnotherCountryOfRoutingController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
         .bindFromRequest()
@@ -87,5 +87,6 @@ class AddAnotherCountryOfRoutingController @Inject() (
                 }
               }
         )
-  }
+    }
+
 }

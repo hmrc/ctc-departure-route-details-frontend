@@ -36,23 +36,28 @@ class OfficeOfExitCountryViewSpec extends InputSelectViewBehaviours[Country] {
   override def applyView(form: Form[Country]): HtmlFormat.Appendable =
     injector.instanceOf[OfficeOfExitCountryView].apply(form, lrn, values, index, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Country] = arbitraryCountry
+  override implicit val arbitraryT: Arbitrary[Country] = arbitraryCountry
 
   override val prefix: String = "exit.index.officeOfExitCountry"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithContent("p", "This is where the goods leave the EU security agreement area. You must only select a country from your transit route.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is where the goods leave the EU security agreement area. You must only select a country from your transit route."
+    )
+  )
 
-  behave like pageWithHint("Enter the country, like France or Portugal.")
+  behave.like(pageWithHint("Enter the country, like France or Portugal."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

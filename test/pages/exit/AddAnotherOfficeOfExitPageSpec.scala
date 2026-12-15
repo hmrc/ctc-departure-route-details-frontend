@@ -28,4 +28,5 @@ class AddAnotherOfficeOfExitPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherOfficeOfExitPage)
   }
+
 }

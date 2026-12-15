@@ -20,7 +20,12 @@ import config.FrontendAppConfig
 import controllers.transit.index.routes
 import models.journeyDomain.transit.OfficeOfTransitDomain
 import models.{Index, Mode, UserAnswers}
-import pages.routing.{CountryOfDestinationInCL112Page, CountryOfDestinationPage, OfficeOfDestinationInCL112Page, OfficeOfDestinationPage}
+import pages.routing.{
+  CountryOfDestinationInCL112Page,
+  CountryOfDestinationPage,
+  OfficeOfDestinationInCL112Page,
+  OfficeOfDestinationPage
+}
 import pages.sections.transit.OfficesOfTransitSection
 import pages.transit.index.{OfficeOfTransitCountryPage, OfficeOfTransitPage}
 import pages.transit.{AddOfficeOfTransitYesNoPage, T2DeclarationTypeYesNoPage}
@@ -32,8 +37,8 @@ import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewModels.{Link, ListItem}
 
 class TransitCheckYourAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, config: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -70,13 +75,12 @@ class TransitCheckYourAnswersHelper(
   }
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(OfficesOfTransitSection) {
-      index =>
-        buildListItem[OfficeOfTransitDomain](
-          nameWhenComplete = _.label,
-          nameWhenInProgress = userAnswers.get(OfficeOfTransitCountryPage(index)).map(_.toString),
-          removeRoute = getRemoveRouteForOfficeOfTransit(index)
-        )(OfficeOfTransitDomain.userAnswersReader(index).apply(Nil))
+    buildListItems(OfficesOfTransitSection) { index =>
+      buildListItem[OfficeOfTransitDomain](
+        nameWhenComplete = _.label,
+        nameWhenInProgress = userAnswers.get(OfficeOfTransitCountryPage(index)).map(_.toString),
+        removeRoute = getRemoveRouteForOfficeOfTransit(index)
+      )(OfficeOfTransitDomain.userAnswersReader(index).apply(Nil))
     }.checkRemoveLinks(userAnswers.get(AddOfficeOfTransitYesNoPage).isEmpty)
 
   private def getRemoveRouteForOfficeOfTransit(index: Index): Option[Call] =
@@ -87,9 +91,8 @@ class TransitCheckYourAnswersHelper(
     }
 
   private def shouldHideRemoveLinkForR0006(currentIndex: Index): Boolean =
-    currentIndex.position == 0 && isDestinationInCL112 && getDestinationCountryCode.exists {
-      destCode =>
-        getOfficeOfTransitCountryCode(currentIndex).contains(destCode)
+    currentIndex.position == 0 && isDestinationInCL112 && getDestinationCountryCode.exists { destCode =>
+      getOfficeOfTransitCountryCode(currentIndex).contains(destCode)
     }
 
   private def isDestinationInCL112: Boolean =
@@ -108,4 +111,5 @@ class TransitCheckYourAnswersHelper(
     userAnswers
       .get(OfficeOfTransitPage(index))
       .map(_.countryId.take(2))
+
 }

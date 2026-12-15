@@ -38,7 +38,8 @@ class CheckOfficeOfExitAnswersControllerSpec extends SpecBase with AppWithDefaul
 
   private val mode = NormalMode
 
-  private lazy val checkOfficeOfExitAnswersRoute = routes.CheckOfficeOfExitAnswersController.onPageLoad(lrn, index, mode).url
+  private lazy val checkOfficeOfExitAnswersRoute =
+    routes.CheckOfficeOfExitAnswersController.onPageLoad(lrn, index, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -91,4 +92,5 @@ class CheckOfficeOfExitAnswersControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

@@ -28,10 +28,10 @@ trait LocalDateTimeFormatter extends Formatters {
   val requiredKey: String
 
   def bind[T](
-    key: String,
-    data: Map[String, String],
-    field: Field,
-    args: Any*
+      key: String,
+      data: Map[String, String],
+      field: Field,
+      args: Any*
   )(f: Int => T)(predicate: T => Boolean): Either[FieldError, T] =
     stringFormatter(requiredKey, Seq(field.key))(_.removeSpaces()).bind(field.id(key), data) match {
       case Left(errors) =>
@@ -49,16 +49,17 @@ trait LocalDateTimeFormatter extends Formatters {
 
     def toFormErrors(key: String): Seq[FormError] =
       value
-        .collect {
-          case Left(fieldErrors) => fieldErrors
-        }
+        .collect { case Left(fieldErrors) => fieldErrors }
         .groupByPreserveOrder(_.error)
         .flatMap {
-          case (error, errors) if errors.size == 3 => Seq(FormError(key, s"${error.key}.all", errors.toSeq.map(_.field.key)))
-          case (error, errors) if errors.size == 2 => Seq(FormError(key, s"${error.key}.multiple", errors.toSeq.map(_.field.key)))
-          case (_, error :: Nil)                   => Seq(FormError(key, error.messageKey, error.args :+ error.field.key))
-          case _                                   => Nil
+          case (error, errors) if errors.size == 3 =>
+            Seq(FormError(key, s"${error.key}.all", errors.toSeq.map(_.field.key)))
+          case (error, errors) if errors.size == 2 =>
+            Seq(FormError(key, s"${error.key}.multiple", errors.toSeq.map(_.field.key)))
+          case (_, error :: Nil) => Seq(FormError(key, error.messageKey, error.args :+ error.field.key))
+          case _                 => Nil
         }
+
   }
 
   sealed trait Error {
@@ -73,6 +74,7 @@ trait LocalDateTimeFormatter extends Formatters {
 
     val messageKey: String = s"${error.key}.${field.key}"
   }
+
 }
 
 object LocalDateTimeFormatter {
@@ -102,4 +104,5 @@ object LocalDateTimeFormatter {
   case object YearField extends Field {
     override val key: String = "year"
   }
+
 }

@@ -31,4 +31,5 @@ case class OfficeOfTransitETAPage(index: Index) extends QuestionPage[DateTime] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.OfficeOfTransitETAController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

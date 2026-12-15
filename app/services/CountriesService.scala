@@ -39,7 +39,9 @@ class CountriesService @Inject() (referenceDataConnector: ReferenceDataConnector
   def getCountries()(implicit hc: HeaderCarrier): Future[SelectableList[Country]] =
     getCountries("CountryCodesFullList")
 
-  def getCountriesOfRouting(userAnswers: UserAnswers, indexToKeep: Index)(implicit hc: HeaderCarrier): Future[SelectableList[Country]] =
+  def getCountriesOfRouting(userAnswers: UserAnswers, indexToKeep: Index)(
+      implicit hc: HeaderCarrier
+  ): Future[SelectableList[Country]] =
     userAnswers
       .get(CountriesOfRoutingSection)
       .flatMapWithIndex {
@@ -61,29 +63,30 @@ class CountriesService @Inject() (referenceDataConnector: ReferenceDataConnector
   def isInCL010(countryId: String)(implicit hc: HeaderCarrier): Future[Boolean] =
     isCountryInCodeList("CountryCodesCommunity", countryId)
 
-  def getOfficeOfTransitCountries(userAnswers: UserAnswers)(implicit hc: HeaderCarrier): Future[SelectableList[Country]] =
+  def getOfficeOfTransitCountries(
+      userAnswers: UserAnswers
+  )(implicit hc: HeaderCarrier): Future[SelectableList[Country]] =
     userAnswers
       .get(CountriesOfRoutingSection)
-      .flatMapWithIndex {
-        case (_, index) => userAnswers.get(CountryOfRoutingPage(index))
-      } match {
+      .flatMapWithIndex { case (_, index) => userAnswers.get(CountryOfRoutingPage(index)) } match {
       case Nil       => getCountries()
       case countries => Future.successful(SelectableList(countries))
     }
 
-  def getOfficeOfExitCountries(userAnswers: UserAnswers, countryOfDestination: Country)(implicit hc: HeaderCarrier): Future[SelectableList[Country]] =
+  def getOfficeOfExitCountries(userAnswers: UserAnswers, countryOfDestination: Country)(
+      implicit hc: HeaderCarrier
+  ): Future[SelectableList[Country]] =
     userAnswers
       .get(CountriesOfRoutingSection)
-      .flatMapWithIndex {
-        case (_, index) =>
-          userAnswers.get(CountryOfRoutingInCL147Page(index)).flatMap {
-            case true =>
-              userAnswers.get(CountryOfRoutingPage(index)).flatMap {
-                case `countryOfDestination` => None
-                case value                  => Some(value)
-              }
-            case false => None
-          }
+      .flatMapWithIndex { case (_, index) =>
+        userAnswers.get(CountryOfRoutingInCL147Page(index)).flatMap {
+          case true =>
+            userAnswers.get(CountryOfRoutingPage(index)).flatMap {
+              case `countryOfDestination` => None
+              case value                  => Some(value)
+            }
+          case false => None
+        }
       } match {
       case Nil       => getCountries()
       case countries => Future.successful(SelectableList(countries))
@@ -104,4 +107,5 @@ class CountriesService @Inject() (referenceDataConnector: ReferenceDataConnector
     referenceDataConnector
       .getCountriesWithoutZipCountry(country.code.code)
       .map(_.isDefined)
+
 }

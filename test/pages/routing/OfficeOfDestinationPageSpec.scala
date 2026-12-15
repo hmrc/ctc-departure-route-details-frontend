@@ -35,7 +35,7 @@ class OfficeOfDestinationPageSpec extends PageBehaviours {
   "cleanup" - {
     "when value changes" - {
 
-      "must clean up transit section" in {
+      "must clean up transit section" in
         forAll(arbitrary[CustomsOffice], arbitrary[CustomsOffice], arbitrary[Country]) {
           (customsOffice1, customsOffice2, country) =>
             val preChange = emptyUserAnswers
@@ -46,22 +46,20 @@ class OfficeOfDestinationPageSpec extends PageBehaviours {
 
             postChange.get(OfficeOfTransitCountryPage(index)) mustNot be(defined)
         }
-      }
     }
 
     "when value has not changed" - {
-      "must not clean up transit section" in {
-        forAll(arbitrary[CustomsOffice], arbitrary[Country]) {
-          (customsOffice1, country) =>
-            val preChange = emptyUserAnswers
-              .setValue(OfficeOfDestinationPage, customsOffice1)
-              .setValue(OfficeOfTransitCountryPage(index), country)
+      "must not clean up transit section" in
+        forAll(arbitrary[CustomsOffice], arbitrary[Country]) { (customsOffice1, country) =>
+          val preChange = emptyUserAnswers
+            .setValue(OfficeOfDestinationPage, customsOffice1)
+            .setValue(OfficeOfTransitCountryPage(index), country)
 
-            val postChange = preChange.setValue(OfficeOfDestinationPage, customsOffice1)
+          val postChange = preChange.setValue(OfficeOfDestinationPage, customsOffice1)
 
-            postChange.get(OfficeOfTransitCountryPage(index)) mustBe defined
+          postChange.get(OfficeOfTransitCountryPage(index)) mustBe defined
         }
-      }
     }
   }
+
 }

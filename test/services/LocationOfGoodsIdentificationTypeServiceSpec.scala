@@ -34,15 +34,33 @@ class LocationOfGoodsIdentificationTypeServiceSpec extends SpecBase with BeforeA
   val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
   val service                                      = new LocationOfGoodsIdentificationTypeService(mockRefDataConnector)
 
-  private val unlocodeIdentifier: LocationOfGoodsIdentification      = LocationOfGoodsIdentification(UnlocodeIdentifier, "test1")
-  private val customsOfficeIdentifier: LocationOfGoodsIdentification = LocationOfGoodsIdentification(CustomsOfficeIdentifier, "test2")
-  private val eoriNumberIdentifier: LocationOfGoodsIdentification    = LocationOfGoodsIdentification(EoriNumberIdentifier, "test3")
-  private val authorisationNumber: LocationOfGoodsIdentification     = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "test4")
-  private val coordinatesIdentifier: LocationOfGoodsIdentification   = LocationOfGoodsIdentification(CoordinatesIdentifier, "test5")
-  private val addressIdentifier: LocationOfGoodsIdentification       = LocationOfGoodsIdentification(AddressIdentifier, "test6")
+  private val unlocodeIdentifier: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(UnlocodeIdentifier, "test1")
+
+  private val customsOfficeIdentifier: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(CustomsOfficeIdentifier, "test2")
+
+  private val eoriNumberIdentifier: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(EoriNumberIdentifier, "test3")
+
+  private val authorisationNumber: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "test4")
+
+  private val coordinatesIdentifier: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(CoordinatesIdentifier, "test5")
+
+  private val addressIdentifier: LocationOfGoodsIdentification =
+    LocationOfGoodsIdentification(AddressIdentifier, "test6")
 
   private val identifiers =
-    NonEmptySet.of(unlocodeIdentifier, customsOfficeIdentifier, coordinatesIdentifier, eoriNumberIdentifier, authorisationNumber, addressIdentifier)
+    NonEmptySet.of(
+      unlocodeIdentifier,
+      customsOfficeIdentifier,
+      coordinatesIdentifier,
+      eoriNumberIdentifier,
+      authorisationNumber,
+      addressIdentifier
+    )
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -58,7 +76,10 @@ class LocationOfGoodsIdentificationTypeServiceSpec extends SpecBase with BeforeA
           when(mockRefDataConnector.getQualifierOfTheIdentifications()(any(), any()))
             .thenReturn(Future.successful(Right(identifiers)))
           val locationType = LocationType(DesignatedLocation, "Designated location")
-          service.getLocationOfGoodsIdentificationTypes(locationType).futureValue mustEqual Seq(unlocodeIdentifier, customsOfficeIdentifier)
+          service.getLocationOfGoodsIdentificationTypes(locationType).futureValue mustEqual Seq(
+            unlocodeIdentifier,
+            customsOfficeIdentifier
+          )
         }
 
         "When LocationType is Authorised Place" in {
@@ -96,4 +117,5 @@ class LocationOfGoodsIdentificationTypeServiceSpec extends SpecBase with BeforeA
       }
     }
   }
+
 }

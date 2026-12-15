@@ -40,4 +40,5 @@ case object SpecificCircumstanceIndicatorPage extends QuestionPage[SpecificCircu
       case Some(_) => userAnswers.remove(AddPlaceOfUnloadingPage)
       case None    => super.cleanup(value, userAnswers)
     }
+
 }

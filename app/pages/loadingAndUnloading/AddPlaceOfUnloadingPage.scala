@@ -40,4 +40,5 @@ case object AddPlaceOfUnloadingPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(UnloadingSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

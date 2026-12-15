@@ -29,17 +29,17 @@ class AddCustomsOfficeOfExitYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "exit.AddCustomsOfficeOfExitYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You must add an office of exit every time your goods leave a customs territory.")
+  behave.like(pageWithContent("p", "You must add an office of exit every time your goods leave a customs territory."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

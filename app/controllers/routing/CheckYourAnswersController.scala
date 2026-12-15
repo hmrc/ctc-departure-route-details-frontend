@@ -29,12 +29,12 @@ import viewModels.routing.RoutingAnswersViewModel.RoutingAnswersViewModelProvide
 import views.html.routing.CheckYourAnswersView
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: RouteDetailsNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckYourAnswersView,
-  viewModelProvider: RoutingAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: RouteDetailsNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckYourAnswersView,
+    viewModelProvider: RoutingAnswersViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {

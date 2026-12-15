@@ -37,158 +37,153 @@ import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import utils.cyaHelpers.transit.TransitCheckYourAnswersHelper
 import viewModels.ListItem
 
-class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TransitCheckYourAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "TransitCheckYourAnswersHelper" - {
 
     "includesT2Declarations" - {
       "must return None" - {
-        "when T2DeclarationTypeYesNoPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.includesT2Declarations
-              result must not be defined
+        "when T2DeclarationTypeYesNoPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.includesT2Declarations
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when T2DeclarationTypeYesNoPage defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(T2DeclarationTypeYesNoPage, true)
+        "when T2DeclarationTypeYesNoPage defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(T2DeclarationTypeYesNoPage, true)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)
-              val result = helper.includesT2Declarations
+            val helper = new TransitCheckYourAnswersHelper(answers, mode)
+            val result = helper.includesT2Declarations
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Does the transit include any T2 declarations?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transit.routes.T2DeclarationTypeYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if the transit includes any T2 declarations"),
-                          attributes = Map("id" -> "change-includes-t2-declarations")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Does the transit include any T2 declarations?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href =
+                          controllers.transit.routes.T2DeclarationTypeYesNoController.onPageLoad(answers.lrn, mode).url,
+                        visuallyHiddenText = Some("if the transit includes any T2 declarations"),
+                        attributes = Map("id" -> "change-includes-t2-declarations")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "addOfficeOfTransit" - {
       "must return None" - {
-        "when AddOfficeOfTransitYesNoPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addOfficeOfTransit
-              result must not be defined
+        "when AddOfficeOfTransitYesNoPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addOfficeOfTransit
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddOfficeOfTransitYesNoPage defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(AddOfficeOfTransitYesNoPage, true)
+        "when AddOfficeOfTransitYesNoPage defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(AddOfficeOfTransitYesNoPage, true)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)
-              val result = helper.addOfficeOfTransit
+            val helper = new TransitCheckYourAnswersHelper(answers, mode)
+            val result = helper.addOfficeOfTransit
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add an office of transit?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transit.routes.AddOfficeOfTransitYesNoController.onPageLoad(answers.lrn, mode).url,
-                          visuallyHiddenText = Some("if you want to add an office of transit"),
-                          attributes = Map("id" -> "change-add-office-of-transit")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add an office of transit?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transit.routes.AddOfficeOfTransitYesNoController
+                          .onPageLoad(answers.lrn, mode)
+                          .url,
+                        visuallyHiddenText = Some("if you want to add an office of transit"),
+                        attributes = Map("id" -> "change-add-office-of-transit")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "officeOfTransit" - {
       "must return None" - {
-        "when office of transit is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.officeOfTransit(index)
-              result must not be defined
+        "when office of transit is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.officeOfTransit(index)
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when office of transit is defined" in {
-          forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index), arbitrary[Mode]) {
-            (userAnswers, mode) =>
-              val officeOfExit = UserAnswersReader[OfficeOfTransitDomain](
-                OfficeOfTransitDomain.userAnswersReader(index).apply(Nil)
-              ).run(userAnswers).value.value
+        "when office of transit is defined" in
+          forAll(arbitraryOfficeOfTransitAnswers(emptyUserAnswers, index), arbitrary[Mode]) { (userAnswers, mode) =>
+            val officeOfExit = UserAnswersReader[OfficeOfTransitDomain](
+              OfficeOfTransitDomain.userAnswersReader(index).apply(Nil)
+            ).run(userAnswers).value.value
 
-              val helper = new TransitCheckYourAnswersHelper(userAnswers, mode)
-              val result = helper.officeOfTransit(index).get
+            val helper = new TransitCheckYourAnswersHelper(userAnswers, mode)
+            val result = helper.officeOfTransit(index).get
 
-              result.key.value mustEqual "Office of transit 1"
-              result.value.value mustEqual officeOfExit.label
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual indexRoutes.CheckOfficeOfTransitAnswersController.onPageLoad(userAnswers.lrn, mode, index).url
-              action.visuallyHiddenText.get mustEqual "office of transit 1"
-              action.id mustEqual "change-office-of-transit-1"
+            result.key.value mustEqual "Office of transit 1"
+            result.value.value mustEqual officeOfExit.label
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual indexRoutes.CheckOfficeOfTransitAnswersController
+              .onPageLoad(userAnswers.lrn, mode, index)
+              .url
+            action.visuallyHiddenText.get mustEqual "office of transit 1"
+            action.id mustEqual "change-office-of-transit-1"
           }
-        }
       }
     }
 
     "addOrRemoveOfficesOfTransit" - {
       "must return None" - {
-        "when offices of transit array is empty" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.addOrRemoveOfficesOfTransit
-              result must not be defined
+        "when offices of transit array is empty" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new TransitCheckYourAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.addOrRemoveOfficesOfTransit
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Link)" - {
-        "when offices of transit array is non-empty" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers.setValue(OfficeOfTransitSection(Index(0)), Json.obj("foo" -> "bar"))
-              val helper  = new TransitCheckYourAnswersHelper(answers, mode)
-              val result  = helper.addOrRemoveOfficesOfTransit.get
+        "when offices of transit array is non-empty" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers.setValue(OfficeOfTransitSection(Index(0)), Json.obj("foo" -> "bar"))
+            val helper  = new TransitCheckYourAnswersHelper(answers, mode)
+            val result  = helper.addOrRemoveOfficesOfTransit.get
 
-              result.id mustEqual "add-or-remove-offices-of-transit"
-              result.text mustEqual "Add or remove offices of transit"
-              result.href mustEqual controllers.transit.routes.AddAnotherOfficeOfTransitController.onPageLoad(answers.lrn, mode).url
+            result.id mustEqual "add-or-remove-offices-of-transit"
+            result.text mustEqual "Add or remove offices of transit"
+            result.href mustEqual controllers.transit.routes.AddAnotherOfficeOfTransitController
+              .onPageLoad(answers.lrn, mode)
+              .url
           }
-        }
       }
     }
 
@@ -490,13 +485,15 @@ class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMock
                 .setValue(OfficeOfTransitCountryPage(Index(0)), country1)
                 .setValue(OfficeOfTransitPage(Index(0)), customsOffice1)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
+              val helper =
+                new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
               helper.listItems mustEqual Seq(
                 Left(
                   ListItem(
                     name = s"$country1",
                     changeUrl = indexRoutes.AddOfficeOfTransitETAYesNoController.onPageLoad(lrn, mode, Index(0)).url,
-                    removeUrl = Some(indexRoutes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, Index(0)).url)
+                    removeUrl =
+                      Some(indexRoutes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, Index(0)).url)
                   )
                 )
               )
@@ -520,7 +517,8 @@ class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMock
                 .setValue(OfficeOfTransitCountryPage(Index(0)), country1)
                 .setValue(OfficeOfTransitPage(Index(0)), customsOffice1)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
+              val helper =
+                new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
               helper.listItems mustEqual Seq(
                 Left(
                   ListItem(
@@ -554,13 +552,15 @@ class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMock
                 .setValue(OfficeOfTransitPage(Index(0)), customsOffice1)
                 .setValue(AddOfficeOfTransitETAYesNoPage(Index(0)), false)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
+              val helper =
+                new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
               helper.listItems mustEqual Seq(
                 Right(
                   ListItem(
                     name = s"$country1 - $customsOffice1",
                     changeUrl = indexRoutes.CheckOfficeOfTransitAnswersController.onPageLoad(lrn, mode, Index(0)).url,
-                    removeUrl = Some(indexRoutes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, Index(0)).url)
+                    removeUrl =
+                      Some(indexRoutes.ConfirmRemoveOfficeOfTransitController.onPageLoad(lrn, mode, Index(0)).url)
                   )
                 )
               )
@@ -585,7 +585,8 @@ class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMock
                 .setValue(OfficeOfTransitPage(Index(0)), customsOffice1)
                 .setValue(AddOfficeOfTransitETAYesNoPage(Index(0)), false)
 
-              val helper = new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
+              val helper =
+                new TransitCheckYourAnswersHelper(answers, mode)(messages = messages, config = frontendAppConfig)
               helper.listItems mustEqual Seq(
                 Right(
                   ListItem(
@@ -601,4 +602,5 @@ class TransitCheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMock
       }
     }
   }
+
 }

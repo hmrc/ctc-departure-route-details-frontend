@@ -27,12 +27,13 @@ import pages.transit.{AddOfficeOfTransitYesNoPage, T2DeclarationTypeYesNoPage}
 import play.api.mvc.Call
 
 case class TransitDomain(
-  isT2DeclarationType: Option[Boolean],
-  officesOfTransit: Option[OfficesOfTransitDomain]
+    isT2DeclarationType: Option[Boolean],
+    officesOfTransit: Option[OfficesOfTransitDomain]
 ) extends JourneyDomainModel {
 
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] =
     OfficesOfTransitSection.route(userAnswers, mode)
+
 }
 
 object TransitDomain {
@@ -52,41 +53,43 @@ object TransitDomain {
       OfficeOfDepartureInCL112Page.reader,
       OfficeOfDestinationPage.reader,
       OfficeOfDestinationInCL112Page.reader
-    ).to {
-      case (officeOfDeparture, officeOfDepartureInCL112, officeOfDestination, officeOfDestinationInCL112) =>
-        def countriesOfRoutingReader(isT2DeclarationType: Option[Boolean]): Read[TransitDomain] = {
-          val officesOfTransit: Read[Option[OfficesOfTransitDomain]] =
-            if (officeOfDepartureInCL112 || officeOfDestinationInCL112) {
-              officesOfTransitReader
-            } else {
-              CountriesOfRoutingSection.anyCountriesOfRoutingInCL112.to {
-                case true  => officesOfTransitReader
-                case false => addOfficesOfTransitReader
-              }
+    ).to { case (officeOfDeparture, officeOfDepartureInCL112, officeOfDestination, officeOfDestinationInCL112) =>
+      def countriesOfRoutingReader(isT2DeclarationType: Option[Boolean]): Read[TransitDomain] = {
+        val officesOfTransit: Read[Option[OfficesOfTransitDomain]] =
+          if (officeOfDepartureInCL112 || officeOfDestinationInCL112) {
+            officesOfTransitReader
+          } else {
+            CountriesOfRoutingSection.anyCountriesOfRoutingInCL112.to {
+              case true  => officesOfTransitReader
+              case false => addOfficesOfTransitReader
             }
-
-          officesOfTransit.map(TransitDomain(isT2DeclarationType, _))
-        }
-
-        if (officeOfDepartureInCL112 && officeOfDestinationInCL112 && officeOfDeparture.countryId == officeOfDestination.countryId) {
-          addOfficesOfTransitReader.map(TransitDomain.apply(None, _))
-        } else {
-          DeclarationTypePage.reader.to {
-            case T2 =>
-              officesOfTransitReader.map(TransitDomain(None, _))
-            case T =>
-              T2DeclarationTypeYesNoPage.reader.to {
-                case true =>
-                  officesOfTransitReader.map(TransitDomain(Some(true), _))
-                case false =>
-                  countriesOfRoutingReader(Some(false))
-              }
-            case _ =>
-              countriesOfRoutingReader(None)
           }
+
+        officesOfTransit.map(TransitDomain(isT2DeclarationType, _))
+      }
+
+      if (
+        officeOfDepartureInCL112 && officeOfDestinationInCL112 && officeOfDeparture.countryId == officeOfDestination.countryId
+      ) {
+        addOfficesOfTransitReader.map(TransitDomain.apply(None, _))
+      } else {
+        DeclarationTypePage.reader.to {
+          case T2 =>
+            officesOfTransitReader.map(TransitDomain(None, _))
+          case T =>
+            T2DeclarationTypeYesNoPage.reader.to {
+              case true =>
+                officesOfTransitReader.map(TransitDomain(Some(true), _))
+              case false =>
+                countriesOfRoutingReader(Some(false))
+            }
+          case _ =>
+            countriesOfRoutingReader(None)
         }
+      }
     }
   }
   // scalastyle:on cyclomatic.complexity
   // scalastyle:on method.length
+
 }

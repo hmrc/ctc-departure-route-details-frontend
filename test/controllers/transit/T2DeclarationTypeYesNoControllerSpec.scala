@@ -140,4 +140,5 @@ class T2DeclarationTypeYesNoControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

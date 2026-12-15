@@ -39,15 +39,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class LocationTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: LocationOfGoodsNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  locationTypeService: LocationTypeService,
-  val controllerComponents: MessagesControllerComponents,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  view: LocationTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: LocationOfGoodsNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    locationTypeService: LocationTypeService,
+    val controllerComponents: MessagesControllerComponents,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    view: LocationTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,41 +58,38 @@ class LocationTypeController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(ProcedureTypePage))
-    .async {
-      implicit request =>
-        locationTypeService.getLocationTypes(request.arg).flatMap {
-          case locationType :: Nil =>
-            redirect(mode, InferredLocationTypePage, locationType)
-          case locationTypes =>
-            val preparedForm = request.userAnswers.get(LocationTypePage) match {
-              case None        => form(locationTypes)
-              case Some(value) => form(locationTypes).fill(value)
-            }
-            Future.successful(Ok(view(preparedForm, lrn, locationTypes, mode)))
-        }
+    .async { implicit request =>
+      locationTypeService.getLocationTypes(request.arg).flatMap {
+        case locationType :: Nil =>
+          redirect(mode, InferredLocationTypePage, locationType)
+        case locationTypes =>
+          val preparedForm = request.userAnswers.get(LocationTypePage) match {
+            case None        => form(locationTypes)
+            case Some(value) => form(locationTypes).fill(value)
+          }
+          Future.successful(Ok(view(preparedForm, lrn, locationTypes, mode)))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(ProcedureTypePage))
-    .async {
-      implicit request =>
-        locationTypeService.getLocationTypes(request.arg).flatMap {
-          locationTypes =>
-            form(locationTypes)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, locationTypes, mode))),
-                value => redirect(mode, LocationTypePage, value)
-              )
+    .async { implicit request =>
+      locationTypeService.getLocationTypes(request.arg).flatMap { locationTypes =>
+        form(locationTypes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, locationTypes, mode))),
+            value => redirect(mode, LocationTypePage, value)
+          )
 
-        }
+      }
     }
 
   private def redirect(
-    mode: Mode,
-    page: QuestionPage[LocationType],
-    value: LocationType
+      mode: Mode,
+      page: QuestionPage[LocationType],
+      value: LocationType
   )(implicit request: MandatoryDataRequest[?], hc: HeaderCarrier): Future[Result] = {
     val navigator: UserAnswersNavigator = navigatorProvider(mode)
     page

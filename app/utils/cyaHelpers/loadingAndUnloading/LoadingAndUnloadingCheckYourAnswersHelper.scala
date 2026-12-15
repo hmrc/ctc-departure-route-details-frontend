@@ -25,8 +25,10 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 
-class LoadingAndUnloadingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class LoadingAndUnloadingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def addLoading: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = loadingAndUnloading.AddPlaceOfLoadingYesNoPage,
@@ -111,4 +113,5 @@ class LoadingAndUnloadingCheckYourAnswersHelper(userAnswers: UserAnswers, mode: 
     prefix = "loadingAndUnloading.unloading.location",
     id = Some("change-unloading-location")
   )
+
 }

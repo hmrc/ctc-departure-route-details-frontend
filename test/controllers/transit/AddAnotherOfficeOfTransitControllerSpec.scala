@@ -37,7 +37,11 @@ import viewModels.transit.AddAnotherOfficeOfTransitViewModel
 import viewModels.transit.AddAnotherOfficeOfTransitViewModel.AddAnotherOfficeOfTransitViewModelProvider
 import views.html.transit.AddAnotherOfficeOfTransitView
 
-class AddAnotherOfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherOfficeOfTransitControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -61,8 +65,8 @@ class AddAnotherOfficeOfTransitControllerSpec extends SpecBase with AppWithDefau
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxOfficesOfTransit - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxOfficesOfTransit - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxOfficesOfTransit)(listItem)
 
   private val viewModel = arbitrary[AddAnotherOfficeOfTransitViewModel].sample.value
@@ -189,7 +193,9 @@ class AddAnotherOfficeOfTransitControllerSpec extends SpecBase with AppWithDefau
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.transit.index.routes.OfficeOfTransitCountryController.onPageLoad(lrn, mode, Index(listItems.length)).url
+            controllers.transit.index.routes.OfficeOfTransitCountryController
+              .onPageLoad(lrn, mode, Index(listItems.length))
+              .url
 
           val userAnswerCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswerCaptor.capture())(any())
@@ -288,4 +294,5 @@ class AddAnotherOfficeOfTransitControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

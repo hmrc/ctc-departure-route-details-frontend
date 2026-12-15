@@ -27,58 +27,52 @@ class SpecificCircumstanceIndicatorSpec extends SpecBase with ScalaCheckProperty
 
   "SpecificCircumstanceIndicator" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
-          Json.toJson(specificCircumstanceIndicator) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
+        Json.toJson(specificCircumstanceIndicator) mustEqual Json.parse(s"""
+                                                                           |{
+                                                                           |  "code": "$code",
+                                                                           |  "description": "$description"
+                                                                           |}
+                                                                           |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[SpecificCircumstanceIndicator] mustEqual specificCircumstanceIndicator
-        }
-      }
-
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
-            Json
-              .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-              .as[SpecificCircumstanceIndicator](SpecificCircumstanceIndicator.reads()) mustEqual specificCircumstanceIndicator
-        }
-      }
-    }
-
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
           val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
-          specificCircumstanceIndicator.toString mustEqual s"$code - $description"
-      }
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SpecificCircumstanceIndicator] mustEqual specificCircumstanceIndicator
+        }
+
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SpecificCircumstanceIndicator](
+              SpecificCircumstanceIndicator.reads()
+            ) mustEqual specificCircumstanceIndicator
+        }
     }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val specificCircumstanceIndicator = SpecificCircumstanceIndicator(code, description)
+        specificCircumstanceIndicator.toString mustEqual s"$code - $description"
+      }
   }
 
 }

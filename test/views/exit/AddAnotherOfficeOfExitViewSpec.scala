@@ -51,15 +51,15 @@ class AddAnotherOfficeOfExitViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "exit.addAnotherOfficeOfExit"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithContent("p", "You must add an office of exit every time your goods leave a customs territory.")
+  behave.like(pageWithContent("p", "You must add an office of exit every time your goods leave a customs territory."))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

@@ -47,7 +47,7 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
   private val mode         = NormalMode
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
-  private lazy val customsOfficeIdentifierRoute                = routes.CustomsOfficeIdentifierController.onPageLoad(lrn, mode).url
+  private lazy val customsOfficeIdentifierRoute = routes.CustomsOfficeIdentifierController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -60,7 +60,8 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
     "must return OK and the correct view for a GET" in {
 
       val userAnswers = emptyUserAnswers.setValue(OfficeOfDeparturePage, customsOffice1)
-      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, customsOfficeIdentifierRoute)
@@ -77,7 +78,8 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       val userAnswers = emptyUserAnswers
         .setValue(OfficeOfDeparturePage, customsOffice1)
         .setValue(CustomsOfficeIdentifierPage, customsOffice1)
@@ -101,7 +103,8 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
     "must redirect to the next page when valid data is submitted" in {
 
       val userAnswers = emptyUserAnswers.setValue(OfficeOfDeparturePage, customsOffice1)
-      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
       setExistingUserAnswers(userAnswers)
@@ -119,7 +122,8 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
     "must return a Bad Request and errors when invalid data is submitted" in {
 
       val userAnswers = emptyUserAnswers.setValue(OfficeOfDeparturePage, customsOffice1)
-      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDepartureForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       setExistingUserAnswers(userAnswers)
 
       val request   = FakeRequest(POST, customsOfficeIdentifierRoute).withFormUrlEncodedBody(("value", "invalid value"))
@@ -161,4 +165,5 @@ class CustomsOfficeIdentifierControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

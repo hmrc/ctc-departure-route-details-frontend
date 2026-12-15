@@ -66,4 +66,5 @@ class CountryOfRoutingDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

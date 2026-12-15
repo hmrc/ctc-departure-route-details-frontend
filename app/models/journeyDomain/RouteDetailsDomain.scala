@@ -34,12 +34,12 @@ import pages.sections.{RouteDetailsSection, Section}
 import pages.{AddSpecificCircumstanceIndicatorYesNoPage, SpecificCircumstanceIndicatorPage}
 
 case class RouteDetailsDomain(
-  specificCircumstanceIndicator: Option[SpecificCircumstanceIndicator],
-  routing: RoutingDomain,
-  transit: Option[TransitDomain],
-  exit: Option[ExitDomain],
-  locationOfGoods: Option[LocationOfGoodsDomain],
-  loadingAndUnloading: LoadingAndUnloadingDomain
+    specificCircumstanceIndicator: Option[SpecificCircumstanceIndicator],
+    routing: RoutingDomain,
+    transit: Option[TransitDomain],
+    exit: Option[ExitDomain],
+    locationOfGoods: Option[LocationOfGoodsDomain],
+    loadingAndUnloading: LoadingAndUnloadingDomain
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = Some(RouteDetailsSection)
@@ -50,7 +50,9 @@ object RouteDetailsDomain {
   implicit val specificCircumstanceIndicatorReader: Read[Option[SpecificCircumstanceIndicator]] =
     SecurityDetailsTypePage.reader.to {
       case ExitSummaryDeclarationSecurityDetails | EntryAndExitSummaryDeclarationSecurityDetails =>
-        AddSpecificCircumstanceIndicatorYesNoPage.filterOptionalDependent(identity)(SpecificCircumstanceIndicatorPage.reader)
+        AddSpecificCircumstanceIndicatorYesNoPage.filterOptionalDependent(identity)(
+          SpecificCircumstanceIndicatorPage.reader
+        )
       case _ =>
         UserAnswersReader.none
     }
@@ -104,4 +106,5 @@ object RouteDetailsDomain {
         }
     }
   }
+
 }

@@ -30,8 +30,8 @@ import utils.cyaHelpers.AnswersHelper
 import viewModels.{Link, ListItem}
 
 class ExitCheckYourAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, config: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -61,12 +61,12 @@ class ExitCheckYourAnswersHelper(
   )
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(OfficesOfExitSection) {
-      index =>
-        buildListItem[OfficeOfExitDomain](
-          nameWhenComplete = _.label,
-          nameWhenInProgress = userAnswers.get(OfficeOfExitCountryPage(index)).map(_.toString),
-          removeRoute = Some(routes.ConfirmRemoveOfficeOfExitController.onPageLoad(userAnswers.lrn, index, mode))
-        )(OfficeOfExitDomain.userAnswersReader(index)(Nil))
+    buildListItems(OfficesOfExitSection) { index =>
+      buildListItem[OfficeOfExitDomain](
+        nameWhenComplete = _.label,
+        nameWhenInProgress = userAnswers.get(OfficeOfExitCountryPage(index)).map(_.toString),
+        removeRoute = Some(routes.ConfirmRemoveOfficeOfExitController.onPageLoad(userAnswers.lrn, index, mode))
+      )(OfficeOfExitDomain.userAnswersReader(index)(Nil))
     }
+
 }

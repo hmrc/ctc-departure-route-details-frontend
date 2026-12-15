@@ -35,6 +35,7 @@ sealed trait LocationFormProvider extends Mappings {
           )
         )
     )
+
 }
 
 class LoadingLocationFormProvider extends LocationFormProvider {

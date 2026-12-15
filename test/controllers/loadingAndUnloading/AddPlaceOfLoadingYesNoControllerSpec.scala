@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddPlaceOfLoadingYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                     = new YesNoFormProvider()
-  private val form                             = formProvider("loadingAndUnloading.addPlaceOfLoadingYesNo")
-  private val mode                             = NormalMode
-  private lazy val addPlaceOfLoadingYesNoRoute = controllers.loadingAndUnloading.routes.AddPlaceOfLoadingYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("loadingAndUnloading.addPlaceOfLoadingYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addPlaceOfLoadingYesNoRoute =
+    controllers.loadingAndUnloading.routes.AddPlaceOfLoadingYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddPlaceOfLoadingYesNoControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

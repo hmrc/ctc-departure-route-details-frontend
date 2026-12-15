@@ -35,21 +35,23 @@ class ConfirmRemoveOfficeOfExitViewSpec extends YesNoViewBehaviours with Generat
   private val viewModel = new RemoveOfficeOfExitViewModel(Some(officeOfExit))
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[ConfirmRemoveOfficeOfExitView].apply(form, lrn, index, mode, viewModel, viewModel.officeName)(fakeRequest, messages)
+    injector
+      .instanceOf[ConfirmRemoveOfficeOfExitView]
+      .apply(form, lrn, index, mode, viewModel, viewModel.officeName)(fakeRequest, messages)
 
   override val prefix: String = "exit.index.confirmRemoveOfficeOfExit"
 
-  behave like pageWithTitle(officeOfExit.name)
+  behave.like(pageWithTitle(officeOfExit.name))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithHeading(officeOfExit.name)
+  behave.like(pageWithHeading(officeOfExit.name))
 
-  behave like pageWithRadioItems(args = Seq(officeOfExit.name))
+  behave.like(pageWithRadioItems(args = Seq(officeOfExit.name)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when no office name is present in user answers" - {
     val viewModel = new RemoveOfficeOfExitViewModel(None)
@@ -59,8 +61,9 @@ class ConfirmRemoveOfficeOfExitViewSpec extends YesNoViewBehaviours with Generat
       .apply(form, lrn, index, mode, viewModel, viewModel.officeName)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithTitle(doc, prefix)
+    behave.like(pageWithTitle(doc, prefix))
 
-    behave like pageWithHeading(doc, prefix)
+    behave.like(pageWithHeading(doc, prefix))
   }
+
 }

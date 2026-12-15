@@ -25,13 +25,14 @@ import pages.sections.Section
 import pages.sections.routing.CountriesOfRoutingSection
 
 case class CountriesOfRoutingDomain(
-  countriesOfRouting: Seq[CountryOfRoutingDomain]
+    countriesOfRouting: Seq[CountryOfRoutingDomain]
 ) extends JourneyDomainModel {
 
   override def page: Option[Section[?]] = countriesOfRouting match {
     case Nil => None
     case _   => Some(CountriesOfRoutingSection)
   }
+
 }
 
 object CountriesOfRoutingDomain {
@@ -62,4 +63,5 @@ object CountriesOfRoutingDomain {
       case _ => arrayReader.map(CountriesOfRoutingDomain.apply)
     }
   }
+
 }

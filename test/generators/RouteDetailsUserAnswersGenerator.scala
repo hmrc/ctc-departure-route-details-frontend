@@ -87,4 +87,5 @@ trait RouteDetailsUserAnswersGenerator {
     buildUserAnswers[LoadingAndUnloadingDomain](userAnswers)(
       LoadingAndUnloadingDomain.userAnswersReader.apply(Nil)
     )
+
 }

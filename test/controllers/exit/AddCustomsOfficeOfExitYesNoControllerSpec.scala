@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddCustomsOfficeOfExitYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                               = new YesNoFormProvider()
-  private val form                                       = formProvider("exit.AddCustomsOfficeOfExitYesNo")
-  private val mode                                       = NormalMode
-  private lazy val addCustomsOfficeOfExitYesNoController = controllers.exit.routes.AddCustomsOfficeOfExitYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("exit.AddCustomsOfficeOfExitYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addCustomsOfficeOfExitYesNoController =
+    controllers.exit.routes.AddCustomsOfficeOfExitYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddCustomsOfficeOfExitYesNoControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

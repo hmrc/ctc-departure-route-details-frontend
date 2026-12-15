@@ -30,12 +30,12 @@ import views.html.locationOfGoods.CheckYourAnswersView
 import javax.inject.Inject
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckYourAnswersView,
-  navigatorProvider: RouteDetailsNavigatorProvider,
-  viewModelProvider: LocationOfGoodsAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckYourAnswersView,
+    navigatorProvider: RouteDetailsNavigatorProvider,
+    viewModelProvider: LocationOfGoodsAnswersViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,4 +51,5 @@ class CheckYourAnswersController @Inject() (
       val navigator: UserAnswersNavigator = navigatorProvider(mode)
       Redirect(navigator.nextPage(request.userAnswers, Some(LocationOfGoodsSection)))
   }
+
 }

@@ -28,7 +28,12 @@ import org.mockito.Mockito.{reset, verify, when}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.locationOfGoods.{IdentificationPage, InferredIdentificationPage, InferredLocationTypePage, LocationTypePage}
+import pages.locationOfGoods.{
+  IdentificationPage,
+  InferredIdentificationPage,
+  InferredLocationTypePage,
+  LocationTypePage
+}
 import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
@@ -38,16 +43,22 @@ import views.html.locationOfGoods.IdentificationView
 
 import scala.concurrent.Future
 
-class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val ids = arbitrary[Seq[LocationOfGoodsIdentification]].sample.value
   private val id1 = ids.head
 
-  private val formProvider             = new EnumerableFormProvider()
-  private val form                     = formProvider[LocationOfGoodsIdentification]("locationOfGoods.identification", ids)
-  private val mode                     = NormalMode
+  private val formProvider = new EnumerableFormProvider()
+  private val form         = formProvider[LocationOfGoodsIdentification]("locationOfGoods.identification", ids)
+  private val mode         = NormalMode
   private lazy val identificationRoute = routes.IdentificationController.onPageLoad(lrn, mode).url
-  private val mockLocationIdentifierService: LocationOfGoodsIdentificationTypeService = mock[LocationOfGoodsIdentificationTypeService]
+
+  private val mockLocationIdentifierService: LocationOfGoodsIdentificationTypeService =
+    mock[LocationOfGoodsIdentificationTypeService]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -58,7 +69,8 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
   override def beforeEach(): Unit = {
     super.beforeEach()
     reset(mockLocationIdentifierService)
-    when(mockLocationIdentifierService.getLocationOfGoodsIdentificationTypes(any())(any())).thenReturn(Future.successful(ids))
+    when(mockLocationIdentifierService.getLocationOfGoodsIdentificationTypes(any())(any()))
+      .thenReturn(Future.successful(ids))
   }
 
   private val page            = Gen.oneOf(LocationTypePage, InferredLocationTypePage).sample.value
@@ -69,7 +81,8 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
     "when value is inferred" - {
       "must redirect to next page" in {
-        when(mockLocationIdentifierService.getLocationOfGoodsIdentificationTypes(any())(any())).thenReturn(Future.successful(Seq(id1)))
+        when(mockLocationIdentifierService.getLocationOfGoodsIdentificationTypes(any())(any()))
+          .thenReturn(Future.successful(Seq(id1)))
 
         setExistingUserAnswers(baseUserAnswers)
 

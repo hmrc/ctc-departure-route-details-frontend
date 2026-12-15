@@ -41,4 +41,5 @@ case object BindingItineraryPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.BindingItineraryController.onPageLoad(userAnswers.lrn, mode))
+
 }

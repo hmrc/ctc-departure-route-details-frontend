@@ -21,7 +21,7 @@ import connectors.ReferenceDataConnector.NoReferenceDataFoundException
 import forms.SelectableFormProvider.OfficeFormProvider
 import generators.Generators
 import models.reference.{Country, CountryCode, CustomsOffice}
-import models.{reference, NormalMode, SelectableList, UserAnswers}
+import models.{NormalMode, SelectableList, UserAnswers, reference}
 import navigation.OfficeOfTransitNavigatorProvider
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
@@ -40,7 +40,11 @@ import views.html.transit.index.OfficeOfTransitView
 
 import scala.concurrent.Future
 
-class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class OfficeOfTransitControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val customsOffice1     = arbitrary[reference.CustomsOffice].sample.value
   private val customsOffice2     = arbitrary[CustomsOffice].sample.value
@@ -48,13 +52,16 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
   private val country            = arbitrary[Country].sample.value
   private val destinationCountry = arbitrary[Country].sample.value
 
-  private val formProvider           = new OfficeFormProvider()
-  private def form(country: Country) = formProvider.apply("transit.index.officeOfTransit", customsOfficeList, country.description)
-  private val field                  = formProvider.field
-  private val mode                   = NormalMode
+  private val formProvider = new OfficeFormProvider()
+
+  private def form(country: Country) =
+    formProvider.apply("transit.index.officeOfTransit", customsOfficeList, country.description)
+
+  private val field = formProvider.field
+  private val mode  = NormalMode
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
-  private lazy val officeOfTransitRoute                        = routes.OfficeOfTransitController.onPageLoad(lrn, mode, index).url
+  private lazy val officeOfTransitRoute = routes.OfficeOfTransitController.onPageLoad(lrn, mode, index).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -81,7 +88,8 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
 
     "must return OK and the correct view for a GET" - {
       "when country defined at index" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         setExistingUserAnswers(emptyUserAnswers.setOfficeOfTransitCountry(country))
 
@@ -94,11 +102,15 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(country), lrn, customsOfficeList.values, country.description, mode, index)(request, messages).toString
+          view(form(country), lrn, customsOfficeList.values, country.description, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when only country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers.setValue(CountryOfDestinationPage, destinationCountry)
         setExistingUserAnswers(userAnswers)
@@ -112,11 +124,15 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(destinationCountry), lrn, customsOfficeList.values, destinationCountry.description, mode, index)(request, messages).toString
+          view(form(destinationCountry), lrn, customsOfficeList.values, destinationCountry.description, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when country defined at index and country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryOfDestinationPage, destinationCountry)
@@ -133,13 +149,17 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(country), lrn, customsOfficeList.values, country.description, mode, index)(request, messages).toString
+          view(form(country), lrn, customsOfficeList.values, country.description, mode, index)(
+            request,
+            messages
+          ).toString
       }
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" - {
       "when country defined at index" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers
           .setOfficeOfTransitCountry(country)
@@ -162,7 +182,8 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
 
       "when only country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryOfDestinationPage, destinationCountry)
@@ -181,11 +202,15 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(filledForm, lrn, customsOfficeList.values, destinationCountry.description, mode, index)(request, messages).toString
+          view(filledForm, lrn, customsOfficeList.values, destinationCountry.description, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when country defined at index and country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryOfDestinationPage, destinationCountry)
@@ -209,65 +234,64 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
     }
 
-    "must redirect to the next page when valid data is submitted" in {
-      forAll(arbitrary[Boolean], arbitrary[Boolean]) {
-        (isInCL147, isInCL010) =>
-          beforeEach()
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[Boolean], arbitrary[Boolean]) { (isInCL147, isInCL010) =>
+        beforeEach()
 
-          val country       = Country(CountryCode("FR"), "France")
-          val customsOffice = CustomsOffice("FR123", "name", "FR")
+        val country       = Country(CountryCode("FR"), "France")
+        val customsOffice = CustomsOffice("FR123", "name", "FR")
 
-          when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
-            .thenReturn(Future.successful(SelectableList(Seq(customsOffice))))
-          when(mockCountriesService.isInCL147(any())(any()))
-            .thenReturn(Future.successful(isInCL147))
-          when(mockCountriesService.isInCL010(any())(any()))
-            .thenReturn(Future.successful(isInCL010))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(SelectableList(Seq(customsOffice))))
+        when(mockCountriesService.isInCL147(any())(any()))
+          .thenReturn(Future.successful(isInCL147))
+        when(mockCountriesService.isInCL010(any())(any()))
+          .thenReturn(Future.successful(isInCL010))
 
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-          setExistingUserAnswers(emptyUserAnswers.setValue(OfficeOfTransitCountryPage(index), country))
+        setExistingUserAnswers(emptyUserAnswers.setValue(OfficeOfTransitCountryPage(index), country))
 
-          val request = FakeRequest(POST, officeOfTransitRoute)
-            .withFormUrlEncodedBody((field, customsOffice.id))
+        val request = FakeRequest(POST, officeOfTransitRoute)
+          .withFormUrlEncodedBody((field, customsOffice.id))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual onwardRoute.url
+        redirectLocation(result).value mustEqual onwardRoute.url
 
-          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-          userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
-               |{
-               |  "routeDetails" : {
-               |    "transit" : {
-               |      "officesOfTransit" : [
-               |        {
-               |          "officeOfTransitCountry" : {
-               |            "code" : "FR",
-               |            "description" : "France"
-               |          },
-               |          "officeOfTransit" : {
-               |            "id" : "${customsOffice.id}",
-               |            "name" : "${customsOffice.name}",
-               |            "countryId" : "FR",
-               |            "isInCL147" : $isInCL147,
-               |            "isInCL010" : $isInCL010
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+        val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+        verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+        userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
+                                                                |{
+                                                                |  "routeDetails" : {
+                                                                |    "transit" : {
+                                                                |      "officesOfTransit" : [
+                                                                |        {
+                                                                |          "officeOfTransitCountry" : {
+                                                                |            "code" : "FR",
+                                                                |            "description" : "France"
+                                                                |          },
+                                                                |          "officeOfTransit" : {
+                                                                |            "id" : "${customsOffice.id}",
+                                                                |            "name" : "${customsOffice.name}",
+                                                                |            "countryId" : "FR",
+                                                                |            "isInCL147" : $isInCL147,
+                                                                |            "isInCL010" : $isInCL010
+                                                                |          }
+                                                                |        }
+                                                                |      ]
+                                                                |    }
+                                                                |  }
+                                                                |}
+                                                                |""".stripMargin)
       }
-    }
 
     "must return a Bad Request and errors when invalid data is submitted" - {
       "when country defined at index" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         setExistingUserAnswers(emptyUserAnswers.setOfficeOfTransitCountry(country))
 
@@ -285,7 +309,8 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
 
       "when only country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers.setValue(CountryOfDestinationPage, destinationCountry)
         setExistingUserAnswers(userAnswers)
@@ -300,11 +325,15 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, lrn, customsOfficeList.values, destinationCountry.description, mode, index)(request, messages).toString
+          view(boundForm, lrn, customsOfficeList.values, destinationCountry.description, mode, index)(
+            request,
+            messages
+          ).toString
       }
 
       "when country defined at index and country of destination defined" in {
-        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+        when(mockCustomsOfficesService.getCustomsOfficesOfTransitForCountry(any())(any()))
+          .thenReturn(Future.successful(customsOfficeList))
 
         val userAnswers = emptyUserAnswers
           .setValue(CountryOfDestinationPage, destinationCountry)
@@ -352,4 +381,5 @@ class OfficeOfTransitControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

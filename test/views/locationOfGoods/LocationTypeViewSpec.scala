@@ -42,15 +42,16 @@ class LocationTypeViewSpec extends EnumerableViewBehaviours[LocationType] {
     LocationType(DesignatedLocation, "Designated location"),
     LocationType(AuthorisedPlace, "Authorised place")
   )
-  behave like pageWithTitle()
 
-  behave like pageWithBackLink()
+  behave.like(pageWithTitle())
 
-  behave like pageWithSectionCaption("Route details - Location of goods")
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithSectionCaption("Route details - Location of goods"))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithRadioItems())
+
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

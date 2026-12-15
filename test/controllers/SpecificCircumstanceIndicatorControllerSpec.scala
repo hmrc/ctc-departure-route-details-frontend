@@ -44,19 +44,25 @@ class SpecificCircumstanceIndicatorControllerSpec extends SpecBase with AppWithD
   private val form         = formProvider("specificCircumstanceIndicator", scis)
   private val mode         = NormalMode
 
-  private val mockSpecificCircumstanceIndicatorsService: SpecificCircumstanceIndicatorsService = mock[SpecificCircumstanceIndicatorsService]
-  private lazy val specificCircumstanceIndicatorRoute = routes.SpecificCircumstanceIndicatorController.onPageLoad(lrn, mode).url
+  private val mockSpecificCircumstanceIndicatorsService: SpecificCircumstanceIndicatorsService =
+    mock[SpecificCircumstanceIndicatorsService]
+
+  private lazy val specificCircumstanceIndicatorRoute =
+    routes.SpecificCircumstanceIndicatorController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(bind(classOf[RouteDetailsNavigatorProvider]).toInstance(fakeRouteDetailsNavigatorProvider))
-      .overrides(bind(classOf[SpecificCircumstanceIndicatorsService]).toInstance(mockSpecificCircumstanceIndicatorsService))
+      .overrides(
+        bind(classOf[SpecificCircumstanceIndicatorsService]).toInstance(mockSpecificCircumstanceIndicatorsService)
+      )
 
   override def beforeEach(): Unit = {
     super.beforeEach()
     reset(mockSpecificCircumstanceIndicatorsService)
-    when(mockSpecificCircumstanceIndicatorsService.getSpecificCircumstanceIndicators()(any())).thenReturn(Future.successful(scis))
+    when(mockSpecificCircumstanceIndicatorsService.getSpecificCircumstanceIndicators()(any()))
+      .thenReturn(Future.successful(scis))
   }
 
   "SpecificCircumstanceIndicator Controller" - {
@@ -114,7 +120,8 @@ class SpecificCircumstanceIndicatorControllerSpec extends SpecBase with AppWithD
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request   = FakeRequest(POST, specificCircumstanceIndicatorRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request =
+        FakeRequest(POST, specificCircumstanceIndicatorRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form.bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -153,4 +160,5 @@ class SpecificCircumstanceIndicatorControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -38,7 +38,11 @@ import views.html.routing.index.CountryOfRoutingView
 
 import scala.concurrent.Future
 
-class CountryOfRoutingControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class CountryOfRoutingControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val country1      = arbitraryCountry.arbitrary.sample.get
   private val country2      = arbitraryCountry.arbitrary.sample.get
@@ -95,49 +99,47 @@ class CountryOfRoutingControllerSpec extends SpecBase with AppWithDefaultMockFix
       contentAsString(result) mustEqual
         view(filledForm, lrn, countryList.values, mode, index)(request, messages).toString
     }
-    "must redirect to the next page when valid data is submitted" in {
-      forAll(arbitrary[Boolean], arbitrary[Boolean]) {
-        (isInCL112, isInCL147) =>
-          beforeEach()
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[Boolean], arbitrary[Boolean]) { (isInCL112, isInCL147) =>
+        beforeEach()
 
-          when(mockCountriesService.getCountries()(any())).thenReturn(Future.successful(countryList))
-          when(mockCountriesService.isInCL112(any())(any())).thenReturn(Future.successful(isInCL112))
-          when(mockCountriesService.isInCL147(any())(any())).thenReturn(Future.successful(isInCL147))
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+        when(mockCountriesService.getCountries()(any())).thenReturn(Future.successful(countryList))
+        when(mockCountriesService.isInCL112(any())(any())).thenReturn(Future.successful(isInCL112))
+        when(mockCountriesService.isInCL147(any())(any())).thenReturn(Future.successful(isInCL147))
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-          setExistingUserAnswers(emptyUserAnswers)
+        setExistingUserAnswers(emptyUserAnswers)
 
-          val request = FakeRequest(POST, countryOfRoutingRoute)
-            .withFormUrlEncodedBody((field, country1.code.code))
+        val request = FakeRequest(POST, countryOfRoutingRoute)
+          .withFormUrlEncodedBody((field, country1.code.code))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual onwardRoute.url
+        redirectLocation(result).value mustEqual onwardRoute.url
 
-          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-          userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
-               |{
-               |  "routeDetails" : {
-               |    "routing" : {
-               |      "countriesOfRouting" : [
-               |        {
-               |          "countryOfRouting" : {
-               |            "code" : "${country1.code.code}",
-               |            "description" : "${country1.description}",
-               |            "isInCL112" : $isInCL112,
-               |            "isInCL147" : $isInCL147
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+        val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+        verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+        userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
+                                                                |{
+                                                                |  "routeDetails" : {
+                                                                |    "routing" : {
+                                                                |      "countriesOfRouting" : [
+                                                                |        {
+                                                                |          "countryOfRouting" : {
+                                                                |            "code" : "${country1.code.code}",
+                                                                |            "description" : "${country1.description}",
+                                                                |            "isInCL112" : $isInCL112,
+                                                                |            "isInCL147" : $isInCL147
+                                                                |          }
+                                                                |        }
+                                                                |      ]
+                                                                |    }
+                                                                |  }
+                                                                |}
+                                                                |""".stripMargin)
       }
-    }
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
@@ -183,4 +185,5 @@ class CountryOfRoutingControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

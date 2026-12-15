@@ -80,4 +80,5 @@ class ExitDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

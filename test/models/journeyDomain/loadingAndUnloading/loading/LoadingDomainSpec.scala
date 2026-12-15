@@ -103,4 +103,5 @@ class LoadingDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

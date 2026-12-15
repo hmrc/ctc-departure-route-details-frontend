@@ -39,7 +39,11 @@ import views.html.routing.OfficeOfDestinationView
 
 import scala.concurrent.Future
 
-class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class OfficeOfDestinationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val customsOffice1    = arbitraryCustomsOffice.arbitrary.sample.get
   private val customsOffice2    = arbitraryCustomsOffice.arbitrary.sample.get
@@ -52,7 +56,7 @@ class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMock
   private val mode         = NormalMode
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
-  private lazy val officeOfDestinationRoute                    = routes.OfficeOfDestinationController.onPageLoad(lrn, mode).url
+  private lazy val officeOfDestinationRoute = routes.OfficeOfDestinationController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -64,7 +68,8 @@ class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMock
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       val updatedUserAnswers = emptyUserAnswers.setValue(CountryOfDestinationPage, country)
       setExistingUserAnswers(updatedUserAnswers)
 
@@ -82,7 +87,8 @@ class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMock
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       val userAnswers = emptyUserAnswers
         .setValue(CountryOfDestinationPage, country)
         .setValue(OfficeOfDestinationPage, customsOffice1)
@@ -103,56 +109,55 @@ class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMock
         view(filledForm, lrn, country.description, customsOfficeList.values, mode)(request, messages).toString
     }
 
-    "must redirect to the next page when valid data is submitted" in {
-      forAll(arbitrary[Boolean]) {
-        isInCL112 =>
-          beforeEach()
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[Boolean]) { isInCL112 =>
+        beforeEach()
 
-          val customsOffice = CustomsOffice("FR123", "name", "FR")
-          when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any()))
-            .thenReturn(Future.successful(SelectableList(Seq(customsOffice))))
-          when(mockCountriesService.isInCL112(any())(any())).thenReturn(Future.successful(isInCL112))
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+        val customsOffice = CustomsOffice("FR123", "name", "FR")
+        when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any()))
+          .thenReturn(Future.successful(SelectableList(Seq(customsOffice))))
+        when(mockCountriesService.isInCL112(any())(any())).thenReturn(Future.successful(isInCL112))
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-          val userAnswers = emptyUserAnswers.setValue(CountryOfDestinationPage, country)
+        val userAnswers = emptyUserAnswers.setValue(CountryOfDestinationPage, country)
 
-          setExistingUserAnswers(userAnswers)
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(POST, officeOfDestinationRoute)
-            .withFormUrlEncodedBody((field, customsOffice.id))
+        val request = FakeRequest(POST, officeOfDestinationRoute)
+          .withFormUrlEncodedBody((field, customsOffice.id))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual onwardRoute.url
+        redirectLocation(result).value mustEqual onwardRoute.url
 
-          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-          userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
-               |{
-               |  "routeDetails" : {
-               |    "routing" : {
-               |      "countryOfDestination" : {
-               |        "code" : "${country.code.code}",
-               |        "description" : "${country.description}"
-               |      },
-               |      "officeOfDestination" : {
-               |        "id" : "${customsOffice.id}",
-               |        "name" : "${customsOffice.name}",
-               |        "countryId" : "${customsOffice.countryId}",
-               |        "isInCL112" : $isInCL112
-               |      }
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+        val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+        verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+        userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
+                                                                |{
+                                                                |  "routeDetails" : {
+                                                                |    "routing" : {
+                                                                |      "countryOfDestination" : {
+                                                                |        "code" : "${country.code.code}",
+                                                                |        "description" : "${country.description}"
+                                                                |      },
+                                                                |      "officeOfDestination" : {
+                                                                |        "id" : "${customsOffice.id}",
+                                                                |        "name" : "${customsOffice.name}",
+                                                                |        "countryId" : "${customsOffice.countryId}",
+                                                                |        "isInCL112" : $isInCL112
+                                                                |      }
+                                                                |    }
+                                                                |  }
+                                                                |}
+                                                                |""".stripMargin)
       }
-    }
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any())).thenReturn(Future.successful(customsOfficeList))
+      when(mockCustomsOfficesService.getCustomsOfficesOfDestinationForCountry(any())(any()))
+        .thenReturn(Future.successful(customsOfficeList))
       val userAnswers = emptyUserAnswers
         .setValue(CountryOfDestinationPage, country)
 
@@ -197,4 +202,5 @@ class OfficeOfDestinationControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

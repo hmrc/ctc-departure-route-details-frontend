@@ -40,7 +40,8 @@ class OfficeOfTransitDomainSpec extends SpecBase with Generators {
 
     val eta = arbitrary[DateTime].sample.value
 
-    val securityType1Or3    = Gen.oneOf(EntrySummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
+    val securityType1Or3 =
+      Gen.oneOf(EntrySummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
     val securityTypeNot1Or3 = Gen.oneOf(NoSecurityDetails, ExitSummaryDeclarationSecurityDetails).sample.value
 
     val officeOfTransit = arbitrary[CustomsOffice].sample.value
@@ -370,4 +371,5 @@ class OfficeOfTransitDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

@@ -36,7 +36,12 @@ import pages.routing.index.{CountryOfRoutingInCL147Page, CountryOfRoutingPage}
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class CountriesServiceSpec extends SpecBase with AppWithDefaultMockFixtures with BeforeAndAfterEach with Generators with ScalaCheckPropertyChecks {
+class CountriesServiceSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with BeforeAndAfterEach
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
   private val service                                      = new CountriesService(mockRefDataConnector)
@@ -146,156 +151,141 @@ class CountriesServiceSpec extends SpecBase with AppWithDefaultMockFixtures with
           .setValue(CountryOfRoutingPage(index), country2)
           .setValue(CountryOfRoutingPage(Index(1)), country3)
           .setValue(CountryOfRoutingPage(Index(2)), country1)
-        countries.toSeq.zipWithIndex.map {
-          case (country, i) =>
-            service.getCountriesOfRouting(userAnswers, Index(i)).futureValue mustEqual
-              SelectableList(Seq(country))
+        countries.toSeq.zipWithIndex.map { case (country, i) =>
+          service.getCountriesOfRouting(userAnswers, Index(i)).futureValue mustEqual
+            SelectableList(Seq(country))
         }
-        verify(mockRefDataConnector, times(countries.toSeq.size)).getCountries(eqTo("CountryCodesFullList"))(any(), any())
+        verify(mockRefDataConnector, times(countries.toSeq.size))
+          .getCountries(eqTo("CountryCodesFullList"))(any(), any())
       }
     }
 
     "isInCL112" - {
       "must return true" - {
-        "when connector call returns the country" in {
-          forAll(nonEmptyString, arbitrary[Country]) {
-            (countryId, country) =>
-              beforeEach()
+        "when connector call returns the country" in
+          forAll(nonEmptyString, arbitrary[Country]) { (countryId, country) =>
+            beforeEach()
 
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Right(country)))
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Right(country)))
 
-              val result = service.isInCL112(countryId).futureValue
+            val result = service.isInCL112(countryId).futureValue
 
-              result mustEqual true
+            result mustEqual true
 
-              verify(mockRefDataConnector).getCountry(eqTo("CountryCodesCTC"), eqTo(countryId))(any(), any())
+            verify(mockRefDataConnector).getCountry(eqTo("CountryCodesCTC"), eqTo(countryId))(any(), any())
           }
-        }
       }
 
       "must return false" - {
-        "when connector call returns NoReferenceDataFoundException" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
+        "when connector call returns NoReferenceDataFoundException" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
 
-              val result = service.isInCL112(countryId).futureValue
+            val result = service.isInCL112(countryId).futureValue
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "must fail" - {
-        "when connector call otherwise fails" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.failed(new Throwable("")))
+        "when connector call otherwise fails" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.failed(new Throwable("")))
 
-              val result = service.isInCL112(countryId)
+            val result = service.isInCL112(countryId)
 
-              result.failed.futureValue mustBe a[Throwable]
+            result.failed.futureValue mustBe a[Throwable]
           }
-        }
       }
     }
 
     "isInCL147" - {
       "must return true" - {
-        "when connector call returns the country" in {
-          forAll(nonEmptyString, arbitrary[Country]) {
-            (countryId, country) =>
-              beforeEach()
+        "when connector call returns the country" in
+          forAll(nonEmptyString, arbitrary[Country]) { (countryId, country) =>
+            beforeEach()
 
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Right(country)))
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Right(country)))
 
-              val result = service.isInCL147(countryId).futureValue
+            val result = service.isInCL147(countryId).futureValue
 
-              result mustEqual true
+            result mustEqual true
 
-              verify(mockRefDataConnector).getCountry(eqTo("CountryCustomsSecurityAgreementArea"), eqTo(countryId))(any(), any())
+            verify(mockRefDataConnector).getCountry(eqTo("CountryCustomsSecurityAgreementArea"), eqTo(countryId))(
+              any(),
+              any()
+            )
           }
-        }
       }
 
       "must return false" - {
-        "when connector call returns NoReferenceDataFoundException" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
+        "when connector call returns NoReferenceDataFoundException" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
 
-              val result = service.isInCL147(countryId).futureValue
+            val result = service.isInCL147(countryId).futureValue
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "must fail" - {
-        "when connector call otherwise fails" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.failed(new Throwable("")))
+        "when connector call otherwise fails" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.failed(new Throwable("")))
 
-              val result = service.isInCL147(countryId)
+            val result = service.isInCL147(countryId)
 
-              result.failed.futureValue mustBe a[Throwable]
+            result.failed.futureValue mustBe a[Throwable]
           }
-        }
       }
     }
 
     "isInCL010" - {
       "must return true" - {
-        "when connector call returns the country" in {
-          forAll(nonEmptyString, arbitrary[Country]) {
-            (countryId, country) =>
-              beforeEach()
+        "when connector call returns the country" in
+          forAll(nonEmptyString, arbitrary[Country]) { (countryId, country) =>
+            beforeEach()
 
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Right(country)))
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Right(country)))
 
-              val result = service.isInCL010(countryId).futureValue
+            val result = service.isInCL010(countryId).futureValue
 
-              result mustEqual true
+            result mustEqual true
 
-              verify(mockRefDataConnector).getCountry(eqTo("CountryCodesCommunity"), eqTo(countryId))(any(), any())
+            verify(mockRefDataConnector).getCountry(eqTo("CountryCodesCommunity"), eqTo(countryId))(any(), any())
           }
-        }
       }
 
       "must return false" - {
-        "when connector call returns NoReferenceDataFoundException" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
+        "when connector call returns NoReferenceDataFoundException" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
 
-              val result = service.isInCL010(countryId).futureValue
+            val result = service.isInCL010(countryId).futureValue
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "must fail" - {
-        "when connector call otherwise fails" in {
-          forAll(nonEmptyString) {
-            countryId =>
-              when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
-                .thenReturn(Future.failed(new Throwable("")))
+        "when connector call otherwise fails" in
+          forAll(nonEmptyString) { countryId =>
+            when(mockRefDataConnector.getCountry(any(), any())(any(), any()))
+              .thenReturn(Future.failed(new Throwable("")))
 
-              val result = service.isInCL010(countryId)
+            val result = service.isInCL010(countryId)
 
-              result.failed.futureValue mustBe a[Throwable]
+            result.failed.futureValue mustBe a[Throwable]
           }
-        }
       }
     }
 
@@ -314,20 +304,17 @@ class CountriesServiceSpec extends SpecBase with AppWithDefaultMockFixtures with
 
     "getOfficeOfTransitCountries" - {
       "when there are one or more countries of routing in user answers" - {
-        "must return countries of routing" in {
-          forAll(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting)) {
-            numberOfCountries =>
-              val userAnswers = (0 until numberOfCountries).foldLeft(emptyUserAnswers) {
-                (acc, i) =>
-                  acc.setValue(CountryOfRoutingPage(Index(i)), country1)
-              }
-              val result = service.getOfficeOfTransitCountries(userAnswers).futureValue
+        "must return countries of routing" in
+          forAll(Gen.choose(1, frontendAppConfig.maxCountriesOfRouting)) { numberOfCountries =>
+            val userAnswers = (0 until numberOfCountries).foldLeft(emptyUserAnswers) { (acc, i) =>
+              acc.setValue(CountryOfRoutingPage(Index(i)), country1)
+            }
+            val result = service.getOfficeOfTransitCountries(userAnswers).futureValue
 
-              result.values mustEqual Seq.fill(numberOfCountries)(country1)
+            result.values mustEqual Seq.fill(numberOfCountries)(country1)
 
-              verify(mockRefDataConnector, never()).getCountries(any())(any(), any())
+            verify(mockRefDataConnector, never()).getCountries(any())(any(), any())
           }
-        }
       }
 
       "when there are no countries of routing in user answers" - {
@@ -368,52 +355,47 @@ class CountriesServiceSpec extends SpecBase with AppWithDefaultMockFixtures with
       }
 
       "when there are no countries of routing in user answers" - {
-        "must call getCountries" in {
-          forAll(arbitrary[Country]) {
-            countryOfDestination =>
-              beforeEach()
+        "must call getCountries" in
+          forAll(arbitrary[Country]) { countryOfDestination =>
+            beforeEach()
 
-              when(mockRefDataConnector.getCountries(any())(any(), any()))
-                .thenReturn(Future.successful(Right(countries)))
+            when(mockRefDataConnector.getCountries(any())(any(), any()))
+              .thenReturn(Future.successful(Right(countries)))
 
-              val result = service.getOfficeOfExitCountries(emptyUserAnswers, countryOfDestination).futureValue
+            val result = service.getOfficeOfExitCountries(emptyUserAnswers, countryOfDestination).futureValue
 
-              result.values mustEqual Seq(country2, country3, country1)
+            result.values mustEqual Seq(country2, country3, country1)
 
-              verify(mockRefDataConnector).getCountries(eqTo("CountryCodesFullList"))(any(), any())
+            verify(mockRefDataConnector).getCountries(eqTo("CountryCodesFullList"))(any(), any())
           }
-        }
       }
     }
 
     "doesCountryRequireZip" - {
       "must return true" - {
-        "when countries without zip doesn't contain this country" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              when(mockRefDataConnector.getCountriesWithoutZipCountry(any())(any(), any()))
-                .thenReturn(Future.successful(Right(country.code)))
+        "when countries without zip doesn't contain this country" in
+          forAll(arbitrary[Country]) { country =>
+            when(mockRefDataConnector.getCountriesWithoutZipCountry(any())(any(), any()))
+              .thenReturn(Future.successful(Right(country.code)))
 
-              val result = service.doesCountryRequireZip(country).futureValue
+            val result = service.doesCountryRequireZip(country).futureValue
 
-              result mustEqual true
+            result mustEqual true
           }
-        }
       }
 
       "must return false" - {
-        "when countries without zip does contain this country" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              when(mockRefDataConnector.getCountriesWithoutZipCountry(any())(any(), any()))
-                .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
+        "when countries without zip does contain this country" in
+          forAll(arbitrary[Country]) { country =>
+            when(mockRefDataConnector.getCountriesWithoutZipCountry(any())(any(), any()))
+              .thenReturn(Future.successful(Left(NoReferenceDataFoundException(""))))
 
-              val result = service.doesCountryRequireZip(country).futureValue
+            val result = service.doesCountryRequireZip(country).futureValue
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
     }
   }
+
 }

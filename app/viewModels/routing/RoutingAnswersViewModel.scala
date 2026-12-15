@@ -30,7 +30,10 @@ object RoutingAnswersViewModel {
 
   class RoutingAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): RoutingAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): RoutingAnswersViewModel = {
 
       val helper = new RoutingCheckYourAnswersHelper(userAnswers, mode)
 
@@ -53,5 +56,7 @@ object RoutingAnswersViewModel {
 
       new RoutingAnswersViewModel(Seq(preQuestionsSection, countriesOfRoutingSection))
     }
+
   }
+
 }

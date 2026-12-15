@@ -70,4 +70,5 @@ class LocationTypeServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

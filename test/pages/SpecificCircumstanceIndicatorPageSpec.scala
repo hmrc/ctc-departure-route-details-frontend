@@ -33,37 +33,33 @@ class SpecificCircumstanceIndicatorPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "must remove add place of unloading yes/no" - {
-        "when answer changes" in {
-          forAll(arbitrary[SpecificCircumstanceIndicator]) {
-            sci1 =>
-              forAll(arbitrary[SpecificCircumstanceIndicator].retryUntil(_ != sci1)) {
-                sci2 =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(SpecificCircumstanceIndicatorPage, sci1)
-                    .setValue(AddPlaceOfUnloadingPage, true)
+        "when answer changes" in
+          forAll(arbitrary[SpecificCircumstanceIndicator]) { sci1 =>
+            forAll(arbitrary[SpecificCircumstanceIndicator].retryUntil(_ != sci1)) { sci2 =>
+              val userAnswers = emptyUserAnswers
+                .setValue(SpecificCircumstanceIndicatorPage, sci1)
+                .setValue(AddPlaceOfUnloadingPage, true)
 
-                  val result = userAnswers.setValue(SpecificCircumstanceIndicatorPage, sci2)
+              val result = userAnswers.setValue(SpecificCircumstanceIndicatorPage, sci2)
 
-                  result.get(AddPlaceOfUnloadingPage) must not be defined
-              }
+              result.get(AddPlaceOfUnloadingPage) must not be defined
+            }
           }
-        }
       }
 
       "must do nothing" - {
-        "when answer does not change" in {
-          forAll(arbitrary[SpecificCircumstanceIndicator]) {
-            sci =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SpecificCircumstanceIndicatorPage, sci)
-                .setValue(AddPlaceOfUnloadingPage, true)
+        "when answer does not change" in
+          forAll(arbitrary[SpecificCircumstanceIndicator]) { sci =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SpecificCircumstanceIndicatorPage, sci)
+              .setValue(AddPlaceOfUnloadingPage, true)
 
-              val result = userAnswers.setValue(SpecificCircumstanceIndicatorPage, sci)
+            val result = userAnswers.setValue(SpecificCircumstanceIndicatorPage, sci)
 
-              result.get(AddPlaceOfUnloadingPage) mustBe defined
+            result.get(AddPlaceOfUnloadingPage) mustBe defined
           }
-        }
       }
     }
   }
+
 }

@@ -37,23 +37,25 @@ class OfficeOfExitViewSpec extends InputSelectViewBehaviours[CustomsOffice] {
   override val field: String = formProvider.field
 
   override def applyView(form: Form[CustomsOffice]): HtmlFormat.Appendable =
-    injector.instanceOf[OfficeOfExitView].apply(form, lrn, values, countryName, index, NormalMode)(fakeRequest, messages)
+    injector
+      .instanceOf[OfficeOfExitView]
+      .apply(form, lrn, values, countryName, index, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
+  override implicit val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
 
   override val prefix: String = "exit.index.officeOfExit"
 
-  behave like pageWithTitle(countryName)
+  behave.like(pageWithTitle(countryName))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of exit for transit")
+  behave.like(pageWithSectionCaption("Route details - Office of exit for transit"))
 
-  behave like pageWithHeading(countryName)
+  behave.like(pageWithHeading(countryName))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the office location or code, like Basel or CH001454.")
+  behave.like(pageWithHint("Enter the office location or code, like Basel or CH001454."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

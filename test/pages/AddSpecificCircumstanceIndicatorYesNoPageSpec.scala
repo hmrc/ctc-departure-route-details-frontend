@@ -32,18 +32,17 @@ class AddSpecificCircumstanceIndicatorYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must remove specific circumstance indicator" in {
-          forAll(arbitrary[SpecificCircumstanceIndicator]) {
-            specificCircumstanceIndicator =>
-              val preChange = emptyUserAnswers
-                .setValue(SpecificCircumstanceIndicatorPage, specificCircumstanceIndicator)
+        "must remove specific circumstance indicator" in
+          forAll(arbitrary[SpecificCircumstanceIndicator]) { specificCircumstanceIndicator =>
+            val preChange = emptyUserAnswers
+              .setValue(SpecificCircumstanceIndicatorPage, specificCircumstanceIndicator)
 
-              val postChange = preChange.setValue(AddSpecificCircumstanceIndicatorYesNoPage, false)
+            val postChange = preChange.setValue(AddSpecificCircumstanceIndicatorYesNoPage, false)
 
-              postChange.get(SpecificCircumstanceIndicatorPage) mustNot be(defined)
+            postChange.get(SpecificCircumstanceIndicatorPage) mustNot be(defined)
           }
-        }
       }
     }
   }
+
 }

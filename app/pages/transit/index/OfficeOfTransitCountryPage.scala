@@ -40,6 +40,7 @@ abstract class BaseOfficeOfTransitCountryPage(index: Index) extends QuestionPage
       case Some(_) => userAnswers.remove(OfficeOfTransitPage(index)).flatMap(cleanup)
       case None    => super.cleanup(value, userAnswers)
     }
+
 }
 
 case class OfficeOfTransitCountryPage(index: Index) extends BaseOfficeOfTransitCountryPage(index) {
@@ -47,11 +48,15 @@ case class OfficeOfTransitCountryPage(index: Index) extends BaseOfficeOfTransitC
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredOfficeOfTransitCountryPage(index))
+
 }
 
-case class InferredOfficeOfTransitCountryPage(index: Index) extends BaseOfficeOfTransitCountryPage(index) with InferredPage[Country] {
+case class InferredOfficeOfTransitCountryPage(index: Index)
+    extends BaseOfficeOfTransitCountryPage(index)
+    with InferredPage[Country] {
   override def toString: String = "inferredOfficeOfTransitCountry"
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(OfficeOfTransitCountryPage(index))
+
 }

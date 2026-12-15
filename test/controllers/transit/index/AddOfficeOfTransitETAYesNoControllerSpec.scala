@@ -33,13 +33,19 @@ import views.html.transit.index.AddOfficeOfTransitETAYesNoView
 
 import scala.concurrent.Future
 
-class AddOfficeOfTransitETAYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddOfficeOfTransitETAYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
-  private val formProvider                         = new YesNoFormProvider()
-  private val officeOfTransit                      = arbitraryCustomsOffice.arbitrary.sample.get
-  private val form                                 = formProvider("transit.index.addOfficeOfTransitETAYesNo")
-  private val mode                                 = NormalMode
-  private lazy val addOfficeOfTransitETAYesNoRoute = routes.AddOfficeOfTransitETAYesNoController.onPageLoad(lrn, mode, index).url
+  private val formProvider    = new YesNoFormProvider()
+  private val officeOfTransit = arbitraryCustomsOffice.arbitrary.sample.get
+  private val form            = formProvider("transit.index.addOfficeOfTransitETAYesNo")
+  private val mode            = NormalMode
+
+  private lazy val addOfficeOfTransitETAYesNoRoute =
+    routes.AddOfficeOfTransitETAYesNoController.onPageLoad(lrn, mode, index).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -149,4 +155,5 @@ class AddOfficeOfTransitETAYesNoControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

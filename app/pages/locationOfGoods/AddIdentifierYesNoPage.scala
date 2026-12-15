@@ -39,4 +39,5 @@ case object AddIdentifierYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(AdditionalIdentifierPage)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

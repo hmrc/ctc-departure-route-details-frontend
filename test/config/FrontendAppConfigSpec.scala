@@ -20,7 +20,11 @@ import base.{AppWithDefaultMockFixtures, SpecBase}
 import generators.Generators
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class FrontendAppConfigSpec extends SpecBase with ScalaCheckPropertyChecks with Generators with AppWithDefaultMockFixtures {
+class FrontendAppConfigSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with Generators
+    with AppWithDefaultMockFixtures {
 
   "dates" - {
 
@@ -35,4 +39,5 @@ class FrontendAppConfigSpec extends SpecBase with ScalaCheckPropertyChecks with 
       }
     }
   }
+
 }

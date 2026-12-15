@@ -31,4 +31,5 @@ case object EoriPage extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.EoriController.onPageLoad(userAnswers.lrn, mode))
+
 }

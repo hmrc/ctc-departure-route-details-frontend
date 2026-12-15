@@ -37,7 +37,11 @@ import viewModels.exit.AddAnotherOfficeOfExitViewModel
 import viewModels.exit.AddAnotherOfficeOfExitViewModel.AddAnotherOfficeOfExitViewModelProvider
 import views.html.exit.AddAnotherOfficeOfExitView
 
-class AddAnotherOfficeOfExitControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherOfficeOfExitControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -187,7 +191,9 @@ class AddAnotherOfficeOfExitControllerSpec extends SpecBase with AppWithDefaultM
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.exit.index.routes.OfficeOfExitCountryController.onPageLoad(lrn, Index(listItems.length), mode).url
+            controllers.exit.index.routes.OfficeOfExitCountryController
+              .onPageLoad(lrn, Index(listItems.length), mode)
+              .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())

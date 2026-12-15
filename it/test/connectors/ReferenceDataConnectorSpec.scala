@@ -30,7 +30,11 @@ import play.api.test.Helpers.running
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private val baseUrl = "customs-reference-data/test-only"
 
@@ -39,7 +43,7 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
     .configure(
       conf = "microservice.services.customs-reference-data.port" -> server.port()
     )
-  
+
   private lazy val connector: ReferenceDataConnector = app.injector.instanceOf[ReferenceDataConnector]
 
   private val emptyResponseJson: String =
@@ -52,102 +56,103 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
     "getTypesOfLocation" - {
       val url = s"/$baseUrl/lists/TypeOfLocation"
 
+      val locationTypesResponseJson: String =
+        """
+          |[
+          |  {
+          |    "key": "A",
+          |    "value": "Designated location"
+          |  },
+          |  {
+          |    "key": "B",
+          |    "value": "Authorised place"
+          |  }
+          |]
+          |""".stripMargin
 
-        val locationTypesResponseJson: String =
-          """
-            |[
-            |  {
-            |    "key": "A",
-            |    "value": "Designated location"
-            |  },
-            |  {
-            |    "key": "B",
-            |    "value": "Authorised place"
-            |  }
-            |]
-            |""".stripMargin
+      "must return Seq of security types when successful" in {
+        server.stubFor(
+          get(urlEqualTo(url))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(locationTypesResponseJson))
+        )
 
-        "must return Seq of security types when successful" in {
-              server.stubFor(
-                get(urlEqualTo(url))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(locationTypesResponseJson))
-              )
+        val expectedResult = NonEmptySet.of(
+          LocationType("A", "Designated location"),
+          LocationType("B", "Authorised place")
+        )
 
-              val expectedResult = NonEmptySet.of(
-                LocationType("A", "Designated location"),
-                LocationType("B", "Authorised place")
-              )
+        connector.getTypesOfLocation().futureValue.value mustEqual expectedResult
+      }
 
-              connector.getTypesOfLocation().futureValue.value mustEqual expectedResult
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in
+        checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getTypesOfLocation())
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getTypesOfLocation())
-        }
-
-        "must return an exception when an error response is returned" in {
-              checkErrorResponse(url, connector.getTypesOfLocation())
-        }
+      "must return an exception when an error response is returned" in
+        checkErrorResponse(url, connector.getTypesOfLocation())
 
     }
 
     "getCustomsOfficesForCountryAndRole" - {
       val role = "TRA"
 
-        def url(countryId: String) = s"/$baseUrl/lists/CustomsOffices?countryCodes=$countryId&roles=$role"
+      def url(countryId: String) = s"/$baseUrl/lists/CustomsOffices?countryCodes=$countryId&roles=$role"
 
-        val customsOfficesResponseJson: String =
-          """
-            |[
-            |  {
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Glasgow Airport"
-            |    },
-            |    "referenceNumber": "GB000054",
-            |    "countryCode": "GB"
-            |  },
-            |  {
-            |    "customsOfficeLsd": {
-            |      "languageCode": "EN",
-            |      "customsOfficeUsualName": "Border Force, Port of Tyne"
-            |    },
-            |    "referenceNumber": "GB000218",
-            |    "countryCode": "GB"
-            |  }
-            |]
-            |""".stripMargin
+      val customsOfficesResponseJson: String =
+        """
+          |[
+          |  {
+          |    "customsOfficeLsd": {
+          |      "languageCode": "EN",
+          |      "customsOfficeUsualName": "Glasgow Airport"
+          |    },
+          |    "referenceNumber": "GB000054",
+          |    "countryCode": "GB"
+          |  },
+          |  {
+          |    "customsOfficeLsd": {
+          |      "languageCode": "EN",
+          |      "customsOfficeUsualName": "Border Force, Port of Tyne"
+          |    },
+          |    "referenceNumber": "GB000218",
+          |    "countryCode": "GB"
+          |  }
+          |]
+          |""".stripMargin
 
-        "must return a successful future response with a sequence of CustomsOffices" in {
-          val countryId = "GB"
+      "must return a successful future response with a sequence of CustomsOffices" in {
+        val countryId = "GB"
 
-              server.stubFor(
-                get(urlEqualTo(url(countryId)))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(customsOfficesResponseJson))
-              )
+        server.stubFor(
+          get(urlEqualTo(url(countryId)))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(customsOfficesResponseJson))
+        )
 
-              val expectedResult = NonEmptySet.of(
-                CustomsOffice("GB000054", "Glasgow Airport", "GB"),
-                CustomsOffice("GB000218", "Border Force, Port of Tyne", "GB")
-              )
+        val expectedResult = NonEmptySet.of(
+          CustomsOffice("GB000054", "Glasgow Airport", "GB"),
+          CustomsOffice("GB000218", "Border Force, Port of Tyne", "GB")
+        )
 
-              connector.getCustomsOfficesForCountryAndRole(countryId, role).futureValue.value mustEqual expectedResult
-          
-        }
+        connector.getCustomsOfficesForCountryAndRole(countryId, role).futureValue.value mustEqual expectedResult
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              val connector = app.injector.instanceOf[ReferenceDataConnector]
-              val countryId = "AR"
-              checkNoReferenceDataFoundResponse(url(countryId), emptyResponseJson, connector.getCustomsOfficesForCountryAndRole(countryId, role))
-          
-        }
+      }
 
-        "must return an exception when an error response is returned" in {
-              val countryId = "GB"
-              checkErrorResponse(url(countryId), connector.getCustomsOfficesForCountryAndRole(countryId, role))
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in {
+        val connector = app.injector.instanceOf[ReferenceDataConnector]
+        val countryId = "AR"
+        checkNoReferenceDataFoundResponse(
+          url(countryId),
+          emptyResponseJson,
+          connector.getCustomsOfficesForCountryAndRole(countryId, role)
+        )
+
+      }
+
+      "must return an exception when an error response is returned" in {
+        val countryId = "GB"
+        checkErrorResponse(url(countryId), connector.getCustomsOfficesForCountryAndRole(countryId, role))
+      }
 
     }
 
@@ -155,163 +160,165 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
       val listName = "CountryCodesFullList"
       val url      = s"/$baseUrl/lists/$listName"
 
-        val countriesResponseJson: String =
-          s"""
-             |[
-             |  {
-             |    "key": "GB",
-             |    "value": "United Kingdom"
-             |  },
-             |  {
-             |    "key": "AD",
-             |    "value": "Andorra"
-             |  }
-             |]
-             |""".stripMargin
+      val countriesResponseJson: String =
+        s"""
+           |[
+           |  {
+           |    "key": "GB",
+           |    "value": "United Kingdom"
+           |  },
+           |  {
+           |    "key": "AD",
+           |    "value": "Andorra"
+           |  }
+           |]
+           |""".stripMargin
 
-        "must return Seq of Country when successful" in {
-              server.stubFor(
-                get(urlEqualTo(url))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(countriesResponseJson))
-              )
+      "must return Seq of Country when successful" in {
+        server.stubFor(
+          get(urlEqualTo(url))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(countriesResponseJson))
+        )
 
-              val expectedResult = NonEmptySet.of(
-                Country(CountryCode("AD"), "Andorra"),
-                Country(CountryCode("GB"), "United Kingdom")
-              )
+        val expectedResult = NonEmptySet.of(
+          Country(CountryCode("AD"), "Andorra"),
+          Country(CountryCode("GB"), "United Kingdom")
+        )
 
-              connector.getCountries(listName).futureValue.value mustEqual expectedResult
-        }
+        connector.getCountries(listName).futureValue.value mustEqual expectedResult
+      }
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getCountries(listName))
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in
+        checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getCountries(listName))
 
-        "must return an exception when an error response is returned" in {
-              checkErrorResponse(url, connector.getCountries(listName))
-        }
+      "must return an exception when an error response is returned" in
+        checkErrorResponse(url, connector.getCountries(listName))
 
     }
 
     "getCountriesWithoutZipCountry" - {
 
-        def url(countryId: String) = s"/$baseUrl/lists/CountryWithoutZip?keys=$countryId"
+      def url(countryId: String) = s"/$baseUrl/lists/CountryWithoutZip?keys=$countryId"
 
-        val countryWithoutZipResponseJson: String =
-          s"""
-             |[
-             |  {
-             |    "key": "GB"
-             |  }
-             |]
-             |""".stripMargin
+      val countryWithoutZipResponseJson: String =
+        s"""
+           |[
+           |  {
+           |    "key": "GB"
+           |  }
+           |]
+           |""".stripMargin
 
-        "must return Seq of Country when successful" in {
-              val countryId = "GB"
-              server.stubFor(
-                get(urlEqualTo(url(countryId)))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(countryWithoutZipResponseJson))
-              )
+      "must return Seq of Country when successful" in {
+        val countryId = "GB"
+        server.stubFor(
+          get(urlEqualTo(url(countryId)))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(countryWithoutZipResponseJson))
+        )
 
-              val expectedResult = CountryCode(countryId)
+        val expectedResult = CountryCode(countryId)
 
-              connector.getCountriesWithoutZipCountry(countryId).futureValue.value mustEqual expectedResult
-        }
+        connector.getCountriesWithoutZipCountry(countryId).futureValue.value mustEqual expectedResult
+      }
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              val countryId = "FR"
-              checkNoReferenceDataFoundResponse(url(countryId), emptyResponseJson, connector.getCountriesWithoutZipCountry(countryId))
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in {
+        val countryId = "FR"
+        checkNoReferenceDataFoundResponse(
+          url(countryId),
+          emptyResponseJson,
+          connector.getCountriesWithoutZipCountry(countryId)
+        )
+      }
 
-        "must return an exception when an error response is returned" in {
-              val countryId = "FR"
-              checkErrorResponse(url(countryId), connector.getCountriesWithoutZipCountry(countryId))
-        }
+      "must return an exception when an error response is returned" in {
+        val countryId = "FR"
+        checkErrorResponse(url(countryId), connector.getCountriesWithoutZipCountry(countryId))
+      }
 
     }
 
     "getUnLocode" - {
       val code = "UN1"
 
-        val url = s"/$baseUrl/lists/UnLocodeExtended?keys=UN1"
+      val url = s"/$baseUrl/lists/UnLocodeExtended?keys=UN1"
 
-        val unLocodeResponseJson: String =
-          """
-            |[
-            |  {
-            |    "key": "UN1",
-            |    "value": "testName1"
-            |  }
-            |]
-            |""".stripMargin
+      val unLocodeResponseJson: String =
+        """
+          |[
+          |  {
+          |    "key": "UN1",
+          |    "value": "testName1"
+          |  }
+          |]
+          |""".stripMargin
 
-        "must return Seq of UN/LOCODES when successful" in {
-              server.stubFor(
-                get(urlEqualTo(url))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(unLocodeResponseJson))
-              )
+      "must return Seq of UN/LOCODES when successful" in {
+        server.stubFor(
+          get(urlEqualTo(url))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(unLocodeResponseJson))
+        )
 
-              val expectedResult = UnLocode("UN1", "testName1")
+        val expectedResult = UnLocode("UN1", "testName1")
 
-              connector.getUnLocode(code).futureValue.value mustEqual expectedResult
-        }
+        connector.getUnLocode(code).futureValue.value mustEqual expectedResult
+      }
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getUnLocode(code))
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in
+        checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getUnLocode(code))
 
-        "must return an exception when an error response is returned" in {
-              checkErrorResponse(url, connector.getUnLocode(code))
-        }
+      "must return an exception when an error response is returned" in
+        checkErrorResponse(url, connector.getUnLocode(code))
 
     }
 
     "getSpecificCircumstanceIndicators" - {
       val url = s"/$baseUrl/lists/SpecificCircumstanceIndicatorCode"
 
-        val specificCircumstanceIndicatorsResponseJson: String =
-          """
-            |[
-            |  {
-            |    "key": "SCI1",
-            |    "value": "testName1"
-            |  },
-            |  {
-            |    "key": "SCI2",
-            |    "value": "testName2"
-            |  }
-            |]
-            |""".stripMargin
+      val specificCircumstanceIndicatorsResponseJson: String =
+        """
+          |[
+          |  {
+          |    "key": "SCI1",
+          |    "value": "testName1"
+          |  },
+          |  {
+          |    "key": "SCI2",
+          |    "value": "testName2"
+          |  }
+          |]
+          |""".stripMargin
 
-        "must return Seq of specific circumstance indicators when successful" in {
-              server.stubFor(
-                get(urlEqualTo(url))
-                  .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-                  .willReturn(okJson(specificCircumstanceIndicatorsResponseJson))
-              )
+      "must return Seq of specific circumstance indicators when successful" in {
+        server.stubFor(
+          get(urlEqualTo(url))
+            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+            .willReturn(okJson(specificCircumstanceIndicatorsResponseJson))
+        )
 
-              val expectedResult = NonEmptySet.of(
-                SpecificCircumstanceIndicator("SCI1", "testName1"),
-                SpecificCircumstanceIndicator("SCI2", "testName2")
-              )
+        val expectedResult = NonEmptySet.of(
+          SpecificCircumstanceIndicator("SCI1", "testName1"),
+          SpecificCircumstanceIndicator("SCI2", "testName2")
+        )
 
-              connector.getSpecificCircumstanceIndicators().futureValue.value mustEqual expectedResult
-        }
+        connector.getSpecificCircumstanceIndicators().futureValue.value mustEqual expectedResult
+      }
 
-        "must return a NoReferenceDataFoundException for an empty response" in {
-              checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getSpecificCircumstanceIndicators())
-        }
+      "must return a NoReferenceDataFoundException for an empty response" in
+        checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getSpecificCircumstanceIndicators())
 
-        "must return an exception when an error response is returned" in {
-              checkErrorResponse(url, connector.getSpecificCircumstanceIndicators())
-        }
+      "must return an exception when an error response is returned" in
+        checkErrorResponse(url, connector.getSpecificCircumstanceIndicators())
     }
   }
 
-  private def checkNoReferenceDataFoundResponse(url: String, json: String, result: => Future[Either[Exception, ?]]): Assertion = {
+  private def checkNoReferenceDataFoundResponse(
+      url: String,
+      json: String,
+      result: => Future[Either[Exception, ?]]
+  ): Assertion = {
     server.stubFor(
       get(urlEqualTo(url))
         .willReturn(okJson(json))
@@ -323,17 +330,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
+
 }

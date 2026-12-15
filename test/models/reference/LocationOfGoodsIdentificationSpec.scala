@@ -30,60 +30,55 @@ class LocationOfGoodsIdentificationSpec extends SpecBase with ScalaCheckProperty
 
     "must deserialise valid values" - {
 
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (qualifier, description) =>
-            val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "qualifier": "$qualifier",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[LocationOfGoodsIdentification] mustEqual locationOfGoodsIdentification
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (qualifier, description) =>
+          val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "qualifier": "$qualifier",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[LocationOfGoodsIdentification] mustEqual locationOfGoodsIdentification
         }
-      }
 
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (qualifier, description) =>
-            val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
-            Json
-              .parse(s"""
-                       |{
-                       |  "key": "$qualifier",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-              .as[LocationOfGoodsIdentification](LocationOfGoodsIdentification.reads()) mustEqual locationOfGoodsIdentification
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (qualifier, description) =>
+          val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$qualifier",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[LocationOfGoodsIdentification](
+              LocationOfGoodsIdentification.reads()
+            ) mustEqual locationOfGoodsIdentification
         }
-      }
     }
 
     "must fail to deserialise invalid values" in {
 
-      val gen = arbitrary[String] suchThat (!goodsIdentificationValues.map(_.toString).contains(_))
+      val gen = arbitrary[String].suchThat(!goodsIdentificationValues.map(_.toString).contains(_))
 
-      forAll(gen) {
-        invalidValue =>
-          JsString(invalidValue).validate[LocationOfGoodsIdentification] mustEqual JsError("error.expected.jsobject")
+      forAll(gen) { invalidValue =>
+        JsString(invalidValue).validate[LocationOfGoodsIdentification] mustEqual JsError("error.expected.jsobject")
       }
     }
 
-    "must serialise" in {
-
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (qualifier, description) =>
-          val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
-          Json.toJson(locationOfGoodsIdentification) mustEqual Json.parse(s"""
-               |{
-               |  "qualifier": "$qualifier",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (qualifier, description) =>
+        val locationOfGoodsIdentification = LocationOfGoodsIdentification(qualifier, description)
+        Json.toJson(locationOfGoodsIdentification) mustEqual Json.parse(s"""
+                                                                           |{
+                                                                           |  "qualifier": "$qualifier",
+                                                                           |  "description": "$description"
+                                                                           |}
+                                                                           |""".stripMargin)
       }
-    }
 
   }
+
 }

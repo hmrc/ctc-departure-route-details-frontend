@@ -35,17 +35,17 @@ class LoadingAndUnloadingAnswersViewSpec extends CheckYourAnswersViewBehaviours 
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[LoadingAndUnloadingAnswersView].apply(lrn, mode, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Places of loading and unloading")
+  behave.like(pageWithSectionCaption("Route details - Places of loading and unloading"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.LoadingAndUnloadingAnswersController.onSubmit(lrn, mode).url)
+  behave.like(pageWithFormAction(routes.LoadingAndUnloadingAnswersController.onSubmit(lrn, mode).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

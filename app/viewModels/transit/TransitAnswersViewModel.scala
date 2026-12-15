@@ -30,7 +30,10 @@ object TransitAnswersViewModel {
 
   class TransitAnswersViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): TransitAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): TransitAnswersViewModel = {
 
       val helper = new TransitCheckYourAnswersHelper(userAnswers, mode)
 
@@ -49,5 +52,7 @@ object TransitAnswersViewModel {
 
       new TransitAnswersViewModel(Seq(preSection, officesOfTransitSection))
     }
+
   }
+
 }

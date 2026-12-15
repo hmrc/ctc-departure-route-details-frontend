@@ -29,4 +29,5 @@ class OfficeOfExitCountryPageSpec extends PageBehaviours {
 
     beRemovable[Country](OfficeOfExitCountryPage(index))
   }
+
 }

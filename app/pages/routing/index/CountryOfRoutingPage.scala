@@ -42,6 +42,7 @@ case class CountryOfRoutingPage(index: Index) extends QuestionPage[Country] {
       case Some(_) => userAnswers.remove(TransitSection).flatMap(_.remove(ExitSection))
       case None    => super.cleanup(value, userAnswers)
     }
+
 }
 
 case class CountryOfRoutingInCL112Page(index: Index) extends InferredPage[Boolean] {

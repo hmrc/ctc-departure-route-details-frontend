@@ -44,15 +44,15 @@ class OfficeOfTransitETAViewSpec extends DateTimeInputViewBehaviours with Genera
 
   override val prefix: String = "transit.index.officeOfTransitETA"
 
-  behave like pageWithTitle(transitCustomsOffice.name, transitCountry.description)
+  behave.like(pageWithTitle(transitCustomsOffice.name, transitCountry.description))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Office of transit")
+  behave.like(pageWithSectionCaption("Route details - Office of transit"))
 
-  behave like pageWithHeading(transitCustomsOffice.name, transitCountry.description)
+  behave.like(pageWithHeading(transitCustomsOffice.name, transitCountry.description))
 
-  behave like pageWithDateTimeInput()
+  behave.like(pageWithDateTimeInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

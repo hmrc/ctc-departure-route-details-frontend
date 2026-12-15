@@ -35,16 +35,18 @@ class LoadingAndUnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChec
     "unloadingReader" - {
       "can be parsed from UserAnswers" - {
         "when SecurityType is in Set{1, 3}" in {
-          val securityType   = Gen.oneOf(EntrySummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails).sample.value
+          val securityType = Gen
+            .oneOf(EntrySummaryDeclarationSecurityDetails, EntryAndExitSummaryDeclarationSecurityDetails)
+            .sample
+            .value
           val initialAnswers = emptyUserAnswers.setValue(SecurityDetailsTypePage, securityType)
 
-          forAll(arbitraryUnloadingAnswers(initialAnswers)) {
-            answers =>
-              val result = UserAnswersReader[Option[UnloadingDomain]](
-                LoadingAndUnloadingDomain.unloadingReader.apply(Nil)
-              ).run(answers)
+          forAll(arbitraryUnloadingAnswers(initialAnswers)) { answers =>
+            val result = UserAnswersReader[Option[UnloadingDomain]](
+              LoadingAndUnloadingDomain.unloadingReader.apply(Nil)
+            ).run(answers)
 
-              result.value.value mustBe defined
+            result.value.value mustBe defined
           }
         }
 
@@ -64,13 +66,12 @@ class LoadingAndUnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChec
               .setValue(SecurityDetailsTypePage, ExitSummaryDeclarationSecurityDetails)
               .setValue(AddPlaceOfUnloadingPage, true)
 
-            forAll(arbitraryUnloadingAnswers(initialAnswers)) {
-              answers =>
-                val result = UserAnswersReader[Option[UnloadingDomain]](
-                  LoadingAndUnloadingDomain.unloadingReader.apply(Nil)
-                ).run(answers)
+            forAll(arbitraryUnloadingAnswers(initialAnswers)) { answers =>
+              val result = UserAnswersReader[Option[UnloadingDomain]](
+                LoadingAndUnloadingDomain.unloadingReader.apply(Nil)
+              ).run(answers)
 
-                result.value.value mustBe defined
+              result.value.value mustBe defined
             }
           }
 
@@ -93,13 +94,12 @@ class LoadingAndUnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChec
       "can be parsed from user answers" - {
         "and not pre-lodge" in {
           val userAnswers = emptyUserAnswers.setValue(AdditionalDeclarationTypePage, Standard)
-          forAll(arbitraryLoadingAnswers(userAnswers)) {
-            answers =>
-              val result = UserAnswersReader[Option[LoadingDomain]](
-                LoadingAndUnloadingDomain.loadingReader.apply(Nil)
-              ).run(answers)
+          forAll(arbitraryLoadingAnswers(userAnswers)) { answers =>
+            val result = UserAnswersReader[Option[LoadingDomain]](
+              LoadingAndUnloadingDomain.loadingReader.apply(Nil)
+            ).run(answers)
 
-              result.value.value mustBe defined
+            result.value.value mustBe defined
           }
         }
 
@@ -109,26 +109,24 @@ class LoadingAndUnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChec
               .setValue(AdditionalDeclarationTypePage, PreLodge)
               .setValue(AddPlaceOfLoadingYesNoPage, true)
 
-            forAll(arbitraryLoadingAnswers(userAnswers)) {
-              answers =>
-                val result = UserAnswersReader[Option[LoadingDomain]](
-                  LoadingAndUnloadingDomain.loadingReader.apply(Nil)
-                ).run(answers)
+            forAll(arbitraryLoadingAnswers(userAnswers)) { answers =>
+              val result = UserAnswersReader[Option[LoadingDomain]](
+                LoadingAndUnloadingDomain.loadingReader.apply(Nil)
+              ).run(answers)
 
-                result.value.value mustBe defined
+              result.value.value mustBe defined
             }
           }
           "when addPlaceOfLoading is no" in {
             val userAnswers = emptyUserAnswers
               .setValue(AdditionalDeclarationTypePage, PreLodge)
               .setValue(AddPlaceOfLoadingYesNoPage, false)
-            forAll(arbitraryLoadingAnswers(userAnswers)) {
-              answers =>
-                val result = UserAnswersReader[Option[LoadingDomain]](
-                  LoadingAndUnloadingDomain.loadingReader.apply(Nil)
-                ).run(answers)
+            forAll(arbitraryLoadingAnswers(userAnswers)) { answers =>
+              val result = UserAnswersReader[Option[LoadingDomain]](
+                LoadingAndUnloadingDomain.loadingReader.apply(Nil)
+              ).run(answers)
 
-                result.value.value must not be defined
+              result.value.value must not be defined
             }
           }
         }
@@ -150,4 +148,5 @@ class LoadingAndUnloadingDomainSpec extends SpecBase with ScalaCheckPropertyChec
       }
     }
   }
+
 }

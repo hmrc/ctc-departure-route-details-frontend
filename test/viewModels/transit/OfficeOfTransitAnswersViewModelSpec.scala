@@ -22,10 +22,19 @@ import models.{DateTime, Mode}
 import models.reference.{Country, CustomsOffice}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.transit.index.{AddOfficeOfTransitETAYesNoPage, OfficeOfTransitCountryPage, OfficeOfTransitETAPage, OfficeOfTransitPage}
+import pages.transit.index.{
+  AddOfficeOfTransitETAYesNoPage,
+  OfficeOfTransitCountryPage,
+  OfficeOfTransitETAPage,
+  OfficeOfTransitPage
+}
 import viewModels.transit.OfficeOfTransitAnswersViewModel.OfficeOfTransitAnswersViewModelProvider
 
-class OfficeOfTransitAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class OfficeOfTransitAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
 
@@ -34,41 +43,38 @@ class OfficeOfTransitAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
     "must return row for each answer" - {
 
       "when ETA is not required" - {
-        "must return 3 rows" in {
-          forAll(arbitrary[Country], arbitrary[CustomsOffice]) {
-            (country, office) =>
-              val answers = emptyUserAnswers
-                .setValue(OfficeOfTransitCountryPage(index), country)
-                .setValue(OfficeOfTransitPage(index), office)
-                .setValue(AddOfficeOfTransitETAYesNoPage(index), false)
+        "must return 3 rows" in
+          forAll(arbitrary[Country], arbitrary[CustomsOffice]) { (country, office) =>
+            val answers = emptyUserAnswers
+              .setValue(OfficeOfTransitCountryPage(index), country)
+              .setValue(OfficeOfTransitPage(index), office)
+              .setValue(AddOfficeOfTransitETAYesNoPage(index), false)
 
-              val viewModelProvider = new OfficeOfTransitAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(answers, mode, index).section
+            val viewModelProvider = new OfficeOfTransitAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(answers, mode, index).section
 
-              section.sectionTitle mustNot be(defined)
-              section.rows.size mustEqual 3
+            section.sectionTitle mustNot be(defined)
+            section.rows.size mustEqual 3
           }
-        }
       }
 
       "when ETA is required" - {
-        "must return 4 rows" in {
-          forAll(arbitrary[Country], arbitrary[CustomsOffice], arbitrary[DateTime]) {
-            (country, office, dateTime) =>
-              val answers = emptyUserAnswers
-                .setValue(OfficeOfTransitCountryPage(index), country)
-                .setValue(OfficeOfTransitPage(index), office)
-                .setValue(AddOfficeOfTransitETAYesNoPage(index), true)
-                .setValue(OfficeOfTransitETAPage(index), dateTime)
+        "must return 4 rows" in
+          forAll(arbitrary[Country], arbitrary[CustomsOffice], arbitrary[DateTime]) { (country, office, dateTime) =>
+            val answers = emptyUserAnswers
+              .setValue(OfficeOfTransitCountryPage(index), country)
+              .setValue(OfficeOfTransitPage(index), office)
+              .setValue(AddOfficeOfTransitETAYesNoPage(index), true)
+              .setValue(OfficeOfTransitETAPage(index), dateTime)
 
-              val viewModelProvider = new OfficeOfTransitAnswersViewModelProvider()
-              val section           = viewModelProvider.apply(answers, mode, index).section
+            val viewModelProvider = new OfficeOfTransitAnswersViewModelProvider()
+            val section           = viewModelProvider.apply(answers, mode, index).section
 
-              section.sectionTitle mustNot be(defined)
-              section.rows.size mustEqual 4
+            section.sectionTitle mustNot be(defined)
+            section.rows.size mustEqual 4
           }
-        }
       }
     }
   }
+
 }

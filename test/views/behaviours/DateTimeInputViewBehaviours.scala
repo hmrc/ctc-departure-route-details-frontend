@@ -28,34 +28,30 @@ trait DateTimeInputViewBehaviours extends QuestionViewBehaviours[DateTime] with 
     "page with date input" - {
       "when rendered" - {
 
-        "must display day" in {
+        "must display day" in
           assertRenderedById(doc, "value.day")
-        }
 
-        "must display month" in {
+        "must display month" in
           assertRenderedById(doc, "value.month")
-        }
 
-        "must display year" in {
+        "must display year" in
           assertRenderedById(doc, "value.year")
-        }
 
-        "must display hour" in {
+        "must display hour" in
           assertRenderedById(doc, "value.hour")
-        }
 
-        "must display minute" in {
+        "must display minute" in
           assertRenderedById(doc, "value.minute")
-        }
       }
 
       "when rendered with an error" - {
 
-        behave like pageWithErrorSummary("date")
-        behave like pageWithErrorSummary("time")
+        behave.like(pageWithErrorSummary("date"))
+        behave.like(pageWithErrorSummary("time"))
 
         "must show an error class on the inputs for date" in {
-          val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year")))))
+          val docWithError =
+            parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year")))))
 
           val dayInput = docWithError.getElementById("value.day")
           assert(dayInput.hasClass("govuk-input--error"))
@@ -68,7 +64,8 @@ trait DateTimeInputViewBehaviours extends QuestionViewBehaviours[DateTime] with 
         }
 
         "must show an error class on the inputs for time" in {
-          val docWithError = parseView(applyView(form.withError(FormError("time", errorMessage, Seq("hour", "minute")))))
+          val docWithError =
+            parseView(applyView(form.withError(FormError("time", errorMessage, Seq("hour", "minute")))))
 
           val hourInput = docWithError.getElementById("value.hour")
           assert(hourInput.hasClass("govuk-input--error"))
@@ -115,8 +112,9 @@ trait DateTimeInputViewBehaviours extends QuestionViewBehaviours[DateTime] with 
           }
 
           "when error in day and month inputs" in {
-            val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month")))))
-            val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+            val docWithError =
+              parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month")))))
+            val link = docWithError.select(".govuk-error-summary__list > li > a").first()
             assertElementContainsHref(link, "#value.day")
           }
 
@@ -127,48 +125,50 @@ trait DateTimeInputViewBehaviours extends QuestionViewBehaviours[DateTime] with 
           }
 
           "when error in month and year inputs" in {
-            val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq("month", "year")))))
-            val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+            val docWithError =
+              parseView(applyView(form.withError(FormError("date", errorMessage, Seq("month", "year")))))
+            val link = docWithError.select(".govuk-error-summary__list > li > a").first()
             assertElementContainsHref(link, "#value.month")
           }
 
           "when error in day, month and year inputs" in {
-            val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year")))))
-            val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+            val docWithError =
+              parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year")))))
+            val link = docWithError.select(".govuk-error-summary__list > li > a").first()
             assertElementContainsHref(link, "#value.day")
           }
 
           "when error in hour and minute inputs" in {
-            val docWithError = parseView(applyView(form.withError(FormError("time", errorMessage, Seq("hour", "minute")))))
-            val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+            val docWithError =
+              parseView(applyView(form.withError(FormError("time", errorMessage, Seq("hour", "minute")))))
+            val link = docWithError.select(".govuk-error-summary__list > li > a").first()
             assertElementContainsHref(link, "#value.hour")
           }
 
           "when error in day, month, year, hour, minute inputs" in {
-            val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year", "hour", "minute")))))
-            val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+            val docWithError = parseView(
+              applyView(form.withError(FormError("date", errorMessage, Seq("day", "month", "year", "hour", "minute"))))
+            )
+            val link = docWithError.select(".govuk-error-summary__list > li > a").first()
             assertElementContainsHref(link, "#value.day")
           }
 
-          "when date error has other args" in {
-            forAll(arbitrary[String]) {
-              arg =>
-                val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq(arg)))))
-                val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
-                assertElementContainsHref(link, s"#value.day")
+          "when date error has other args" in
+            forAll(arbitrary[String]) { arg =>
+              val docWithError = parseView(applyView(form.withError(FormError("date", errorMessage, Seq(arg)))))
+              val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+              assertElementContainsHref(link, s"#value.day")
             }
-          }
 
-          "when time error has other args" in {
-            forAll(arbitrary[String]) {
-              arg =>
-                val docWithError = parseView(applyView(form.withError(FormError("time", errorMessage, Seq(arg)))))
-                val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
-                assertElementContainsHref(link, s"#value.hour")
+          "when time error has other args" in
+            forAll(arbitrary[String]) { arg =>
+              val docWithError = parseView(applyView(form.withError(FormError("time", errorMessage, Seq(arg)))))
+              val link         = docWithError.select(".govuk-error-summary__list > li > a").first()
+              assertElementContainsHref(link, s"#value.hour")
             }
-          }
         }
       }
     }
   // scalastyle:on method.length
+
 }

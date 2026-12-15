@@ -26,7 +26,7 @@ import pages.sections.routing.CountryOfRoutingSection
 import play.api.mvc.Call
 
 case class CountryOfRoutingDomain(
-  country: Country
+    country: Country
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -40,10 +40,12 @@ case class CountryOfRoutingDomain(
       case CompletingJourney =>
         super.routeIfCompleted(userAnswers, mode, stage)
     }
+
 }
 
 object CountryOfRoutingDomain {
 
   implicit def userAnswersReader(index: Index): Read[CountryOfRoutingDomain] =
     CountryOfRoutingPage(index).reader.map(CountryOfRoutingDomain(_)(index))
+
 }

@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ConfirmRemoveOfficeOfExitController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ConfirmRemoveOfficeOfExitView,
-  viewModelProvider: RemoveOfficeOfExitViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ConfirmRemoveOfficeOfExitView,
+    viewModelProvider: RemoveOfficeOfExitViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -53,31 +53,31 @@ class ConfirmRemoveOfficeOfExitController @Inject() (
     exitRoutes.AddAnotherOfficeOfExitController.onPageLoad(lrn, mode)
 
   def onPageLoad(lrn: LocalReferenceNumber, index: Index, mode: Mode): Action[AnyContent] = actions
-    .requireIndex(lrn, OfficeOfExitSection(index), addAnother(lrn, mode)) {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(request.userAnswers, index)
-        Ok(view(form(viewModel), lrn, index, mode, viewModel, viewModel.officeName))
+    .requireIndex(lrn, OfficeOfExitSection(index), addAnother(lrn, mode)) { implicit request =>
+      val viewModel = viewModelProvider.apply(request.userAnswers, index)
+      Ok(view(form(viewModel), lrn, index, mode, viewModel, viewModel.officeName))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, index: Index, mode: Mode): Action[AnyContent] = actions
     .requireIndex(lrn, OfficeOfExitSection(index), addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        val viewModel = viewModelProvider.apply(request.userAnswers, index)
-        form(viewModel)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, index, mode, viewModel, viewModel.officeName))),
-            {
-              case true =>
-                OfficeOfExitSection(index)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .async { implicit request =>
+      val viewModel = viewModelProvider.apply(request.userAnswers, index)
+      form(viewModel)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, index, mode, viewModel, viewModel.officeName))),
+          {
+            case true =>
+              OfficeOfExitSection(index)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

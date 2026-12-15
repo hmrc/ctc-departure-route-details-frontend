@@ -140,4 +140,5 @@ class AddContactYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

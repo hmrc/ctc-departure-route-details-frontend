@@ -33,6 +33,7 @@ class RoutingNavigatorProviderImpl @Inject() (implicit val config: FrontendAppCo
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait RoutingNavigatorProvider {
@@ -40,10 +41,12 @@ trait RoutingNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class RoutingNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class RoutingNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = RoutingDomain
 
-  implicit override val reader: UserAnswersReader[RoutingDomain] =
+  override implicit val reader: UserAnswersReader[RoutingDomain] =
     RoutingDomain.userAnswersReader.apply(Nil)
+
 }

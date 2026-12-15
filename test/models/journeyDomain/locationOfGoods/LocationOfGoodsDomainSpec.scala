@@ -42,8 +42,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
       "when qualifier of identification" - {
 
         "is V (Customs office identifier)" in {
-          val qualifierOfIdentification = LocationOfGoodsIdentification(CustomsOfficeIdentifier, "CustomsOfficeIdentifier")
-          val customsOffice             = arbitrary[CustomsOffice].sample.value
+          val qualifierOfIdentification =
+            LocationOfGoodsIdentification(CustomsOfficeIdentifier, "CustomsOfficeIdentifier")
+          val customsOffice = arbitrary[CustomsOffice].sample.value
 
           val userAnswers = emptyUserAnswers
             .setValue(LocationTypePage, typeOfLocation)
@@ -167,8 +168,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
         }
 
         "is Y (Authorisation number) and AddIdentifierYesNoPage is answered No" in {
-          val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-          val authorisationNumber       = Gen.alphaNumStr.sample.value
+          val qualifierOfIdentification =
+            LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+          val authorisationNumber = Gen.alphaNumStr.sample.value
 
           val userAnswers = emptyUserAnswers
             .setValue(InferredLocationTypePage, typeOfLocation)
@@ -198,8 +200,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
         }
 
         "is Y (Authorisation number) and AddIdentifierYesNoPage is answered Yes" in {
-          val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-          val authorisationNumber       = Gen.alphaNumStr.sample.value
+          val qualifierOfIdentification =
+            LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+          val authorisationNumber = Gen.alphaNumStr.sample.value
 
           val userAnswers = emptyUserAnswers
             .setValue(LocationTypePage, typeOfLocation)
@@ -297,8 +300,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
       }
 
       "when is Y(Authorisation Number) and all optional pages are answered" in {
-        val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-        val authorisationNumber       = Gen.alphaNumStr.sample.value
+        val qualifierOfIdentification =
+          LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+        val authorisationNumber = Gen.alphaNumStr.sample.value
 
         val userAnswers = emptyUserAnswers
           .setValue(LocationTypePage, typeOfLocation)
@@ -356,21 +360,21 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
           .setValue(AddIdentifierYesNoPage, false)
           .setValue(AddContactYesNoPage, false)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.removeValue(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.removeValue(mandatoryPage)
 
-            val result = UserAnswersReader[LocationOfGoodsDomain](
-              LocationOfGoodsDomain.userAnswersReader.apply(Nil)
-            ).run(invalidUserAnswers)
+          val result = UserAnswersReader[LocationOfGoodsDomain](
+            LocationOfGoodsDomain.userAnswersReader.apply(Nil)
+          ).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
       "when is Y(Authorisation Number) and AdditionalIdentifier page is missing when required" in {
-        val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-        val authorisationNumber       = Gen.alphaNumStr.sample.value
+        val qualifierOfIdentification =
+          LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+        val authorisationNumber = Gen.alphaNumStr.sample.value
 
         val userAnswers = emptyUserAnswers
           .setValue(LocationTypePage, typeOfLocation)
@@ -393,8 +397,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
       }
 
       "when is Y(Authorisation Number) and contact name details is missing when required" in {
-        val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-        val authorisationNumber       = Gen.alphaNumStr.sample.value
+        val qualifierOfIdentification =
+          LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+        val authorisationNumber = Gen.alphaNumStr.sample.value
 
         val userAnswers = emptyUserAnswers
           .setValue(LocationTypePage, typeOfLocation)
@@ -420,8 +425,9 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
       }
 
       "when is Y(Authorisation Number) and contact phone number details is missing when required" in {
-        val qualifierOfIdentification = LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
-        val authorisationNumber       = Gen.alphaNumStr.sample.value
+        val qualifierOfIdentification =
+          LocationOfGoodsIdentification(AuthorisationNumberIdentifier, "AuthorisationNumberIdentifier")
+        val authorisationNumber = Gen.alphaNumStr.sample.value
 
         val userAnswers = emptyUserAnswers
           .setValue(LocationTypePage, typeOfLocation)

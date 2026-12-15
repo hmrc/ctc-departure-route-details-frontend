@@ -34,9 +34,9 @@ import scala.concurrent.Future
 
 class AddExtraInformationYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                       = new YesNoFormProvider()
-  private val form                               = formProvider("loadingAndUnloading.unloading.addExtraInformationYesNo")
-  private val mode                               = NormalMode
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("loadingAndUnloading.unloading.addExtraInformationYesNo")
+  private val mode         = NormalMode
   private lazy val addExtraInformationYesNoRoute = routes.AddExtraInformationYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
@@ -140,4 +140,5 @@ class AddExtraInformationYesNoControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

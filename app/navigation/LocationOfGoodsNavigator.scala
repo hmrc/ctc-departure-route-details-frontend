@@ -24,7 +24,8 @@ import models.{CheckMode, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class LocationOfGoodsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends LocationOfGoodsNavigatorProvider {
+class LocationOfGoodsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends LocationOfGoodsNavigatorProvider {
 
   def apply(mode: Mode): UserAnswersNavigator =
     mode match {
@@ -33,6 +34,7 @@ class LocationOfGoodsNavigatorProviderImpl @Inject() (implicit config: FrontendA
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait LocationOfGoodsNavigatorProvider {
@@ -40,10 +42,12 @@ trait LocationOfGoodsNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class LocationOfGoodsNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class LocationOfGoodsNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = LocationOfGoodsDomain
 
-  implicit override val reader: UserAnswersReader[LocationOfGoodsDomain] =
+  override implicit val reader: UserAnswersReader[LocationOfGoodsDomain] =
     LocationOfGoodsDomain.userAnswersReader.apply(Nil)
+
 }

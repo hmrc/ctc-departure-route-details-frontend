@@ -29,4 +29,5 @@ class OfficeOfExitPageSpec extends PageBehaviours {
 
     beRemovable[CustomsOffice](OfficeOfExitPage(index))
   }
+
 }

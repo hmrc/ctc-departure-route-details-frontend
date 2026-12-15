@@ -47,4 +47,5 @@ trait DomainModelGenerators {
       officesOfTransit    <- listWithMaxLength[OfficeOfTransitDomain]()
     } yield Some(TransitDomain(isT2DeclarationType, Some(OfficesOfTransitDomain(officesOfTransit))))
   }
+
 }

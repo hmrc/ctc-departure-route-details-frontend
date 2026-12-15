@@ -32,21 +32,21 @@ class UnLocodeViewSpec extends InputTextViewBehaviours[String] {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[UnLocodeView].apply(form, lrn, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(nonEmptyString)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(nonEmptyString)
 
   override val prefix: String = "loadingAndUnloading.unloading.unLocode"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Route details - Place of unloading")
+  behave.like(pageWithSectionCaption("Route details - Place of unloading"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithHint("Enter the code, like DEBER or ESMAD.")
+  behave.like(pageWithHint("Enter the code, like DEBER or ESMAD."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -33,20 +33,25 @@ class NoOfficesAvailableViewSpec extends ViewBehaviours with Generators {
 
   override val prefix: String = "transit.index.noOfficesAvailable"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    s"There are no offices of transit in ${country.description} (${country.code.code}). Check that you have entered the correct information in the transit route summary page."
+  behave.like(
+    pageWithContent(
+      "p",
+      s"There are no offices of transit in ${country.description} (${country.code.code}). Check that you have entered the correct information in the transit route summary page."
+    )
   )
 
-  behave like pageWithLink(
-    id = "review",
-    expectedText = "transit route summary page",
-    expectedHref = controllers.routing.routes.CheckYourAnswersController.onPageLoad(lrn, NormalMode).url
+  behave.like(
+    pageWithLink(
+      id = "review",
+      expectedText = "transit route summary page",
+      expectedHref = controllers.routing.routes.CheckYourAnswersController.onPageLoad(lrn, NormalMode).url
+    )
   )
+
 }

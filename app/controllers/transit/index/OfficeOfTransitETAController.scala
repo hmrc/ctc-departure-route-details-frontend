@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OfficeOfTransitETAController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: OfficeOfTransitNavigatorProvider,
-  formProvider: DateTimeFormProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: OfficeOfTransitETAView,
-  dateTimeService: DateTimeService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: OfficeOfTransitNavigatorProvider,
+    formProvider: DateTimeFormProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: OfficeOfTransitETAView,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -59,39 +59,41 @@ class OfficeOfTransitETAController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(OfficeOfTransitCountryPage(index), CountryOfDestinationPage))
-    .andThen(getMandatoryPage.getSecond(OfficeOfTransitPage(index))) {
-      implicit request =>
-        request.arg match {
-          case (country, customsOffice) =>
-            val preparedForm = request.userAnswers.get(OfficeOfTransitETAPage(index)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-            Ok(view(preparedForm, lrn, country.description, customsOffice.name, mode, index))
-        }
+    .andThen(getMandatoryPage.getSecond(OfficeOfTransitPage(index))) { implicit request =>
+      request.arg match {
+        case (country, customsOffice) =>
+          val preparedForm = request.userAnswers.get(OfficeOfTransitETAPage(index)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
+          }
+          Ok(view(preparedForm, lrn, country.description, customsOffice.name, mode, index))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(OfficeOfTransitCountryPage(index), CountryOfDestinationPage))
     .andThen(getMandatoryPage.getSecond(OfficeOfTransitPage(index)))
-    .async {
-      implicit request =>
-        request.arg match {
-          case (country, customsOffice) =>
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, country.description, customsOffice.name, mode, index))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                  OfficeOfTransitETAPage(index)
-                    .writeToUserAnswers(value)
-                    .updateTask()
-                    .writeToSession(sessionRepository)
-                    .navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      request.arg match {
+        case (country, customsOffice) =>
+          form
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(view(formWithErrors, lrn, country.description, customsOffice.name, mode, index))
+                ),
+              value => {
+                val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+                OfficeOfTransitETAPage(index)
+                  .writeToUserAnswers(value)
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateWith(navigator)
+              }
+            )
+      }
     }
+
 }

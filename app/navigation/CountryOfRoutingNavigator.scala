@@ -24,7 +24,8 @@ import models.journeyDomain.routing.CountryOfRoutingDomain
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class CountryOfRoutingNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends CountryOfRoutingNavigatorProvider {
+class CountryOfRoutingNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends CountryOfRoutingNavigatorProvider {
 
   def apply(mode: Mode, index: Index): UserAnswersNavigator =
     mode match {
@@ -33,6 +34,7 @@ class CountryOfRoutingNavigatorProviderImpl @Inject() (implicit config: Frontend
       case CheckMode =>
         new RouteDetailsNavigator(mode)
     }
+
 }
 
 trait CountryOfRoutingNavigatorProvider {
@@ -41,13 +43,14 @@ trait CountryOfRoutingNavigatorProvider {
 }
 
 class CountryOfRoutingNavigator(
-  override val mode: Mode,
-  index: Index
+    override val mode: Mode,
+    index: Index
 )(implicit override val config: FrontendAppConfig)
     extends UserAnswersNavigator {
 
   override type T = CountryOfRoutingDomain
 
-  implicit override val reader: UserAnswersReader[CountryOfRoutingDomain] =
+  override implicit val reader: UserAnswersReader[CountryOfRoutingDomain] =
     CountryOfRoutingDomain.userAnswersReader(index).apply(Nil)
+
 }

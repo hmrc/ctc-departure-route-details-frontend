@@ -35,72 +35,83 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OfficeOfTransitController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: OfficeOfTransitNavigatorProvider,
-  actions: Actions,
-  formProvider: OfficeFormProvider,
-  customsOfficesService: CustomsOfficesService,
-  countriesService: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: OfficeOfTransitView,
-  getMandatoryPage: SpecificDataRequiredActionProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: OfficeOfTransitNavigatorProvider,
+    actions: Actions,
+    formProvider: OfficeFormProvider,
+    customsOfficesService: CustomsOfficesService,
+    countriesService: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: OfficeOfTransitView,
+    getMandatoryPage: SpecificDataRequiredActionProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index), CountryOfDestinationPage))
-    .async {
-      implicit request =>
-        val country = request.arg
-        customsOfficesService
-          .getCustomsOfficesOfTransitForCountry(country.code)
-          .map {
-            customsOfficeList =>
-              val form = formProvider("transit.index.officeOfTransit", customsOfficeList, country.description)
-              val preparedForm = request.userAnswers.get(OfficeOfTransitPage(index)) match {
-                case None        => form
-                case Some(value) => form.fill(value)
-              }
-              Ok(view(preparedForm, lrn, customsOfficeList.values, country.description, mode, index))
+    .andThen(
+      getMandatoryPage(
+        OfficeOfTransitCountryPage(index),
+        InferredOfficeOfTransitCountryPage(index),
+        CountryOfDestinationPage
+      )
+    )
+    .async { implicit request =>
+      val country = request.arg
+      customsOfficesService
+        .getCustomsOfficesOfTransitForCountry(country.code)
+        .map { customsOfficeList =>
+          val form = formProvider("transit.index.officeOfTransit", customsOfficeList, country.description)
+          val preparedForm = request.userAnswers.get(OfficeOfTransitPage(index)) match {
+            case None        => form
+            case Some(value) => form.fill(value)
           }
-          .recover {
-            case _: NoReferenceDataFoundException =>
-              Redirect(routes.NoOfficesAvailableController.onPageLoad(lrn, index))
-          }
+          Ok(view(preparedForm, lrn, customsOfficeList.values, country.description, mode, index))
+        }
+        .recover { case _: NoReferenceDataFoundException =>
+          Redirect(routes.NoOfficesAvailableController.onPageLoad(lrn, index))
+        }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(OfficeOfTransitCountryPage(index), InferredOfficeOfTransitCountryPage(index), CountryOfDestinationPage))
-    .async {
-      implicit request =>
-        val country = request.arg
-        customsOfficesService.getCustomsOfficesOfTransitForCountry(country.code).flatMap {
-          customsOfficeList =>
-            val form = formProvider("transit.index.officeOfTransit", customsOfficeList, country.description)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, customsOfficeList.values, country.description, mode, index))),
-                value =>
-                  for {
-                    isInCL147 <- countriesService.isInCL147(value.countryId)
-                    isInCL010 <- countriesService.isInCL010(value.countryId)
-                    result <- {
-                      val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                      OfficeOfTransitPage(index)
-                        .writeToUserAnswers(value)
-                        .appendValue(OfficeOfTransitInCL147Page(index), isInCL147)
-                        .appendValue(OfficeOfTransitInCL010Page(index), isInCL010)
-                        .updateTask()
-                        .writeToSession(sessionRepository)
-                        .navigateWith(navigator)
-                    }
-                  } yield result
-              )
-        }
+    .andThen(
+      getMandatoryPage(
+        OfficeOfTransitCountryPage(index),
+        InferredOfficeOfTransitCountryPage(index),
+        CountryOfDestinationPage
+      )
+    )
+    .async { implicit request =>
+      val country = request.arg
+      customsOfficesService.getCustomsOfficesOfTransitForCountry(country.code).flatMap { customsOfficeList =>
+        val form = formProvider("transit.index.officeOfTransit", customsOfficeList, country.description)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(view(formWithErrors, lrn, customsOfficeList.values, country.description, mode, index))
+              ),
+            value =>
+              for {
+                isInCL147 <- countriesService.isInCL147(value.countryId)
+                isInCL010 <- countriesService.isInCL010(value.countryId)
+                result <- {
+                  val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+                  OfficeOfTransitPage(index)
+                    .writeToUserAnswers(value)
+                    .appendValue(OfficeOfTransitInCL147Page(index), isInCL147)
+                    .appendValue(OfficeOfTransitInCL010Page(index), isInCL010)
+                    .updateTask()
+                    .writeToSession(sessionRepository)
+                    .navigateWith(navigator)
+                }
+              } yield result
+          )
+      }
     }
+
 }

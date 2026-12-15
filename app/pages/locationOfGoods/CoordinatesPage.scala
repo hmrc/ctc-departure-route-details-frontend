@@ -31,4 +31,5 @@ case object CoordinatesPage extends QuestionPage[Coordinates] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CoordinatesController.onPageLoad(userAnswers.lrn, mode))
+
 }

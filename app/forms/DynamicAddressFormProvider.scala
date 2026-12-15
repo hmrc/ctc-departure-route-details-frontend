@@ -25,30 +25,38 @@ import play.api.i18n.Messages
 
 class DynamicAddressFormProvider extends Mappings {
 
-  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(implicit messages: Messages): Form[DynamicAddress] =
+  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(
+      implicit messages: Messages
+  ): Form[DynamicAddress] =
     Form(
       mapping(
-        NumberAndStreet.field -> {
+        NumberAndStreet.field ->
           text(s"$prefix.error.required", NumberAndStreet.arg +: args)
             .verifying(
               StopOnFirstFail[String](
-                maxLength(NumberAndStreet.length, s"$prefix.error.length", Seq(NumberAndStreet.arg) ++ args ++ Seq(NumberAndStreet.length)),
+                maxLength(
+                  NumberAndStreet.length,
+                  s"$prefix.error.length",
+                  Seq(NumberAndStreet.arg) ++ args ++ Seq(NumberAndStreet.length)
+                ),
                 regexp(NumberAndStreet.regex, s"$prefix.error.invalid", NumberAndStreet.arg +: args)
               )
-            )
-        },
-        City.field -> {
+            ),
+        City.field ->
           text(s"$prefix.error.required", City.arg +: args)
             .verifying(
               StopOnFirstFail[String](
                 maxLength(City.length, s"$prefix.error.length", Seq(City.arg) ++ args ++ Seq(City.length)),
                 regexp(City.regex, s"$prefix.error.invalid", City.arg +: args)
               )
-            )
-        },
+            ),
         PostalCode.field -> {
           val constraint = StopOnFirstFail[String](
-            maxLength(PostalCode.length, s"$prefix.error.length", Seq(PostalCode.arg) ++ args ++ Seq(PostalCode.length)),
+            maxLength(
+              PostalCode.length,
+              s"$prefix.error.length",
+              Seq(PostalCode.arg) ++ args ++ Seq(PostalCode.length)
+            ),
             regexp(PostalCode.regex, s"$prefix.error.postalCode.invalid", args)
           )
           if (isPostalCodeRequired) {
@@ -62,8 +70,7 @@ class DynamicAddressFormProvider extends Mappings {
             )
           }
         }
-      )(DynamicAddress.apply)(
-        da => Some(Tuple.fromProductTyped(da))
-      )
+      )(DynamicAddress.apply)(da => Some(Tuple.fromProductTyped(da)))
     )
+
 }
